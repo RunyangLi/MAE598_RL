@@ -1,0 +1,630 @@
+{
+  "created_at": "2026-10-26T16:09:25.169457-07:00",
+  "purpose": "Prepare slides from completed HERD ObstacleTraverser-v0 pilots; no new training required",
+  "prompt_defaults": {
+    "main_slides": 18,
+    "backup_slides": 4,
+    "language": "English slides / Chinese speaker notes",
+    "duration_minutes": "15–18",
+    "aspect_ratio": "16:9"
+  },
+  "path_rule": "Use package-relative paths. Original absolute paths or outputs/... strings inside copied evidence are provenance only; resolve them through this manifest.",
+  "excluded": [
+    "training environments",
+    "model weights",
+    "vendor repository",
+    "smoke figures",
+    "CPU-check videos"
+  ],
+  "critical_results": [
+    {
+      "method": "herd",
+      "training_seed": 0,
+      "training_steps": 61440,
+      "evaluation_steps": 27000,
+      "final_cem_mean_return": 0.015160762745167922,
+      "best_saved_validation_return": 0.018699522642404265,
+      "best_selection_kind": "cem_mean",
+      "wall_seconds": 1046.4971436918713,
+      "best_replay_displacement_m": 0.018699522642404265,
+      "best_replay_steps": 1000,
+      "goal_rate": 0.0,
+      "canonical_gpu_replay_error": 0.0,
+      "best_design_groups": 1
+    },
+    {
+      "method": "wo_c2f",
+      "training_seed": 0,
+      "training_steps": 61440,
+      "evaluation_steps": 26000,
+      "final_cem_mean_return": -0.04802694975754157,
+      "best_saved_validation_return": 0.1267960370539052,
+      "best_selection_kind": "best_population",
+      "wall_seconds": 1678.1569613423198,
+      "best_replay_displacement_m": 0.1267960370539052,
+      "best_replay_steps": 1000,
+      "goal_rate": 0.0,
+      "canonical_gpu_replay_error": 0.0,
+      "best_design_groups": 25
+    }
+  ],
+  "files": [
+    {
+      "path": "SLIDES_PROMPT.txt",
+      "role": "complete presentation-generation prompt",
+      "source_relative_to_reproduction": "slides_handoff/SLIDES_PROMPT.txt",
+      "bytes": 16667,
+      "sha256": "aa31804d94bfff47c8500cda13450a23d06854cbc98c83e8e2c004b1b8e330b8"
+    },
+    {
+      "path": "00_START_HERE.md",
+      "role": "download and local-use guide",
+      "source_relative_to_reproduction": "slides_handoff/00_START_HERE.md",
+      "bytes": 3208,
+      "sha256": "c118f0f5ac552d52fe1d8ad12057d14f63bc02ee93e93d143eec4722c463d852"
+    },
+    {
+      "path": "report/reproduction_report.pdf",
+      "role": "12-page measured reproduction report",
+      "source_relative_to_reproduction": "report/report.pdf",
+      "bytes": 342073,
+      "sha256": "7eb2c129aacfb51e88fb4b58a708cf9f7d6cdcfd2249ac60bef4f414c3a857c0"
+    },
+    {
+      "path": "reference/reproduction_report_latex.zip",
+      "role": "standalone report LaTeX source",
+      "source_relative_to_reproduction": "report_latex_source.zip",
+      "bytes": 898082,
+      "sha256": "b5bca4b5a04731d7dbbfaf56ca742829a95f22a80f7deacd46f029a57e26bfb3"
+    },
+    {
+      "path": "paper/HERD_ICLR2024_original.pdf",
+      "role": "28-page original ICLR 2024 paper; not our results",
+      "source_relative_to_reproduction": "sources/HERD_ICLR2024.pdf",
+      "bytes": 8915340,
+      "sha256": "50d609a0e975852650bcb3755921ff1368170eb2d58f2dd19bc007dac355b839"
+    },
+    {
+      "path": "paper/Fig23_original_page25.png",
+      "role": "original Figure23 page; paper reference only",
+      "source_relative_to_reproduction": "sources/fig23_page25.png",
+      "bytes": 589419,
+      "sha256": "58afc8281301ab70529db928c68636e0993139da0dae808ddcf9887d5a6a9ee9"
+    },
+    {
+      "path": "figures/budget.pdf",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/budget.pdf",
+      "bytes": 10187,
+      "sha256": "8aac94d03a98c0264b87ea043e652e11533468c8388129e3349cd072c5b41480"
+    },
+    {
+      "path": "figures/budget.png",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/budget.png",
+      "bytes": 99139,
+      "sha256": "6d07f660f61ca0e0091db76a465e18e97148cd58019bd80d41954fc0836ac79f"
+    },
+    {
+      "path": "figures/hierarchy.pdf",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/hierarchy.pdf",
+      "bytes": 13838,
+      "sha256": "a84093ca5ac0e5a454daa135b430bf4bc3e7e2085e2383c99c30806645319a4d"
+    },
+    {
+      "path": "figures/hierarchy.png",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/hierarchy.png",
+      "bytes": 146271,
+      "sha256": "2d9ce12d7bea01492c5361b19d2005e3ea601364449d6628668014314e499772"
+    },
+    {
+      "path": "figures/morphologies.pdf",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/morphologies.pdf",
+      "bytes": 16646,
+      "sha256": "3dcb2104f0901805906b8c4d6cb16720d2bf17fb355197241252681833540c4f"
+    },
+    {
+      "path": "figures/morphologies.png",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/morphologies.png",
+      "bytes": 91110,
+      "sha256": "43c509d89d82f8435b2269606096bfa4d9a880f7e91c90a60b3b50623d474172"
+    },
+    {
+      "path": "figures/pilot_diagnostics.pdf",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/pilot_diagnostics.pdf",
+      "bytes": 18689,
+      "sha256": "799c9ccf635a864d5809681383499c796cfb539e0ee7dc5bae26f506a96a0c5d"
+    },
+    {
+      "path": "figures/pilot_diagnostics.png",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/pilot_diagnostics.png",
+      "bytes": 278183,
+      "sha256": "97039958a772415406772d039f450ee6ee92ac954662508a578791699cadc9b4"
+    },
+    {
+      "path": "figures/pilot_returns.pdf",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/pilot_returns.pdf",
+      "bytes": 12993,
+      "sha256": "d05386c7edb01c908ace33a6430e29ef9515e6d5bd230a4b18f1600473ddf9ce"
+    },
+    {
+      "path": "figures/pilot_returns.png",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/pilot_returns.png",
+      "bytes": 176979,
+      "sha256": "db58bb8be6fd0c033accd6942c5b56fbd133ceed06679d93ca5e128d84e5d4d3"
+    },
+    {
+      "path": "figures/plot_manifest.json",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/plot_manifest.json",
+      "bytes": 5764,
+      "sha256": "6c2fecae85ea17de518e315d443685ff065431d240a9e80faaa32a24f955a681"
+    },
+    {
+      "path": "figures/plotted_data.json",
+      "role": "formal measured figure or figure-data provenance",
+      "source_relative_to_reproduction": "report/figures/plotted_data.json",
+      "bytes": 21089,
+      "sha256": "55d1aa19a2e3d322b36bf026078f26b64838f1fe122dc53d21ca5d555e848b0f"
+    },
+    {
+      "path": "data/results_index.json",
+      "role": "completed-result index, task/validation evidence, or explicitly unexecuted plan",
+      "source_relative_to_reproduction": "results_index.json",
+      "bytes": 6361,
+      "sha256": "c39df67df558c93f141efb68e63dae8c076b936fbe769ff871b6946909a95868"
+    },
+    {
+      "path": "data/main_budget.json",
+      "role": "completed-result index, task/validation evidence, or explicitly unexecuted plan",
+      "source_relative_to_reproduction": "main_budget.json",
+      "bytes": 1702,
+      "sha256": "0e821f8b6a7f5f86d924aea2f83774145c3718086cdd853ff481b6e2e4a0fb7b"
+    },
+    {
+      "path": "data/validation.json",
+      "role": "completed-result index, task/validation evidence, or explicitly unexecuted plan",
+      "source_relative_to_reproduction": "validation.json",
+      "bytes": 6973,
+      "sha256": "961d08353068f3199432836d08842573e684ac7e1e60b264a517274527db2f9d"
+    },
+    {
+      "path": "data/task_audit.json",
+      "role": "completed-result index, task/validation evidence, or explicitly unexecuted plan",
+      "source_relative_to_reproduction": "task_audit.json",
+      "bytes": 1275,
+      "sha256": "99db6f9b69769e2312ee37d053a3f4372f2dcca07942a88bdf01a227307166b3"
+    },
+    {
+      "path": "data/experiment_plan.json",
+      "role": "matched pilot execution/geometry evidence",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/experiment_plan.json",
+      "bytes": 584,
+      "sha256": "07c14c08315a3f9694cb0cb260dca6c959d247dd00b5f711445909728f899d8d"
+    },
+    {
+      "path": "data/hierarchy_diagnostics.json",
+      "role": "matched pilot execution/geometry evidence",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/hierarchy_diagnostics.json",
+      "bytes": 1838,
+      "sha256": "866d4e16470c3b84ca71127eb4a5402b6dc13878fcb97628809b930093fa755c"
+    },
+    {
+      "path": "data/suite_summary.json",
+      "role": "matched pilot execution/geometry evidence",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/suite_summary.json",
+      "bytes": 6162,
+      "sha256": "bddc677145bb0ab02328ef070dade38695762134f23f4a4a3c99564019c5f6d1"
+    },
+    {
+      "path": "data/herd/config.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/config.json",
+      "bytes": 2019,
+      "sha256": "270533fa320a8dbc5b2091c62efcb9d4da41c6e9dc5953bdc57a69e3b955512d"
+    },
+    {
+      "path": "data/herd/summary.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/summary.json",
+      "bytes": 2649,
+      "sha256": "13cc779e49302977bcdb8ddb7adaf0d3cad249feecc4cd4ed77ec6aeef6bf9f5"
+    },
+    {
+      "path": "data/herd/iterations.csv",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/iterations.csv",
+      "bytes": 3839,
+      "sha256": "d1f4d6c4df871d8ab366f1d5c070174de3f729138f5ec12a422897e823d29147"
+    },
+    {
+      "path": "data/herd/evaluations.jsonl",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/evaluations.jsonl",
+      "bytes": 9753,
+      "sha256": "d68eed5c51db8a56e916cd36fca2cc80e0439fcf0aa1d657bf2207a9707ad02c"
+    },
+    {
+      "path": "data/herd/replay.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/replay.json",
+      "bytes": 1998,
+      "sha256": "e1383e1581eda5c5095080325f153e9bac2ce78e7ea0ca032b957695c7c56384"
+    },
+    {
+      "path": "data/herd/best_design.npz",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/best_design.npz",
+      "bytes": 399,
+      "sha256": "1e6ea1b5955baa021dfc986359f52ee6c763901a22f8229456e3b699582f4ecf"
+    },
+    {
+      "path": "data/herd/population_000.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_000.npz",
+      "bytes": 1862,
+      "sha256": "3810c2367d12f584f4472af6daefe526403f408380b63d5541f3f6b31cfbe404"
+    },
+    {
+      "path": "data/herd/population_001.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_001.npz",
+      "bytes": 1863,
+      "sha256": "adf71ecbc8d97dc540b241bc8b6d50a33610c2b988e5f5947b64cdd4654ae17b"
+    },
+    {
+      "path": "data/herd/population_002.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_002.npz",
+      "bytes": 1863,
+      "sha256": "d615857df91b2885af27fc67e8651981cd520efcdbb42b97d7a44c35d1381d95"
+    },
+    {
+      "path": "data/herd/population_003.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_003.npz",
+      "bytes": 1872,
+      "sha256": "8a7a6a95701460ee4a1236af43637641a8f5443b1d3ddf10e07ee4833936d583"
+    },
+    {
+      "path": "data/herd/population_004.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_004.npz",
+      "bytes": 1868,
+      "sha256": "6695429f37e1b77c4b4b3000b320ce5585655e4dd37f245811b6061cb5e2b7ab"
+    },
+    {
+      "path": "data/herd/population_005.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_005.npz",
+      "bytes": 1864,
+      "sha256": "cfd7763daeedfa64dad093fd009471772717e8eb3e602656a532238ab4cc8517"
+    },
+    {
+      "path": "data/herd/population_006.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_006.npz",
+      "bytes": 1863,
+      "sha256": "72bb247a9ef4deb29e257c07cffe7377f670c1b7bb11a298518defe1596e08f1"
+    },
+    {
+      "path": "data/herd/population_007.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_007.npz",
+      "bytes": 1853,
+      "sha256": "5d565640bb3e0dc53fea01a3c909e5389f6a086e304586afebff972bcb3519b4"
+    },
+    {
+      "path": "data/herd/population_008.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_008.npz",
+      "bytes": 1863,
+      "sha256": "288e3228e537b51dc791c74477c766a2ae5c94f85a0cfa14dda087059478ed2a"
+    },
+    {
+      "path": "data/herd/population_009.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_009.npz",
+      "bytes": 1863,
+      "sha256": "1c93315ec5992ead3bea0039fb648cb9ca21ea7d863fbff96d63e188507c7c4f"
+    },
+    {
+      "path": "data/herd/population_010.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_010.npz",
+      "bytes": 1854,
+      "sha256": "163319ce6d1493028208bf7cba4d3f40938865e0c49f4698d84db99eb39bf2a4"
+    },
+    {
+      "path": "data/herd/population_011.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/population_011.npz",
+      "bytes": 1851,
+      "sha256": "82a649423d3857e014e54008076564e54c1ee8c0970eb8c07a716f27bb6f1b07"
+    },
+    {
+      "path": "data/wo_c2f/config.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/config.json",
+      "bytes": 1526,
+      "sha256": "d06b6d9df47e7d64f5058c0ba38036cd76c4e59872b8cffc946c780bf3771161"
+    },
+    {
+      "path": "data/wo_c2f/summary.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/summary.json",
+      "bytes": 2638,
+      "sha256": "9ccd13088f6a5c6b8a619b4db6eea87637f10554e9e9ce83adc82327f5aa4997"
+    },
+    {
+      "path": "data/wo_c2f/iterations.csv",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/iterations.csv",
+      "bytes": 3599,
+      "sha256": "7221783cb6901fd6accadf3aa5b97134c0c71a84d00261c44d359df39f4048f8"
+    },
+    {
+      "path": "data/wo_c2f/evaluations.jsonl",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/evaluations.jsonl",
+      "bytes": 9507,
+      "sha256": "c63485184ae49068b34bf5726783cc1bcb25be7f0320933bb760bd55ad78fdba"
+    },
+    {
+      "path": "data/wo_c2f/replay.json",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/replay.json",
+      "bytes": 2001,
+      "sha256": "8ccd6e0ea00faa100c9e6203f522112b81205b46c8feab9d2b6f313c012d4f7c"
+    },
+    {
+      "path": "data/wo_c2f/best_design.npz",
+      "role": "actual per-method configuration, measured results, or canonical GPU replay",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/best_design.npz",
+      "bytes": 486,
+      "sha256": "e371bf2f3d8a91ee0dd61f7e947cccc5571a4836f6c677097c9adaf4b06e9997"
+    },
+    {
+      "path": "data/wo_c2f/population_000.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_000.npz",
+      "bytes": 12631,
+      "sha256": "1943481dd035e928f21b037faf49854c4c62caba6e6c3d3f239d1a2bff3b7da2"
+    },
+    {
+      "path": "data/wo_c2f/population_001.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_001.npz",
+      "bytes": 12648,
+      "sha256": "f3bead7c79190a65549add2291b0e29a77ba7aea7387c7c98659925ff5bad2d6"
+    },
+    {
+      "path": "data/wo_c2f/population_002.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_002.npz",
+      "bytes": 12627,
+      "sha256": "334160d7646f85e9fa3ab5a064b9536c2b18f5447e7e1f409244888503bd9749"
+    },
+    {
+      "path": "data/wo_c2f/population_003.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_003.npz",
+      "bytes": 12610,
+      "sha256": "ae2520483aab2b9404116cd0f1b3873a0b66c380210c8768777b43deb735510c"
+    },
+    {
+      "path": "data/wo_c2f/population_004.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_004.npz",
+      "bytes": 12632,
+      "sha256": "aba5fa49de0ff895d68888171138bae8acacc47835b25394115cc810d3b20e2c"
+    },
+    {
+      "path": "data/wo_c2f/population_005.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_005.npz",
+      "bytes": 12611,
+      "sha256": "1a0c5fa048bca703cb55125403f46b2566a165f157fff1f7dad669b8517f4f97"
+    },
+    {
+      "path": "data/wo_c2f/population_006.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_006.npz",
+      "bytes": 12589,
+      "sha256": "b69b9a0759588ac9c939b58bbfcb3b376a81bca1b25f870e11c81d7d57bf27e0"
+    },
+    {
+      "path": "data/wo_c2f/population_007.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_007.npz",
+      "bytes": 12584,
+      "sha256": "ce3ad2e5af72d7ed872026725958e606a1ce4fda495ec936b7f8a1709f1f4099"
+    },
+    {
+      "path": "data/wo_c2f/population_008.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_008.npz",
+      "bytes": 12588,
+      "sha256": "72f248dfb785119efad612421d5f85750bdf962d16726d5b5ebb133269c120c5"
+    },
+    {
+      "path": "data/wo_c2f/population_009.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_009.npz",
+      "bytes": 12564,
+      "sha256": "0d284216fc59f23e0441cd2c0cec98952b7fae42dcb98ea4e08d6007c77e3b66"
+    },
+    {
+      "path": "data/wo_c2f/population_010.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_010.npz",
+      "bytes": 12530,
+      "sha256": "d91f5aaf098dae00c8135a90046945cc81d32bfecd738c1d5b14bd0c40b23e9a"
+    },
+    {
+      "path": "data/wo_c2f/population_011.npz",
+      "role": "actual sampled/mean morphology and CEM candidate data",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_011.npz",
+      "bytes": 12487,
+      "sha256": "70b535e4d3db55b7ccbe8dfa3d0313b1c12e44566b88c09358e8bd55615ecc06"
+    },
+    {
+      "path": "data/herd/replay_cpu_check.json",
+      "role": "documented CPU cross-device mismatch; not canonical video or GPU result",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/replay_cpu_check.json",
+      "bytes": 2033,
+      "sha256": "84bb86996ade53e660bab62bee02920c585d5725f2fa0cd77f51528ac85fb84c"
+    },
+    {
+      "path": "data/herd/replay_cpu_no_render.json",
+      "role": "documented CPU cross-device mismatch; not canonical video or GPU result",
+      "source_relative_to_reproduction": "outputs/pilot_obstacle_seed0_20261026/herd/replay_cpu_no_render.json",
+      "bytes": 1866,
+      "sha256": "b414472f0989e2513dceec2403a4184732286875f002d81c71dd1f97e858ffbc"
+    },
+    {
+      "path": "audit/geometry_diagnostics.json",
+      "role": "source audit or explicitly scoped geometry evidence",
+      "source_relative_to_reproduction": "sources/geometry_diagnostics.json",
+      "bytes": 12104,
+      "sha256": "cf5f2c2fc49299e390575e2f1e8372c0ca324883034f3d43c55fd91540e1e9fb"
+    },
+    {
+      "path": "audit/main_geometry_seed_checks.json",
+      "role": "source audit or explicitly scoped geometry evidence",
+      "source_relative_to_reproduction": "sources/main_geometry_seed_checks.json",
+      "bytes": 3052,
+      "sha256": "a1713db1c42b790105edb6dce288375f3767b0ab31604eea83e2f5a21ea47ba6"
+    },
+    {
+      "path": "audit/paper_specification.json",
+      "role": "source audit or explicitly scoped geometry evidence",
+      "source_relative_to_reproduction": "sources/paper_specification.json",
+      "bytes": 8357,
+      "sha256": "1dd032dc2a902d3c8cfcc6b3190ccfc960b76519ef0b3f9fa4f0131bb218fedc"
+    },
+    {
+      "path": "audit/repo_audit.md",
+      "role": "source audit or explicitly scoped geometry evidence",
+      "source_relative_to_reproduction": "sources/repo_audit.md",
+      "bytes": 16364,
+      "sha256": "3464abe11f270283be94a674bc92a9c19adb162777df5f3490923b525ad7e555"
+    },
+    {
+      "path": "audit/references.bib",
+      "role": "verified references",
+      "source_relative_to_reproduction": "report/references.bib",
+      "bytes": 1575,
+      "sha256": "be4ebcb3f8e7b922ac4632dcc30bfdefc93b6919970fbe3c4e36526596f1f512"
+    },
+    {
+      "path": "audit/traceability.tex",
+      "role": "assignment requirements and evidence mapping",
+      "source_relative_to_reproduction": "report/tables/traceability.tex",
+      "bytes": 2814,
+      "sha256": "b03103a5cadeca7efff97b5a5a2c69305bd9a04fcb6534bc0eaaf9dbef1b6af4"
+    },
+    {
+      "path": "audit/source_provenance.json",
+      "role": "official template and bibliographic source verification",
+      "source_relative_to_reproduction": "report/sources/source_provenance.json",
+      "bytes": 5178,
+      "sha256": "f891ead4e0158284e82f8616bf0cb88ed20f16a177a0230d6fa75e95b13f8d9e"
+    },
+    {
+      "path": "audit/tests.log",
+      "role": "23 completed unit/integration tests; not all possible validation checks",
+      "source_relative_to_reproduction": "tests.log",
+      "bytes": 2556,
+      "sha256": "85c88e111e73f2f0a2b2bef4c2f29f8591e9dedb1932793067a71c43b2e530ba"
+    },
+    {
+      "path": "media/herd_obstacle.mp4",
+      "role": "canonical CUDA1 replay; neither method reached the goal",
+      "source_relative_to_reproduction": "media/herd_obstacle.mp4",
+      "bytes": 80806,
+      "sha256": "e7bbcf5953f5f7e6c825d83a428bf1f5dbee91585aa455d8cee07c41c562f86f"
+    },
+    {
+      "path": "media/posters/herd_obstacle_step0000.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/herd_obstacle.mp4",
+      "frame_index": 0,
+      "simulation_step": 0,
+      "bytes": 23425,
+      "sha256": "92d92d7e4e94bc45f8568d1f5229c2172e9242c34a686eee53c520612f858dcd"
+    },
+    {
+      "path": "media/posters/herd_obstacle_step0500.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/herd_obstacle.mp4",
+      "frame_index": 250,
+      "simulation_step": 500,
+      "bytes": 13997,
+      "sha256": "a7b8bf23fae89839322ebdef968ec26cd6c50f15bef8fb0f93cf8f15ab9c0677"
+    },
+    {
+      "path": "media/posters/herd_obstacle_step1000.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/herd_obstacle.mp4",
+      "frame_index": 500,
+      "simulation_step": 1000,
+      "bytes": 25710,
+      "sha256": "ad0e4f7182207de4d098c045a5ab5da096d05aa2ab9831102ffef8d6d8554b2f"
+    },
+    {
+      "path": "media/wo_c2f_obstacle.mp4",
+      "role": "canonical CUDA1 replay; neither method reached the goal",
+      "source_relative_to_reproduction": "media/wo_c2f_obstacle.mp4",
+      "bytes": 170417,
+      "sha256": "af9183742845a533685e2004b4ce993a669e42fa161ec02ef8938176e9eff8cc"
+    },
+    {
+      "path": "media/posters/wo_c2f_obstacle_step0000.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/wo_c2f_obstacle.mp4",
+      "frame_index": 0,
+      "simulation_step": 0,
+      "bytes": 28292,
+      "sha256": "117b714dba3bebf05151a468e6aec2b3c430e2743ed8dda81ccaab3c5e51d02e"
+    },
+    {
+      "path": "media/posters/wo_c2f_obstacle_step0500.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/wo_c2f_obstacle.mp4",
+      "frame_index": 250,
+      "simulation_step": 500,
+      "bytes": 25315,
+      "sha256": "f9240b7ffe694862f9267d877a6c943c351736d13e27bf82686f57f85fba0dc7"
+    },
+    {
+      "path": "media/posters/wo_c2f_obstacle_step1000.png",
+      "role": "unaltered frame extracted from canonical MP4; not a new experiment",
+      "source_relative_to_reproduction": "media/wo_c2f_obstacle.mp4",
+      "frame_index": 500,
+      "simulation_step": 1000,
+      "bytes": 35299,
+      "sha256": "1ec21f05ea16cf382632be4c7cc18e99b0797154048669717313da581708fbf8"
+    },
+    {
+      "path": "data/results_table.csv",
+      "role": "slide-ready table derived without rounding from measured summaries/replays",
+      "bytes": 500,
+      "sha256": "21d618f45be67c67b13b04458c0a06f1afae562f2f8f5d130e0decd516799796"
+    },
+    {
+      "path": "media/posters/poster_capture.json",
+      "role": "source video/frame mapping",
+      "bytes": 987,
+      "sha256": "87e31a4b048666929bc6ccfb0979f883bdb6c126008acd6d260b77dcf4490bfd"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "task": "ObstacleTraverser-v0",
+  "method": "wo_c2f",
+  "seed": 0,
+  "device": "cuda:1",
+  "training_steps": 61440,
+  "evaluation_steps": 26000,
+  "wall_seconds": 1678.1569613423198,
+  "timing_seconds": {
+    "collection": 801.4380905795842,
+    "ppo": 12.714626129716635,
+    "evaluation": 863.4998106141575
+  },
+  "rejected_proposals": 10,
+  "initial_policy_sha256": "6420bf05ab6a202682c4db8b0c48aa277418f840345ee28f6a2393318b9f2282",
+  "best_observed_return": 0.1267960370539052,
+  "best_selection_kind": "best_population",
+  "best_design_stats": {
+    "group_count": 25,
+    "active_group_count": 22,
+    "actuator_group_count": 7,
+    "occupied_voxels": 22,
+    "actuator_voxels": 7,
+    "physical_connected_components": 1,
+    "hierarchy_level": -1
+  },
+  "best_checkpoint_evaluation": {
+    "valid": true,
+    "returns": [
+      0.1267960370539052,
+      0.1267960370539052,
+      0.1267960370539052
+    ],
+    "mean_return": 0.1267960370539052,
+    "std_return": 0.0,
+    "steps": 3000,
+    "episodes": [
+      {
+        "episode": 0,
+        "return": 0.1267960370539052,
+        "steps": 1000,
+        "terminated": false,
+        "truncated": true,
+        "x_start_m": 0.44999999999999996,
+        "x_end_m": 0.5767960370539051,
+        "displacement_m": 0.1267960370539052,
+        "goal_reached": false
+      },
+      {
+        "episode": 1,
+        "return": 0.1267960370539052,
+        "steps": 1000,
+        "terminated": false,
+        "truncated": true,
+        "x_start_m": 0.44999999999999996,
+        "x_end_m": 0.5767960370539051,
+        "displacement_m": 0.1267960370539052,
+        "goal_reached": false
+      },
+      {
+        "episode": 2,
+        "return": 0.1267960370539052,
+        "steps": 1000,
+        "terminated": false,
+        "truncated": true,
+        "x_start_m": 0.44999999999999996,
+        "x_end_m": 0.5767960370539051,
+        "displacement_m": 0.1267960370539052,
+        "goal_reached": false
+      }
+    ]
+  },
+  "final_mean_evaluation": {
+    "valid": true,
+    "returns": [
+      -0.04802694975754157
+    ],
+    "mean_return": -0.04802694975754157,
+    "std_return": 0.0,
+    "steps": 1000,
+    "episodes": [
+      {
+        "episode": 0,
+        "return": -0.04802694975754157,
+        "steps": 1000,
+        "terminated": false,
+        "truncated": true,
+        "x_start_m": 0.4571428571428571,
+        "x_end_m": 0.4091159073853155,
+        "displacement_m": -0.04802694975754157,
+        "goal_reached": false
+      }
+    ]
+  },
+  "cuda_peak_allocated_bytes": 305555968,
+  "note": "Single training seed; repeated deterministic episodes are not independent training seeds."
+}

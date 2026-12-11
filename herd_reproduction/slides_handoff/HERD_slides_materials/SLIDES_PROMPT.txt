@@ -1,0 +1,118 @@
+你是一名熟悉机器人设计、强化学习与学术汇报的演示文稿作者。请使用我提供的 HERD_slides_materials 文件夹，直接完成一套可编辑、可讲述、可核对数据来源的学术汇报 slides。不要只给大纲，也不要只把报告各页变成截图。
+
+【交付与默认设置】
+1. 输出可编辑 PowerPoint：HERD_ObstacleTraverser_Pilot.pptx；在本机支持时同时输出同内容 PDF。
+2. 默认 16:9、英文 slides 正文、中文 speaker notes；18 页主讲 + 4 页 backup，主讲约 15–18 分钟。如果我在本提示词前明确给了其他语言/时长，按我的设置调整。
+3. 每页含简洁的结论式标题、可读的图/表或示意图、必要的来源标记。讲稿标注预计时间、关键点和过渡，内容需能支持实际讲述，不能只是重复页面文字。
+4. 同时保存 speaker_notes_zh.md、slide_sources.md、delivery_checklist.md；如使用代码生成，再保存完整生成代码及所需相对路径素材。
+5. 先读取资料、制定页序，再生成实际文件、渲染检查、修正溢出和小字，最后报告交付路径。不必逐页征求确认。使用本机可用的 PowerPoint、LibreOffice、python-pptx 或其他实际具备的工具。若当前环境确实不能生成某格式，明确说明，提供完整替代内容/生成代码，不得假称文件已生成。
+6. 不需要重新训练模型、安装 EvoGym 或 CUDA。CUDA 1 是原实验使用的设备信息，不是制作 slides 的前置条件。
+
+【任务身份，不能混淆】
+- 原论文：Leveraging Hyperbolic Embeddings for Coarse-to-Fine Robot Design；作者 Heng Dong、Junyu Zhang、Chongjie Zhang；ICLR 2024。
+- 本次汇报：该方法在 EvoGym ObstacleTraverser-v0 上的 source-informed 工程重实现、等训练预算单种子 pilot、源码/几何审计和后续预算制定。
+- 团队任务来自 Kangzheng Liu 与 Runyang Li 两列，不能把两人写成原论文作者。可以标为“Reproduction team / report prepared for Kangzheng Liu and Runyang Li”，不要编造学校、导师、logo 或作者贡献。
+- 我们的报告采用 ICRA 版式，但原论文不是 ICRA 论文，本次也没有被 ICRA 接收的事实。
+- 用户后来明确把任务改为 ObstacleTraverser-v0，它对应论文 Appendix B.1.8。不要混入旧项目 Walker/BridgeWalker 的训练结果或视频。
+- 最核心结论：工程管线与单种子 pilot 已完成；本次未观察到 coarse-to-fine 转变、未到达任务终点、未复现论文完整性能。必须清楚呈现，不能包装成成功复现论文优势。
+
+【先读取哪些资料】
+先阅读 00_START_HERE.md 和 INPUTS_MANIFEST.json。路径以解压后的资料包根目录为准；JSON 里旧的 /home/vivian/... 是原实验 provenance，不能要求我的电脑存在这些路径。
+1. report/reproduction_report.pdf：本次 12 页正式报告。
+2. data/results_index.json、data/results_table.csv、data/herd/summary.json、data/wo_c2f/summary.json：真实结果。
+3. data/herd/iterations.csv、data/wo_c2f/iterations.csv、两组 evaluations.jsonl/config.json/replay.json：曲线、参数、原始评估和规范回放。
+4. data/main_budget.json：仅为后续主实验计划；data/validation.json：各项验证的真实通过/失败状态；data/task_audit.json：任务观测、动作与奖励核对。
+5. figures/：五组正式 PNG/PDF；plotted_data.json 和 plot_manifest.json 提供绘图数据与来源。可以重排/裁分面板，或从 CSV 重绘，但不能改数字、平滑出不存在的趋势或添加置信区间。
+6. media/herd_obstacle.mp4、media/wo_c2f_obstacle.mp4：仅这两份是规范 CUDA 1 演示。media/posters/ 是从这些真实视频提取的帧，不能当成额外实验。
+7. paper/HERD_ICLR2024_original.pdf、paper/Fig23_original_page25.png：原论文与原 Figure 23 所在页；Table 3 在原论文印刷页 28。必须与本次报告/实测图明确分名、分开引用。
+8. audit/：源码审计、论文规格、几何诊断、四 seed 的 CPU 几何预检、已核验参考文献。reference/reproduction_report_latex.zip 仅供进一步查看报告源文件，不必解压才能制作 slides。
+遇到冲突先查原始 CSV、summary/replay/config 与报告解释；原论文的结果不能覆盖我们的实测结果。无法核实的信息标明未测量/未确定，不补造。
+
+【必须准确使用的实测数据】
+两种方法都：seed=0；12 个 outer iterations；每轮候选 Nv=10；4 个 CPU simulator workers；每候选每 worker 128 个训练步。
+每轮物理训练 transitions = 10×4×128 = 5,120；每方法累计 = 61,440。仅训练预算相同，不是所有训练+评估交互数或墙钟耗时完全相同。
+主实验环境为 EvoGym 2.0.0、Gymnasium 1.0.0、PyTorch 2.5.1+cu124、NumPy 1.26.4、Python 3.10.22；策略运行于 CUDA 1 / NVIDIA RTX 6000 Ada Generation，物理仿真在 CPU。计时来自共享工作站，不可据此宣称隔离的算法速度优势。
+
+方法 | 训练步 | 评估步 | 最终 CEM mean 完整回合回报 | 最佳已保存验证回报 | 运行耗时秒
+HERD | 61,440 | 27,000 | 0.015160762745167922 | 0.018699522642404265 | 1046.4971436918713
+HERD w/o C2F | 61,440 | 26,000 | -0.04802694975754157 | 0.1267960370539052 | 1678.1569613423198
+
+正文通常显示四位小数：最终 mean 为 0.0152 / -0.0480；最佳验证为 0.0187 / 0.1268；耗时 1046.5 / 1678.2 秒，约 17.44 / 27.97 分钟。完整精度保留在来源文件和 backup。
+这两列回报是不同评价通道，排序相反，不能混合后声称某方法无条件胜出。
+“最佳已保存”是在验证中从 mean/population 等有效设计选择的检查点，存在 selection bias，不是独立测试集估计。HERD 选中 cem_mean，w/o C2F 选中 best_population。
+两份最佳模型均完整运行 1000 步后 time-limit truncation，goal_reached=false。对应实际位移分别为 0.018699522642404265 m 与 0.1267960370539052 m。这两个具体回合没有到终点；不要把回报在所有场景都解释成米，因为一般还有终止奖励/惩罚。
+HERD 全部 12 轮采样仍为 1 个 design group，未观察到粗到细转变。w/o C2F 的设计分组恒为 25 个潜在 cell groups；其最佳形态有 22 个占据体素、7 个 actuator groups。physical connected components 与 design groups 不是同一概念，有效机器人物理连通块数为 1。
+w/o C2F 有 1/12 轮的 CEM mean 无效；该 mean 的评估是缺失值，不是 0，也不是用 repaired/best-population 设计代替的 mean 评分。无效提案重采样计数为 10；HERD 为 0。
+每个最佳检查点的 3 次确定性回放得到相同分数，但它们不是 3 个独立训练 seed，不能据此生成跨 seed CI、显著性或“零方差性能稳定”的结论。
+
+【方法与实现，要讲清楚但不要堆满公式】
+- HERD Algorithm 1：嵌套空间聚类组织不同粒度设计；训练前构造层次树与 Sarkar 双曲嵌入；二维 tangent Gaussian 采样 v → exp_0(v) 映射到 Poincare disk → 按双曲距离找最近有效设计 → 使用共享策略收集轨迹 → joint PPO 更新 → 按候选 fitness 更新 elite mean，线性降低搜索噪声。
+- 不是直接在 disk 中做普通高斯，也不是把 disk 坐标直接作欧氏平均；不是学习一个 VAE 来生成本次嵌入。
+- w/o C2F Algorithm 4：125 维连续类型分数，按 channel-first 5×25 reshape，逐 cell 在五种材料上 argmax；不使用层次树或双曲最近邻；使用同类共享 Transformer/PPO。不是仅关闭“径向移动”，也不是固定机器人 PPO。
+- 同一方法内跨候选持续共享一个控制策略，不是每换机器人从零训一个新策略；两方法初始控制器参数指纹一致。
+- Transformer 为两级 attention：同组件 cells 内 attention → 聚合成 component tokens → 跨组件 attention；2 层、1 head、embedding 64、FF 128、dropout 0。每个 component 的 actuators 共用一次 Gaussian 指令，控制 std 固定 0.2。
+- 本地 cell token 为 23 维，global 为 14 维。真实原始任务观测为 2n+14，而非把论文中不一致的 n+14 简写直接当内存大小；solid 5×5 示例 n=36，真实 raw dim=86。
+- 保留 fork 的动作语义：physical target = clip(group_command+1, 0.6, 1.6)。zero command 对应原长度 1，不能直接把 zero command 当官方 stretch ratio。
+- PPO/归一化主要设定：gamma .99，GAE lambda .95，lr 2.5e-4 且线性衰减，clip .1，vf .5，entropy .01，epochs 8，obs/reward normalization 与 clipping ±10。完整参数放 backup。
+- CEM fitness 是 128 步片段的 discounted raw rollout return；slides 上的任务评价是最长 1000 步的完整确定性 raw episode return。两者必须分开标注。
+
+【必须披露的几何/源码边界】
+采用约 20k 个有效节点，c=1，设计分组层级 1/2/4/8/16，branch factor 16。公开代码和论文设置并非完全一致；本次是经过审计的新实现，不是原仓库原环境原参数逐字直接训练。
+在本次重建的完整 20k 树上使用 source-like tau=1.2 时，原点最近邻落到 16-group 细设计；这不是声称原公开代码的不同小树也必然有相同数字。
+显式选择 tau=5.0 后，该树原点解码为 1 group、向内边比例为 0，但最小边界余量约 2.95e-11，最大边长数值误差约 4.09e-6。tau=5 不是论文明确规定的参数，也不保证短 pilot 会发生 refinement。
+CEM 的 sigma 在程序里按 STD 使用，.2→.01；论文称它 variance，必须说明语义选择。本次 iid Gaussian 按论文伪代码执行，没有悄悄保留公开代码的 elite replay queue 或 current-level gate。
+几何图的区间是节点半径 min/max，不是 confidence interval。形态图的颜色代表材料，组边界代表共享控制组件。
+
+【验证结果，不能写成“全部检查通过”】
+- 23 项单元/集成测试通过；两种规范 CUDA 1 回放与各自保存评分完全一致：abs error=0，预设 tolerance=1e-5，归一化冻结。
+- HERD CPU 独立回放为 0.018977403483749933，对 GPU 0.018699522642404265 的差为 0.00027788084134566793，超过原定 tolerance，matches=false。
+- CPU 有/无 render 的这条轨迹相同；这不单独证明唯一数值原因。不可修改原 GPU 分数或事后放宽容差让结果“通过”。
+- validation.json 的 status=complete 只表示流程完成；all_checks_passed=false。必须呈现 canonical passed、cross-device failed 的区别。
+- 规范视频均 800×400、501 帧、25 fps、约 20.04 秒。视频表现必须与低回报和未到终点一致；不许换成原论文成功视频、Walker/Bridge视频或 AI 生成步态。
+
+【原文比较与未执行计划】
+原文 Figure 23 是约 25M transitions、4 个独立 seeds、均值与 95% CI 的任务级结果；本次每法 61,440 步仅为 25M 的 0.24576%。只作协议/预算/趋势的有边界比较，不猜画原曲线，不给本次单 seed 加原文 CI。
+原文 Table 3 中 ObstacleTraverser-v0：HERD 6.02±0.63；w/o C2F 1.45±0.13。这是 paper-reported reference，不是本次数据；± 的统计量未明确核定，不能擅自称 SD/SE/CI。不能拿不同预算的数值比值宣称算法退化/优胜倍数。
+后续 main plan：每方法/seed 189,440 个训练步 = 37×5,120；planned seeds 0/1/2/3。四 seed 仅做过 CPU 几何预检，没有执行这四个主训练。
+规划依据：每方法/seed 2 小时是研究者自选额度，不是用户硬限制；最慢实测轮次 155.1936565 秒；固定准备 2.1768111 秒；安全倍率 1.25；取整 J=floor((7200-2.1768111)/(1.25×155.1936565))=37。
+计划仍保留已测的 128-step candidate horizon，不要改写成“已经用论文 2048 rollout 完成主实验”。约两小时是带假设的预算估计，不是保证完成时间；paper 的 25M/4seed 仍未完成。
+
+【建议的18页主讲内容；可优化版式与叙事但不得删掉关键边界】
+1. 标题、原论文身份、复现团队与明确的 pilot 范围。
+2. 要回答什么：Setup / Pilot / Checkpoint 2；Kangzheng 与 Runyang 两列事项合并为一条证据链。
+3. ObstacleTraverser-v0：真实地形/视频帧、1000-step limit、观测与奖励，说明目标未达。
+4. 为什么 coarse-to-fine：少数组件先探索的原论文动机；标注它是方法假设而非本 pilot 已证明结果。
+5. HERD 主循环的可编辑流程示意：tree→Sarkar→tangent sample→nearest valid morphology→shared PPO→CEM。
+6. w/o C2F 对照：2D vs125D、decoder差异、共同控制器，避免混成固定机器人 baseline。
+7. 共享控制与动作适配：两级 attention、component action sharing、+1/clip。用一个简单组件例子。
+8. 源码/论文与几何审计：hierarchy.pdf/png；突出 tau 选择与数值边界，而非堆一页全部实现细节。
+9. 实验协议：seed/iterations/population/workers/horizon/版本/GPU；等训练预算，单列评估成本。
+10. 两种评价通道：CEM mean vs selected validation；缺失 mean、selection bias、无跨 seed CI。
+11. 结果表：最终 mean 与最佳有效验证必须同时列出；给出明确“排序依赖评价通道”的结论。
+12. pilot_returns：用真实 curves 展示早期行为与低回报；清楚区分 mean/population/best-observed 点线。
+13. pilot_diagnostics：HERD groups 全程1、tangent/disk norm、active/actuator groups；不能称已经看到C2F。
+14. 真实形态与两份规范视频：只说实际观察到的运动，明确1000步未达终点。
+15. 可复现性：23测试、same-CUDA1精确匹配、CPU差异保留；不要把验证完成写成全部通过。
+16. 对照原文 Figure23/Table3：明确两种数据来源、四seed/25M与单seed/61k的尺度差异。
+17. 预算决定：budget图、189,440步/37轮、四seed仅计划；公式与shared-workstation限制。
+18. 结论：已完成工程证据链，尚无论文级性能/C2F证据；下一步均标为 proposal，而非已运行。
+
+【4页backup】
+A. 双曲距离/exp map、Sarkar 参考对照与边界精度，解释 tau1.2/5 的具体诊断对象。
+B. 完整超参数、paper/code/本次差异表；128 vs2048、STD vs variance、iid vs elite queue、现代软件栈。
+C. Kangzheng/Runyang 全部事项 traceability 与实际证据文件，说明原截图 Walker 已被用户改为本任务；未知的截图参考编号不伪造。
+D. Q&A 与复现入口：为何单 seed 不足、为何两种排名不同、为何GPU pass而CPU fail、main尚未执行、后续尺度/预算/多seed实验如何单独检验。
+
+【视觉与制作要求】
+- 使用简洁科研风格：白色/浅底、深色文字、两方法颜色与附件图例一致，配不同线型/标记。不要给失败项用成功绿色勾。
+- 主文标题约32–40pt、正文尽量24pt以上。原图缩小后轴标签不清晰时，从真实CSV重画大字版本；允许拆图，不允许改数据或截断关键坐标制造提升。
+- 不直接贴12页报告当slides；每页一个主要信息，优先流程、对照图、可编辑表格。复杂公式与全部参数放backup。
+- 图的 min/max 不是CI；所有示意性层次/精细机器人必须标“schematic / not observed in this pilot”。
+- 视频优先嵌入MP4；不支持时放真实poster及素材相对路径，并说明未内嵌，不能生成失效假链接。PDF预览不能播放视频时保留poster和说明。
+- 时间不够时，现场只播放每个视频数秒，但保留完整附件；若制作剪辑，明确是片段，不能隐藏最终未达终点。
+- 数据展示四位小数即可，底层保留全精度。每页speaker notes写来源相对路径；slide_sources.md记录页码→具体输入文件/字段。
+- 讨论失败原因时区分已观测事实与假设。较小预算、几何尺度、噪声衰减、horizon等只能列为待控制实验检验的因素，不要假装已经做过因果ablation。
+
+【最终自检与交付】
+逐项核对：目标v0与原论文ICLR身份；61,440等训练步但eval不同；两回报通道未混；未C2F/未达goal；单seed无CI；三repeat不当三seed；CUDA成功与CPU失败并列；189,440/four seeds仍计划；所有图与数字可追到附件；无 invented affiliation、引用、结果、成功步态；PPTX文字和表格可编辑，字体/图/视频不溢出，PDF与PPTX一致。
+生成实际文件后，给出PPTX、PDF（若可生成）、中文讲稿、来源映射、生成源码/依赖和检查清单的本地路径。不要停在“我可以制作”。

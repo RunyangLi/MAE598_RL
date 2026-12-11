@@ -1,0 +1,241 @@
+{
+  "title": "Leveraging Hyperbolic Embeddings for Coarse-to-Fine Robot Design",
+  "authors": [
+    "Heng Dong",
+    "Junyu Zhang",
+    "Chongjie Zhang"
+  ],
+  "venue": "ICLR 2024",
+  "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/158f036baa5b80a4fe2af094de8f7539-Paper-Conference.pdf",
+  "arxiv": "2311.00462v3",
+  "official_code": "https://github.com/drdh/HERD",
+  "page_numbers_are": "1-based printed PDF page numbers",
+  "critical_task_number_correction": {
+    "Walker-v0": "Appendix B.1.1, pages 14-15",
+    "ObstacleTraverser-v0": "Appendix B.1.8, page 17",
+    "BridgeWalker-v0": "Figure 25, page 27; absent from Figure 23 and Appendix B.1's 15-task suite"
+  },
+  "table_1": {
+    "page": 22,
+    "design": {
+      "poincare_dimension": 2,
+      "curvature_c": 1.0,
+      "hierarchy_nodes_approx": 20000,
+      "cem_population_size": 10
+    },
+    "ppo": {
+      "use_gae": true,
+      "gae_lambda": 0.95,
+      "learning_rate": 0.00025,
+      "linear_learning_rate_decay": true,
+      "policy_clip": 0.1,
+      "value_loss_coefficient": 0.5,
+      "entropy_coefficient": 0.01,
+      "steps_per_rollout": 2048,
+      "processes": 4,
+      "optimizer": "Adam",
+      "evaluation_interval": 10,
+      "evaluation_interval_unit": "not specified by the table; resolve against released code",
+      "gamma": 0.99,
+      "clipped_value_function": true,
+      "observation_normalization": true,
+      "observation_clip": [
+        -10,
+        10
+      ],
+      "reward_normalization": true,
+      "reward_clip": [
+        -10,
+        10
+      ],
+      "policy_epochs": 8
+    },
+    "transformer": {
+      "layers": 2,
+      "attention_heads": 1,
+      "embedding_dimension": 64,
+      "feedforward_dimension": 128,
+      "activation": "ReLU",
+      "dropout": 0.0
+    }
+  },
+  "algorithm_1": {
+    "page": 6,
+    "design_grid": [
+      5,
+      5
+    ],
+    "cell_types": [
+      "empty",
+      "rigid",
+      "soft",
+      "horizontal_actuator",
+      "vertical_actuator"
+    ],
+    "hierarchy_group_counts": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "cluster_features": "cell initial spatial positions; previous clustering becomes next clustering input",
+    "coarse_control": "aggregation also removes independent control degrees of freedom among grouped cells",
+    "hierarchy": "parent design is coarser; children share a finer partition and are similar to parent up to one component's type",
+    "embedding": "training-free recursive Sarkar construction; root at disk origin",
+    "initial_cem_mean": "zero vector in tangent/Euclidean space",
+    "sampling": "v_i ~ Normal(mu, diag(sigma)); zbar_i = exp_0^c(v_i)",
+    "decoder": "nearest pre-embedded valid design in Poincare geodesic distance",
+    "controller": "one shared Transformer policy across designs, not independent per-body policy training",
+    "iteration_order": [
+      "sample population",
+      "collect trajectories for decoded designs using shared policy",
+      "update shared policy with PPO on collected data",
+      "average elite tangent-space samples to update mu",
+      "linearly decrease sigma"
+    ],
+    "cem_sigma_initial": 0.2,
+    "cem_sigma_final": 0.01,
+    "cem_sigma_definition_caution": "Paper calls sigma variance; released code is needed to determine the sampler's operational convention.",
+    "fitness": "discounted sum_t gamma^t r_t according to Section 4.2",
+    "final_design": "nearest valid disk embedding to exp_0^c(mu)"
+  },
+  "algorithm_4": {
+    "page": 24,
+    "method": "HERD w/o C2F",
+    "search_shape": [
+      25,
+      5
+    ],
+    "search_dimension": 125,
+    "sampling": "Gaussian sample v_i shaped 25x5, representing scores/probabilities for each cell type",
+    "decoder": "per-cell argmax along five types; no hierarchy or hyperbolic nearest-node decoder",
+    "controller": "same shared Transformer and PPO as HERD",
+    "cem_update": "mean of elite v_i; linearly decreasing sigma",
+    "final_design": "per-cell argmax of mu",
+    "not_equivalent_to": [
+      "finest leaves of the HERD hierarchy",
+      "random search over the hierarchy",
+      "fixed body PPO",
+      "HERD with only the radial movement disabled"
+    ]
+  },
+  "walker_observation_reward": {
+    "appendix": "B.1.1",
+    "observations": [
+      "robot COM velocity, 2 coordinates",
+      "all robot point positions relative to COM, 2 coordinates per point"
+    ],
+    "dimension_corrected": "2 + 2*n_point_masses; Appendix writes n+2 despite defining c as 2n-dimensional",
+    "base_reward": "delta robot COM x position",
+    "goal_bonus": 1,
+    "code_only_checks_needed": [
+      "episode TimeLimit",
+      "numerical-instability penalty",
+      "goal x threshold",
+      "physical action range",
+      "version-specific wrapper observation representation"
+    ],
+    "obstacle_traverser_b_1_8_difference": "Adds orientation and 11 floor-height readings; goal bonus +2; rotation beyond 90 degrees penalized -3. This is a different task."
+  },
+  "figure_23": {
+    "page": 25,
+    "x_axis": "T (mil): environment timesteps in millions, extending to approximately 25 million",
+    "y_axis": "Episode Reward",
+    "curves": [
+      "HERD",
+      "NGE",
+      "HERD w/o HE",
+      "HERD w/o C2F"
+    ],
+    "legend_colors": {
+      "HERD": "red",
+      "NGE": "blue",
+      "HERD w/o HE": "brown",
+      "HERD w/o C2F": "green"
+    },
+    "statistics": "Four random seeds; mean and 95% confidence interval (Section 5.1). Exact confidence estimator not specified.",
+    "tasks_row_major": [
+      "Walker-v0",
+      "DownStepper-v0",
+      "Jumper-v0",
+      "Flipper-v0",
+      "Pusher-v0",
+      "Carrier-v0",
+      "UpStepper-v0",
+      "ObstacleTraverser-v0",
+      "Thrower-v0",
+      "PlatformJumper-v0",
+      "ObstacleTraverser-v1",
+      "Hurdler-v0",
+      "Traverser-v0",
+      "Carrier-v1",
+      "GapJumper-v0"
+    ],
+    "smoothing_and_raw_data": "not supplied in the paper; do not claim that a digitized trace is raw experiment data",
+    "pilot_comparison_limit": "Short single-seed pilot may show engineering correctness and early trends; it cannot reproduce the full-budget four-seed confidence bands."
+  },
+  "table_3_walker": {
+    "page": 28,
+    "HERD": [
+      9.74,
+      0.81
+    ],
+    "NGE": [
+      7.16,
+      0.41
+    ],
+    "HERD_w_o_HE": [
+      8.07,
+      0.32
+    ],
+    "HERD_w_o_C2F": [
+      2.76,
+      2.49
+    ],
+    "caution": "The paper does not explicitly define the plus/minus statistic at Table 3 itself. Preserve the printed notation instead of assuming SD or SE."
+  },
+  "hardware_reference": {
+    "gpu": "NVIDIA GTX 2080 Ti as printed in paper",
+    "cpu_count": 80,
+    "reference_task": "ObstacleTraverser-v0",
+    "training_steps": 25000000,
+    "approx_hours": 28,
+    "ram_gb": 4,
+    "vram_gb": 1,
+    "caution": "This is a paper hardware reference, not a measurement or budget prediction for this workstation."
+  },
+  "not_specified_in_paper": [
+    "CEM elite count or fraction",
+    "Sarkar tau/scaling value",
+    "exact hierarchy generation and invalid-body repair/rejection procedure",
+    "operational sigma variance-versus-standard-deviation convention",
+    "exact initial mean for Algorithm 4 beyond initialization",
+    "minibatch count/size",
+    "Adam epsilon and gradient clipping threshold",
+    "precise evaluation_interval units and evaluation episode count",
+    "random seed identities",
+    "confidence interval estimator",
+    "curve smoothing or raw traces"
+  ],
+  "active_reproduction_task": "ObstacleTraverser-v0",
+  "scope_update": "User explicitly replaced the screenshot Walker task with ObstacleTraverser; main report and both pilots use v0.",
+  "obstacle_observation_reward": {
+    "appendix": "B.1.8",
+    "observations": [
+      "COM velocity (2)",
+      "orientation (1)",
+      "relative point-mass positions (2*n)",
+      "floor profile (11, sight distance 5)"
+    ],
+    "dimension_corrected": "2*n+14; paper writes n+14 despite defining relative configuration as 2*n",
+    "official_max_episode_steps": 1000,
+    "base_reward": "COM delta x in meters",
+    "goal_x_threshold_m": 7.9,
+    "goal_bonus": 2,
+    "inversion_condition": "pi/2 < orientation < 3*pi/2",
+    "inversion_penalty": -3,
+    "instability_penalty": -3,
+    "implementation_evidence": "task_audit.json; herd/envs.py; tests/test_envs.py; sources/repo_audit.md"
+  }
+}

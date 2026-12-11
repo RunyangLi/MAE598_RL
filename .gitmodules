@@ -1,0 +1,3 @@
+[submodule "herd_reproduction/vendor/HERD"]
+	path = herd_reproduction/vendor/HERD
+	url = https://github.com/drdh/HERD.git

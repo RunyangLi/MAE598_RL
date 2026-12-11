@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/EvolutionGym/evogym",
+  "commit": "f63c649c688adda1accad5f86731aad96606388a",
+  "version": "2.0.0",
+  "robot": "examples/world_data/speed_bot.json",
+  "robot_git_blob_sha": "9f7694774a245760cc5c96104ed01792f7a5d31b",
+  "license": "MIT",
+  "task_documentation": "https://evolutiongym.github.io/all-tasks/walking.html",
+  "implementation": "Uses official pip evogym==2.0.0 tasks, unchanged. PPO adapted from main/examples/ppo; n_envs=4 and batch_size=128 for 4 minibatches per rollout. No observation/reward normalization; constant learning rate. Optional rescale_actions maps the policy Box [-1,1] onto official actuator targets [0.6,1.6]; config.json records this and replay restores it.",
+  "tasks": [
+    "Walker-v0",
+    "BridgeWalker-v0"
+  ]
+}

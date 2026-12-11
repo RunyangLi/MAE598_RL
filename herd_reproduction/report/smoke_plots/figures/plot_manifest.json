@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-10-26T14:56:16.691606-07:00",
+  "script": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/plot_results.py",
+  "script_sha256": "f191762d6f041044e74dda7396756b826513f86b52997886b9ffa1496202cd08",
+  "suite": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026",
+  "destination": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/report/smoke_plots/figures",
+  "matplotlib": "3.9.4",
+  "numpy": "1.26.4",
+  "dimensions": "6.7-inch full width; per-panel labels and no global plot title",
+  "fonts": "STIX serif, embedded Type42; PNG 300 dpi",
+  "sources": [
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/best_design.npz",
+      "sha256": "5143d61963e346f4883321641a4506a14a39ec02361f7b585bbca26c63308029"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/config.json",
+      "sha256": "fb3f39a3d367043506a9fa727450e4746865c773329913b8823db74b6032ca2a"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/iterations.csv",
+      "sha256": "05da06368767fa23c14d3017d47a6a2acb2a06f2854c6f5f3579f31af8565731"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/population_000.npz",
+      "sha256": "3138ba75c6748315b01b9abf80c9e6ff09b487bc09bea568f809d01f4ffaf8ea"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/population_001.npz",
+      "sha256": "cd49465caa8be0806c73a9d98cfdb240a1f5d80892c25df714fb9a5d2c4778c9"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/herd/summary.json",
+      "sha256": "4afc02b7e0b4e5013b94194cddf01eb2ec2e6395424f0ba845293b214a3fb4d2"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/hierarchy_diagnostics.json",
+      "sha256": "dd914db57a63ba972563d2c4ddf4b6b9801ecb4d91650c1957fb9c3a9f79d96a"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/suite_summary.json",
+      "sha256": "1e99edb84acf528501c8d097ead4e07026f6f38030b1b5d1bf2738f77f275ac8"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/best_design.npz",
+      "sha256": "aa57ee0845d46100b802ac18eefd40703d29644b1f73693db35bc967d1281ff0"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/config.json",
+      "sha256": "35080c7f3d8b0737d2e524ead7f91cb328977a7bd1c902e085816866ffbea9c6"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/iterations.csv",
+      "sha256": "c874941fdf74d55aa02d25393ab811d3d4ff96d6307a4208ebfe8d14edbf071d"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/population_000.npz",
+      "sha256": "49c5cdb8ad603073136e3f5b676488ea5333f8ef843002bf9243d0a82b15f68f"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/population_001.npz",
+      "sha256": "8d5238a376d183102b5045288ab21c8864f3b865297c14f34a7a64bbe0f16455"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/smoke_20261026/wo_c2f/summary.json",
+      "sha256": "311952b3948e1246efd82c9e1c7c5c38de6f935bd3ab186614ecfe15a4e8e88e"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/report/smoke_finalize/main_budget.json",
+      "sha256": "1cd4bc8c29c1ab3638929af11d92eaf26ab2296800d3e503f7eb35883ae07ba3"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/sources/geometry_diagnostics.json",
+      "sha256": "cf5f2c2fc49299e390575e2f1e8372c0ca324883034f3d43c55fd91540e1e9fb"
+    }
+  ],
+  "notes": [
+    "Returns have no confidence band: there is one independently trained seed. Dotted validation and best-checkpoint markers have selection bias.",
+    "Design diagnostics describe the exact decoded mean, including invalid flat means. Physical pieces are distinct from design groups; a valid occupied robot has one connected piece.",
+    "Hierarchy intervals are node minima/maxima, not confidence intervals or distances of a mean-radius node. Different source/suite N are explicitly labeled (not interchangeable in smoke plots).",
+    "Morphology columns show actual decoded means after zero-indexed outer iterations and the selected checkpoint. Color denotes material, not group; dark internal lines denote group boundaries. Smoke midpoints may repeat the first iteration when there are only two iterations.",
+    "Main-budget bars are estimates from the supplied main_budget.json, not executed runs. The plotting script does not invent or optimize a budget."
+  ],
+  "figures": [
+    "pilot_returns",
+    "pilot_diagnostics",
+    "hierarchy",
+    "morphologies",
+    "budget"
+  ]
+}

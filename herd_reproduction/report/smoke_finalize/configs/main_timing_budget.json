@@ -1,0 +1,16 @@
+{
+  "task": "ObstacleTraverser-v0",
+  "method": "all",
+  "seed": 0,
+  "iterations": 108,
+  "population": 4,
+  "workers": 2,
+  "rollout_steps": 8,
+  "epochs": 2,
+  "minibatches": 2,
+  "hierarchy_size": 256,
+  "tau": 5.0,
+  "branch_factor": 16,
+  "final_eval_episodes": 3,
+  "device": "auto"
+}

@@ -1,0 +1,32 @@
+\section{Benchmark and Observation Contract}
+\subsection{Official Task and Physical State}
+\task\ rewards progress across terrain that becomes increasingly bumpy. Appendix B.1.8 describes it as a medium-difficulty task~\cite{dong2024herd}. The installed official EvoGym task supplies the world, soft-body physics, and raw reward. The reconstruction changes neither the terrain to simplify the pilot nor the reward to make an early curve look favorable.
+
+Let $p_{j,t}\in\R^2$ be the position of robot point mass $j$, and let $\bar p_t$ be their mean. With $n$ robot points, the relative configuration is
+\begin{equation}
+ c_t=\operatorname{vec}\bigl([p_{j,t}-\bar p_t]_{j=1}^n\bigr)\in\R^{2n}.
+\end{equation}
+The raw task observation concatenates center velocity, orientation, this configuration, and eleven floor-height readings around the robot. Its dimension is $2n+14$. Appendix B.1.8 prints $n+14$ while defining the relative configuration to have $2n$ entries; we resolve this notational inconsistency against the executable API. For the tested solid $5\times5$ body, the simulator has 36 point masses and returns 86 values, as recorded in \code{task\_audit.json}. Its size therefore depends on the morphology. A fixed observation vector designed for one body would not be a valid shared-controller interface for all designs.
+
+The principal raw reward is the change in center-of-mass $x$ position,
+\begin{equation}
+ r_t^{\rm base}=\bar p_{x,t+1}-\bar p_{x,t}.
+\end{equation}
+The task additionally awards a goal bonus of $2$ when the robot center passes $x=7.9$ m, and imposes a one-time penalty of $-3$ for a flipped orientation, $\theta\in(\pi/2,3\pi/2)$. These events end the episode. Simulator instability incurs another $-3$ penalty; simultaneous conditions can contribute more than one penalty. These checks are retained through the official task implementation. The registered time limit is \emph{1,000 steps}, which differs from the earlier project's Walker limit of 500. The evaluator sums every reward, including the terminal transition. Consequently, raw episode return is not generally equal to displacement in meters. Both quantities are recorded.
+
+Termination and truncation are separate signals under Gymnasium. Reaching a goal, rotating beyond the allowed range, or a simulator failure is not interchangeable with reaching a time limit. An evaluation limit is recorded explicitly when it ends a trial before the underlying task would end it. These distinctions matter both for return accounting and for value bootstrapping.
+
+\subsection{A Fixed-Grid Modular Encoding}
+Each candidate occupies a $5\times5$ grid with material IDs $0$ through $4$: empty, rigid, soft, horizontal actuator, and vertical actuator. The controller processes all 25 potential cells while masks identify occupied and actuated cells. For an occupied cell, the local feature vector contains the relative coordinates of its four corners (eight values), a five-way material one-hot vector, and five-way row and column one-hot vectors. Thus each local token has 23 inputs.
+
+The global observation has 14 entries for this task: two center-velocity coordinates, orientation, and eleven floor-height readings. Geometry-independent masks and a component-assignment matrix accompany these observations. They are not whitened as continuous state features. A corner-index map is checked against the simulator's point-mass allocation order; blindly deduplicating corner coordinates in an arbitrary order can attach a valid-looking observation to the wrong physical point.
+
+\subsection{Commands Are Offsets, Not Physical Lengths}
+The HERD repository's fork adds $1$ to controller commands before clipping to actuator stretch ratios. The modern official task expects physical ratios directly. The adapter preserves the fork's semantics explicitly:
+\begin{equation}
+ a^{\rm phys}_{j,t}=\clip\bigl(1+u_{g(j),t},\,0.6,\,1.6\bigr),
+ \label{eq:action}
+\end{equation}
+where $g(j)$ is the component of actuator cell $j$. A zero command means the original actuator length, $1$. Passing $u$ straight to the modern task would silently change the experiment. Non-actuator cells receive no physical action, even though they can contribute observation tokens.
+
+When a candidate changes, its previous simulator is closed and a new official task instance is constructed with the new body and connectivity. Episodes from distinct morphologies do not share a physical simulator state. Controller and normalizer parameters persist across these changes; physical point arrays and masks are reconstructed for the new body.

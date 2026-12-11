@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-10-26T15:17:16.700387-07:00",
+  "status": "planned_not_executed",
+  "wall_allowance_seconds": 7200.0,
+  "allowance_per": "method and training seed",
+  "safety_factor": 1.25,
+  "fixed_seconds": 2.176811113022268,
+  "measured_slowest_iteration_seconds": 155.19365653768182,
+  "conservative_training_throughput": 32.991039158593686,
+  "common_training_budget": 189440,
+  "iterations": 37,
+  "steps_per_iteration": 5120,
+  "paper_reference_budget": 25000000,
+  "planned_training_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "budget_policy": "Researcher-selected 2-hour allowance per method/seed; not a user-imposed limit. Round complete matched outer iterations using slowest measured pilot iteration and 25% margin.",
+  "assumptions": [
+    "same candidate horizon, workers, population, normalization and per-iteration evaluation as pilot",
+    "linear cost extrapolation is a plan, not a measured completion time",
+    "shared-workstation contention and changing morphologies can change cost",
+    "retains 128-step candidate segments; not a claim of matching Table 1 2048-step rollouts"
+  ],
+  "methods": [
+    {
+      "method": "herd",
+      "pilot_wall_seconds": 1046.4971436918713,
+      "pilot_training_steps": 61440,
+      "pilot_throughput": 58.710145909476346,
+      "estimated_main_seconds": 7179.883425980806,
+      "reference_25m_seconds_without_safety": 757781.5260628995
+    },
+    {
+      "method": "wo_c2f",
+      "pilot_wall_seconds": 1678.1569613423198,
+      "pilot_training_steps": 61440,
+      "pilot_throughput": 36.611593203329164,
+      "estimated_main_seconds": 7179.883425980806,
+      "reference_25m_seconds_without_safety": 757781.5260628995
+    }
+  ]
+}

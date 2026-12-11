@@ -1,0 +1,14 @@
+{
+  "pid": 453477,
+  "started_at": "2026-11-22T10:46:31.185348-07:00",
+  "command": [
+    "/home/vivian/Desktop/runyangl/evogym/run.sh",
+    "queue_after_deepsdf.py",
+    "--plan",
+    "/home/vivian/Desktop/runyangl/evogym/queues/ppo_after_deepsdf_20261122/plan.json"
+  ],
+  "log": "/home/vivian/Desktop/runyangl/evogym/queues/ppo_after_deepsdf_20261122/supervisor.log",
+  "plan": "/home/vivian/Desktop/runyangl/evogym/queues/ppo_after_deepsdf_20261122/plan.json",
+  "ssh_independent": true,
+  "purpose": "Wait for successful DeepSDF completion and CPU export, then run ordinary PPO Jumper/UpStepper/Balancer"
+}

@@ -1,0 +1,92 @@
+{
+  "validated_at": "2026-10-25T18:37:42.809293-07:00",
+  "default_device": "cuda:1",
+  "versions": {
+    "evogym": "2.0.0",
+    "gymnasium": "1.0.0",
+    "numpy": "1.26.4",
+    "torch": "2.5.1+cu124",
+    "stable-baselines3": "2.4.1",
+    "imageio": "2.36.1"
+  },
+  "checks": {
+    "official_environments_and_500_step_limits": "passed",
+    "real_physics_action_mapping_equivalence": "passed",
+    "cuda_1_tensor_allocation": "passed",
+    "cuda_visible_devices_1_maps_to_logical_cuda_0": "passed",
+    "empty_cuda_mask_falls_back_to_cpu": "passed",
+    "pip_dependency_check": "passed",
+    "reloaded_best_models_match_training_evaluation": "passed",
+    "gif_and_mp4_exports": "passed"
+  },
+  "default_runs": {
+    "Walker-v0": "runs/Walker-v0/20261025_180324_270681_seed42",
+    "BridgeWalker-v0": "runs/BridgeWalker-v0/20261025_180938_834551_seed42"
+  },
+  "runs": [
+    {
+      "env_id": "BridgeWalker-v0",
+      "run_dir": "runs/BridgeWalker-v0/20261025_180938_834551_seed42",
+      "rescale_actions": false,
+      "device": "cuda:1",
+      "seed": 42,
+      "timesteps": 1000448,
+      "random_mean_return": 0.10093028345867405,
+      "best_mean_return": 2.698438,
+      "replay_return": 2.6984377552831873,
+      "replay_displacement_m": 2.6984377552831864,
+      "goal_reached": false,
+      "gif": "media/bridge_walker.gif",
+      "video": "media/bridge_walker.mp4",
+      "media_size": [
+        800,
+        400
+      ],
+      "media_frames": 251,
+      "media_fps": 25.0
+    },
+    {
+      "env_id": "BridgeWalker-v0",
+      "run_dir": "runs/BridgeWalker-v0/20261025_182004_265352_seed42",
+      "rescale_actions": true,
+      "device": "cuda:1",
+      "seed": 42,
+      "timesteps": 200192,
+      "random_mean_return": 0.10334065559994937,
+      "best_mean_return": 2.012769,
+      "replay_return": 2.0127687860152794,
+      "replay_displacement_m": 2.0127687860152794,
+      "goal_reached": false,
+      "gif": "media/bridge_walker_rescaled.gif",
+      "video": "media/bridge_walker_rescaled.mp4",
+      "media_size": [
+        800,
+        400
+      ],
+      "media_frames": 251,
+      "media_fps": 25.0
+    },
+    {
+      "env_id": "Walker-v0",
+      "run_dir": "runs/Walker-v0/20261025_180324_270681_seed42",
+      "rescale_actions": false,
+      "device": "cuda:1",
+      "seed": 42,
+      "timesteps": 1000448,
+      "random_mean_return": 0.021798682477892063,
+      "best_mean_return": 3.274121,
+      "replay_return": 3.2741206815740247,
+      "replay_displacement_m": 3.2741206815740242,
+      "goal_reached": false,
+      "gif": "media/walker.gif",
+      "video": "media/walker.mp4",
+      "media_size": [
+        800,
+        400
+      ],
+      "media_frames": 251,
+      "media_fps": 25.0
+    }
+  ],
+  "scope": "Official unchanged Walker-v0 and BridgeWalker-v0 tasks with fixed speed_bot and PPO; no morphology search or claim to reproduce published benchmark scores. All saved demo episodes reached the 500-step time limit before reaching the goal."
+}

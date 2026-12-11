@@ -1,0 +1,66 @@
+{
+  "cpu_only": true,
+  "cuda_initialized": false,
+  "seed": 42,
+  "fixed_robot": "speed_bot, 4x5,10 actuators",
+  "reset_and_step_checks": [
+    {
+      "env": "Climber-v0",
+      "observation_dimension": 58,
+      "action_dimension": 10,
+      "official_episode_limit": 400,
+      "finite": true
+    },
+    {
+      "env": "Climber-v1",
+      "observation_dimension": 58,
+      "action_dimension": 10,
+      "official_episode_limit": 600,
+      "finite": true
+    },
+    {
+      "env": "Climber-v2",
+      "observation_dimension": 66,
+      "action_dimension": 10,
+      "official_episode_limit": 1000,
+      "finite": true
+    }
+  ],
+  "unchanged_parameters": {
+    "learning_rate": 0.00025,
+    "n_steps": 128,
+    "batch_size": 128,
+    "n_epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "ent_coef": 0.01,
+    "clip_range": 0.1
+  },
+  "existing_validated_pipeline": "/home/vivian/Desktop/runyangl/evogym/queues/ppo_after_deepsdf_20261122/validation.json",
+  "actual_background_startup": {
+    "verified_at": "2026-11-22T18:59:48.294482-07:00",
+    "supervisor_pid": 923719,
+    "running": [
+      {
+        "task": "Climber-v0",
+        "pid": 923725,
+        "verified_timesteps": 40960,
+        "optimizer_updates": 316,
+        "run_directory": "/home/vivian/Desktop/runyangl/evogym/runs/ppo_climbers_20261122/Climber-v0/20261122_185834_650425_seed42",
+        "transition_recording_active": true
+      },
+      {
+        "task": "Climber-v1",
+        "pid": 923726,
+        "verified_timesteps": 40960,
+        "optimizer_updates": 316,
+        "run_directory": "/home/vivian/Desktop/runyangl/evogym/runs/ppo_climbers_20261122/Climber-v1/20261122_185834_657790_seed42",
+        "transition_recording_active": true
+      }
+    ],
+    "queued": "Climber-v2",
+    "all_checks_passed": true
+  }
+}

@@ -1,0 +1,13 @@
+\section{Introduction}
+Robot co-design couples a discrete morphology problem to a continuous control problem. Changing a voxel material or joining cells into one controlled component changes the robot's dynamics, the number of independent actions, and the interpretation of a trajectory. A controller that works for one morphology is therefore not sufficient evidence that a co-design algorithm has been reproduced. EvoGym supplies a common simulator and task suite for studying this coupling~\cite{bhatia2021evogym}.
+
+HERD addresses the design side by organizing robots from coarse to fine, embedding this hierarchy in a Poincar\'e disk, and adapting a cross-entropy method (CEM) in a tangent space~\cite{dong2024herd}. A coarse robot has groups of cells that share a material and a control command. Refining these groups increases the design and control degrees of freedom while retaining the physical grid. A shared Transformer controller is trained with proximal policy optimization (PPO)~\cite{schulman2017ppo} across the candidate robots. In the ablation \flatmethod, the controller and PPO remain, but design search uses independent five-way cell scores instead of a hierarchy or disk decoder.
+
+The reproduction has three evidence levels: a source audit of the paper and released defaults, a common implementation preserving their algorithmic distinction, and a matched single-seed pilot with attributable design, control, reward, and timing records. A correct decoder establishes an implementation prerequisite; task performance requires the measured joint design--control experiment.
+
+The final requested task is \task. An earlier assignment screenshot named Walker while pointing to Appendix B.1.8; the subsequent user instruction replaced Walker with ObstacleTraverser. The current scope follows that instruction, so B.1.8 now matches the task. Earlier Walker and BridgeWalker work in the surrounding project is background, not an additional result set in this report.
+
+The comparison holds the controller, optimizer, population, workers, and transition budget fixed. A source ledger and requirements matrix identify the evidence for each deliverable. Geometry diagnostics explicitly check whether a zero CEM mean decodes to a coarse robot; a disk illustration cannot establish that behavior.
+
+\subsection{Scope of the Claims}
+This source-informed reimplementation uses modern EvoGym and Gymnasium interfaces. Its measurements describe this artifact, rather than execution of the historical repository unchanged. The paper provides experimental context; a short pilot is not a new benchmark ranking. The author line identifies the report's intended recipients rather than certifying individual execution.

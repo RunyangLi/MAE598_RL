@@ -1,0 +1,24 @@
+\section{Source and Requirement Audit}
+\subsection{Evidence and Version Boundaries}
+The primary scientific source is the ICLR 2024 HERD paper~\cite{dong2024herd}. Equations (1), (2), (5), and (6) define the distance, origin map, reflection, and recursive embedding construction. Algorithm 1 specifies the hierarchy-based design--control loop; Algorithm 4 specifies the flat ablation. Table 1 supplies design, PPO, and Transformer settings. Appendix B.1.8 defines the requested task, and Figure 23 provides the full task-level ablation curves.
+
+The released repository is pinned to commit \path{9fbdf8c7c369fe36b685d93fa64dcc2901f21612} at \url{https://github.com/drdh/HERD}. A clean vendor checkout is retained for inspection. It is not placed ahead of the installed EvoGym package on the Python path, because doing so would silently switch to the repository's historical simulator fork. The source audit records relevant modules and permanent links in \path{sources/repo_audit.md}; the extracted paper specification is in \path{sources/paper_specification.json} relative to the reproduction root.
+
+The report uses the genuine PaperPlaza \code{ieeeconf} conference class linked from the ICRA author guidelines. The entire official template and bibliography-style archives are retained under \path{report/template_original/}, and the working class and bibliography style are byte-identical copies. Bibliographic metadata for the three cited papers was fetched from the official proceedings or arXiv, with cross-checks documented under \path{report/sources/}. This formatting choice concerns presentation; it does not change the venue or claims of the reproduced ICLR work.
+
+\subsection{Interpreting the Assignment}
+Table~\ref{tab:traceability} maps the two assignment columns into inspectable artifacts. Ownership labels reproduce the intended division of work. They are not substituted for execution evidence. The screenshot's bibliography numbered [1--4] was not provided, so the report does not invent the identities of its references [2] or [4]. Instead, it names the verified paper, repository, task implementation, and local artifact directly.
+
+\input{tables/traceability.tex}
+
+\PilotExecutionSummary
+
+\subsection{Task-Reference and Dimension Checks}
+In the paper, Walker is Appendix B.1.1 and ObstacleTraverser is B.1.8. Treating these sections as interchangeable would change the observation vector, terrain, goal bonus, and failure conditions. The current ObstacleTraverser scope uses B.1.8 throughout. The earlier mismatch is retained in the traceability record so that the interpretation can be reconstructed.
+
+There is also a dimensional ambiguity in the appendix notation. The paper defines relative positions for $n$ point masses as a $2n$-dimensional vector, but writes task state sizes using expressions such as $n+14$. The semantic definition gives $2n+14$ for ObstacleTraverser: two velocity coordinates, one orientation, $2n$ relative point coordinates, and eleven floor-height observations. The adapter checks actual arrays and point indices instead of allocating memory from the inconsistent printed shorthand. The modular controller representation is a separate fixed-grid encoding, described below; it is not claimed to be the raw flattened task vector.
+
+\subsection{Published and Released Settings Differ}
+The paper specifies a two-dimensional Poincar\'e model with $c=1$, approximately 20,000 hierarchy nodes, and coarse-to-fine group counts $1,2,4,8,16$. The released implementation instead uses group counts $1,2,4$, a larger tree-generation limit, an eight-child setting in the actual call, and $c=1.2$. Its recursive embedding code produces unit-disk coordinates while another part uses the $c=1.2$ distance model. Copying both choices without checking the valid radius can make coordinates incompatible with the distance formula.
+
+Other discrepancies affect optimization semantics. Released CEM replays retained elites and then perturbs them, whereas Algorithms 1 and 4 describe Gaussian draws around the current mean. The released decoder also uses an explicit current-level gate. The reconstruction follows the paper's independent sampling and full valid-node nearest-neighbor decoder; it records this choice rather than describing it as execution of the repository's default training path. Underspecified choices include the CEM elite fraction, hierarchy branching and rejection rules, embedding scale, minibatch count, and the operational meaning of the symbol called ``variance.'' These are configuration fields and deviation entries, not silently inferred paper facts.

@@ -1,0 +1,36 @@
+\section{Reproduction and Artifact Guide}
+\subsection{Source and Experiment Records}
+The reproduction root is \path{evogym/herd_reproduction/}. Its vendor checkout, audit, and paper specification establish the source boundary. New modules implement design search, the simulator adapter, and shared control. Commands use the enclosing project's isolated Python 3.10 launcher; the historical vendor directory is not the import root for the modern simulator.
+
+Each run saves configuration, software versions, seed and device, per-iteration records, and a terminal summary. Logs supply curves; summaries supply result tables and elapsed time. The hierarchy archive preserves grids, groups, parent indices, levels, embeddings, and construction metadata. Its parameter-aware cache prevents reuse after changing seed, curvature, grouping, or scale. Checkpoints associate the selected body with its controller and normalization state, and replay metrics identify that same association.
+
+\subsection{Executable Commands}
+\begingroup
+\def\_{\textunderscore\allowbreak}
+\ReproductionCommands
+\endgroup
+
+The existing geometry tests can be invoked through the isolated environment launcher from the enclosing project:
+\begin{verbatim}
+cd /home/vivian/Desktop/runyangl/evogym
+./run.sh \
+  herd_reproduction/tests/test_design.py
+\end{verbatim}
+The experiment CLI exposes the task, method, seed, iterations, workers, population, rollout steps, hierarchy settings, and an explicit configuration file:
+\begin{verbatim}
+./run.sh \
+  herd_reproduction/run_experiment.py \
+  --help
+\end{verbatim}
+The frozen run configuration and command transcript provide the reproduction invocation. The report build is independent of experiment execution:
+\begin{verbatim}
+cd herd_reproduction/report
+latexmk -pdf -interaction=nonstopmode \
+  -halt-on-error -outdir=build main.tex
+\end{verbatim}
+
+\subsection{Validation Sequence}
+Validation proceeds from environment and geometry checks through controller/adapter tests, a design-switching smoke run, matched pilots, saved-checkpoint evaluation, and report generation. A smoke run must demonstrate a morphology change and optimizer update. Post-run checks reconcile transition counters, retain invalid-mean evaluations, and trace plotted points to logs. The PDF is checked for unresolved references, clipped text, and the official two-column layout. The class remains unmodified; only the historical template sample needs its legacy MacRoman input-encoding option.
+
+\subsection{Boundary of the Record}
+Planning dates, future configurations, paper-reported statistics, and measured pilot outputs retain distinct labels. A missing result stays missing. The requirements matrix maps requested work to that evidence.

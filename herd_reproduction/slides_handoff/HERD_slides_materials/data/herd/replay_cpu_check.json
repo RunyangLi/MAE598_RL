@@ -1,0 +1,65 @@
+{
+  "task": "ObstacleTraverser-v0",
+  "method": "herd",
+  "checkpoint": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/best_model.pt",
+  "checkpoint_kind": "best",
+  "run_dir": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd",
+  "device": "cpu",
+  "deterministic": true,
+  "normalizer_update": false,
+  "normalizer_unchanged": true,
+  "normalizer_sha256": "c3d2ad3486cbe2b2f65368fed33016bc42c20c88b803b269c57826e8fbfeecbb",
+  "official_max_episode_steps": 1000,
+  "evaluation_max_steps": 1000,
+  "returns": [
+    0.018977403483749933
+  ],
+  "mean_return": 0.018977403483749933,
+  "std_return": 0.0,
+  "displacements_m": [
+    0.01897740348374999
+  ],
+  "mean_displacement_m": 0.01897740348374999,
+  "goal_rate": 0.0,
+  "steps": 1000,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 100000,
+      "return": 0.018977403483749933,
+      "steps": 1000,
+      "x_start_m": 0.44999999999999996,
+      "x_end_m": 0.46897740348374994,
+      "displacement_m": 0.01897740348374999,
+      "goal_reached": false,
+      "terminated": false,
+      "truncated": true,
+      "episode_completed": true,
+      "evaluation_limit_reached": false,
+      "stop_reason": "time_limit"
+    }
+  ],
+  "recorded_validation": {
+    "recorded_score": 0.018699522642404265,
+    "iteration": 4,
+    "selection_kind": "cem_mean",
+    "comparison_performed": true,
+    "tolerance": 1e-05,
+    "absolute_error": 0.00027788084134566793,
+    "matches": false,
+    "reason": null
+  },
+  "export": {
+    "gif": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/media/herd_obstacle_cpu_check.gif",
+    "video": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/media/herd_obstacle_cpu_check.mp4",
+    "width": 800,
+    "height": 400,
+    "frames": 501,
+    "frame_skip": 2,
+    "simulation_fps": 50.0,
+    "video_fps": 25.0,
+    "gif_frame_duration_ms": 40,
+    "gif_loop": 0,
+    "encoding": "incremental paletted GIF / streaming libx264 MP4"
+  }
+}

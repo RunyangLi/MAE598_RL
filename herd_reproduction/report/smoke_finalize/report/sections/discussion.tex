@@ -1,0 +1,44 @@
+\section{Checkpoint 2: Comparison and Budget Decision}
+\subsection{What Figure 23 Can Establish}
+Figure 23 of HERD reports learning curves over 15 EvoGym tasks, including \task, for HERD, NGE, HERD w/o HE, and \flatmethod~\cite{dong2024herd}. Section 5.1 states that the curves use four random seeds with mean and 95\% confidence intervals. The horizontal scale reaches approximately 25 million environment transitions. The underlying seed traces, confidence estimator, and smoothing details are not supplied in the paper.
+
+The current pilot asks a narrower question: can the two requested design representations be executed through a matched shared-controller pipeline, and what early behavior and cost does that pipeline exhibit? A 61,440-transition run is less than one percent of a 25-million-transition reference. Its rank ordering or early slope cannot reproduce the full-learning-curve conclusion. Nor can a single-seed trajectory support the paper's confidence bands. Comparison to Figure 23 is therefore qualitative and protocol-aware: task identity, sign and scale of reward, evaluation definition, budget scale, and the distinction between mean and population designs are checked before discussing a visual trend.
+
+For a numerical reference, the paper's Table 3 prints ObstacleTraverser values of $6.02\pm0.63$ for HERD and $1.45\pm0.13$ for \flatmethod; NGE and HERD w/o HE are printed as $1.64\pm0.07$ and $2.26\pm0.26$, respectively. These are paper-reported values, not measurements of this artifact. Table 3 does not independently define its plus/minus statistic, so this report preserves the notation rather than labeling it as a standard deviation, standard error, or confidence interval. No missing raw curves are reconstructed by guessing from the plotted pixels.
+
+\subsection{A Timing-Based Main-Run Plan}
+\PilotBudgetSummary
+
+\IfFileExists{tables/budget.tex}{\input{tables/budget.tex}}{%
+The main-run budget table is not populated until pilot timing is available. A plan can be selected after measurement without implying that the planned experiment has been run.}
+
+\artifactfigure{budget}{Budget planning from measured pilot costs. Executed pilot work and proposed main-run work are labeled separately. Any extrapolation states the assumed training and evaluation schedule and includes fixed costs explicitly.}{budget}{.30}
+
+The budget decision should use a fixed wall-time or resource allowance and choose one common transition budget for both methods. A method's additional rejection or decoding cost is an outcome, not a reason to give it extra learning data. If $q_m$ is measured end-to-end training-transition throughput for method $m$ under the same associated evaluation schedule, a conservative planning constraint is
+\begin{equation}
+ S_{\rm main}\max_m q_m^{-1}+T_{\rm fixed}\leq T_{\rm allowance}.
+\end{equation}
+If collection, PPO, evaluation, and export have separately measured rates, they can instead be budgeted separately. Mixing these conventions double-counts some costs. Training budgets are rounded to complete outer iterations and stored in an explicit main-run configuration.
+
+The paper reports approximately 28 hours for 25 million ObstacleTraverser transitions on its 2080Ti/80-CPU setup~\cite{dong2024herd}. That is a hardware reference from the publication, not a measured throughput or promised completion time for this workstation. A short pilot is also an imperfect extrapolator: hierarchy preparation is a fixed cost, decoder and simulator cost depend on designs, and validation frequency changes the training-to-evaluation ratio. The resulting main-run configuration is labeled planned until its own logs show execution.
+
+\section{Limitations and Deviation Ledger}
+\subsection{What Is Preserved}
+The reconstruction preserves the key distinction between Algorithm 1 and Algorithm 4: two-dimensional tangent-space search with a valid hierarchy decoder versus 125-dimensional cell-score search. It preserves a single morphology-general controller within each method, material-homogeneous component control, the fork's offset-to-length action convention, and PPO with the paper's stated network dimensions and principal optimization settings. Official task physics and raw rewards remain the measurement basis.
+
+\subsection{What Is Chosen or Changed}
+The first boundary is the software stack. The modern EvoGym/Gymnasium interface replaces the old Gym API and historical fork, and the simulator version can change trajectories. Correctly handling reset seeds and separate termination/truncation is necessary compatibility work, but it does not make the environments numerically identical across releases.
+
+The second boundary is the finite hierarchy. Exact node generation, parent--child sampling, material probabilities, deduplication, branching, and scaling are not fully determined by Table 1. The artifact records these choices, including the virtual root, nested partitions, and geometry checks. Changing a scale to obtain a usable coarse origin changes the concrete embedded search landscape; it is reported as a justified engineering choice, not presented as recovery of an undocumented original value.
+
+The third boundary is CEM semantics. Independent Gaussian sampling follows the paper's pseudocode rather than the released elite-replay queue. Standard deviation follows the released sampler's operation rather than an unqualified reading of the paper's word ``variance.'' Invalid flat proposals use explicit rejection. The released level gate is not silently retained. A sampled vector is scored only by trajectories associated with that vector, avoiding feedback that can become attached to a newly selected latent.
+
+The fourth boundary is budget. Candidate segments are 128 transitions per worker, so CEM fitness favors observed prefixes rather than fully trained controller performance for each body. The PPO policy is shared and continues to change; candidate fitness is therefore a nonstationary proxy for long-horizon design quality. This proxy can expose control and search bugs at low cost but can miss delayed advantages of fine-grained robots.
+
+Finally, the evaluation has one independently trained seed, one terrain task, deterministic trials, and selection of favorable saved checkpoints. It cannot estimate across-seed uncertainty, establish generalization to other terrain, or verify the 15-task findings. Even if one pilot return exceeds a table entry, differences in budget, software, checkpoint selection, and evaluation prevent claiming reproduction of the publication's result from that observation alone.
+
+\subsection{Follow-Up Experiments Supported by the Artifact}
+A stronger comparison would first freeze the hierarchy and all disclosed engineering choices, then increase the matched transition budget and repeat independent training seeds. Geometry-scale sensitivity, hierarchy-generation seeds, prefix length, and mean-versus-population selection should be treated as separate factors. A useful ablation should change one factor while preserving the shared controller and accounting protocol. These experiments are proposals; their outcomes are not inferred from the pilot.
+
+\section{Conclusion}
+\PilotConclusion

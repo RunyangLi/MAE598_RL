@@ -1,0 +1,105 @@
+{
+  "retrieved_at": "2026-10-26T14:07:24.471802-07:00",
+  "template": {
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA)",
+    "official_conference_guidelines": "https://2026.ieee-icra.org/contribute/call-for-icra-2026-papers-now-accepting-submissions/",
+    "guidelines_link_text": "Important Information for Manuscript Preparation (papercept.net)",
+    "support_overview": "https://ras.papercept.net/conferences/support/support.php",
+    "latex_support": "https://ras.papercept.net/conferences/support/tex.php",
+    "archive_urls": [
+      "https://ras.papercept.net/conferences/support/files/ieeeconf.zip",
+      "https://ras.papercept.net/conferences/support/files/IEEEtranBST.zip"
+    ],
+    "class_options": [
+      "letterpaper",
+      "10 pt",
+      "conference"
+    ],
+    "unmodified_template_directory": "template_original/",
+    "unmodified_file_sha256": {
+      "IEEEabrv.bib": "45be8514fcd0a01ab3a5afb6a358b978e2ef55900677f889529c4007e849c977",
+      "IEEEbcpat.bib": "e96ee6f1ea84ef31085b841eb683263c502ae2111109a4fea5703565a4f39de2",
+      "IEEEexample.bib": "5398f5e92636b5fcc356a2651a4029cbdbe2f56724f2366ec5869678496cb887",
+      "IEEEfull.bib": "6c10593bce8737c5ec1defcf44f46d90120963afe44cd6f69c3c90459dbd277b",
+      "IEEEtran.bst": "b11af8e5096681f1eccdce6c72c047dc056ddeef52dff340213104019bcf3409",
+      "IEEEtranS.bst": "9d07292aa63b37d5ea4e6da13b91d69cde02b85df5a324d2908ac0d98f50808e",
+      "IEEEtran_bst_HOWTO.pdf": "4363cbce692dc1fa445983dd364ccd054889d5f2fdc5285fd0e7ecbbdf343adb",
+      "README": "c4ddb7395a967be6c22aedff6aa39e88097cd917c3e0cb870a705bd6d597e384",
+      "ieeeconf.cls": "4befef671c2a996889d325f5170d3387bf42aac9a37dcaa93724ad49816e4ec2",
+      "root.pdf": "17a72e8c242e2a02cdee4ba9649bb622a22db11a1e39215b6a1c58f236592b02",
+      "root.tex": "a7eba1fe1fcd8c39dcc523fd787dc713a90d6830b37c516a0bdaeaeeeac2408f"
+    },
+    "working_copies": {
+      "ieeeconf.cls": "byte-identical to template_original/ieeeconf.cls",
+      "IEEEtran.bst": "byte-identical to template_original/IEEEtran.bst"
+    },
+    "encoding_note": "The official root.tex uses legacy MacRoman bytes (0xD2/0xD3 quotation marks, 0xD0 en dash, 0xD1 em dash). Modern pdfLaTeX requires inputenc applemac injected on the command line to compile it unchanged. New report text can use UTF-8 normally.",
+    "compile_command": "cd template_original && pdflatex -interaction=nonstopmode -halt-on-error -jobname=root -output-directory=../build/template_original \"\\RequirePackage[applemac]{inputenc}\\input{root.tex}\"",
+    "compile_passes": 2,
+    "compile_result": {
+      "success": true,
+      "pdf": "build/template_original/root.pdf",
+      "pages": 3,
+      "paper_size_pt": [
+        612,
+        792
+      ],
+      "font_embedding": "All 11 fonts embedded, Type 1; checked with pdffonts",
+      "source_modified": false
+    }
+  },
+  "references": [
+    {
+      "key": "dong2024herd",
+      "selected_raw_bibtex": "sources/herd_iclr.bib",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/158f036baa5b80a4fe2af094de8f7539-Bibtex-Conference.bib",
+      "verified_against": [
+        "https://arxiv.org/abs/2311.00462",
+        "https://doi.org/10.48550/arXiv.2311.00462",
+        "https://openreview.net/forum?id=QtzhXX9ilZ"
+      ],
+      "notes": "Conference publication year is 2024; arXiv preprint year is 2023. Author is Heng Dong (surname Dong). OpenReview search metadata was readable; API requests returned 403 and were not used as the BibTeX source."
+    },
+    {
+      "key": "bhatia2021evogym",
+      "selected_raw_bibtex": "sources/evogym_neurips.bib",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/118921efba23fc329e6560b27861f0c2-Bibtex.bib",
+      "verified_against": [
+        "https://proceedings.neurips.cc/paper/2021/hash/118921efba23fc329e6560b27861f0c2-Abstract.html",
+        "https://arxiv.org/abs/2201.09863",
+        "https://github.com/EvolutionGym/evogym"
+      ],
+      "notes": "Uses the NeurIPS 2021 conference citation; arXiv version was posted in 2022."
+    },
+    {
+      "key": "schulman2017ppo",
+      "selected_raw_bibtex": "sources/ppo_arxiv.bib",
+      "source_url": "https://arxiv.org/bibtex/1707.06347",
+      "verified_against": [
+        "https://arxiv.org/abs/1707.06347",
+        "https://doi.org/10.48550/arXiv.1707.06347"
+      ],
+      "notes": "Cited as the 2017 arXiv technical report; no invented conference or journal."
+    }
+  ],
+  "bibliography_editing": "Only BibTeX entry keys were renamed; all bibliographic fields remain as fetched.",
+  "downloads_manifest": "sources/download_manifest.json",
+  "scope": "Formatting resources and bibliographic verification only. No experimental conclusions authored here.",
+  "reference_compilation_check": {
+    "success": true,
+    "source": "build/reference_check/reference_check.tex",
+    "pdf": "build/reference_check/reference_check.pdf",
+    "cited_keys": [
+      "dong2024herd",
+      "bhatia2021evogym",
+      "schulman2017ppo"
+    ],
+    "undefined_citations": false,
+    "build_sequence": [
+      "pdflatex",
+      "bibtex",
+      "pdflatex",
+      "pdflatex"
+    ]
+  }
+}

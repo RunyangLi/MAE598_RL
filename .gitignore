@@ -1,0 +1,9 @@
+.venv/
+.tools/
+__pycache__/
+*.pyc
+*.log
+runs/
+smoke_runs/
+media/
+.DS_Store

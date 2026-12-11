@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Traceability from the assignment's two work columns to the current ObstacleTraverser scope. Each row identifies what must be checked; measured completion is determined by the saved artifacts, not by the planning dates in the screenshot.}
+\label{tab:traceability}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{.12\textwidth}p{.12\textwidth}p{.31\textwidth}p{.36\textwidth}}
+\toprule
+Stage & Assigned column & Requirement, interpreted under the latest task instruction & Evidence or report location \\
+\midrule
+Setup & Kangzheng & Install the environment and verify observation/reward semantics against the cited task description. & Versioned setup; official task reset/step checks; Section III; environment metadata and raw reward traces. \\
+Setup & Kangzheng & Evaluate a robot and produce a video. & A saved controller and morphology loaded through the common evaluator; raw return, displacement, stop reason, and replay media recorded together. \\
+Setup & Runyang & Run the task smoke test; construct the hierarchy, disk decoder, and CEM according to Algorithm 1 and Table 1. & Source audit; geometry and validity tests; origin decoder and radial diagnostics; Section IV. The screenshot's Walker item is superseded by the user's ObstacleTraverser instruction. \\
+Setup & Runyang & Implement the no-coarse-to-fine comparison from Algorithm 4. & Explicit 125-dimensional cell-score decoder, independent cell groups, invalid-proposal counts, and shared controller; Section IV-D. \\
+Pilot & Kangzheng & Run one seed of HERD w/o C2F; save return curves, environment steps, and wall time. & The ablation run's configuration, per-iteration log, summary, and the generated results table; Section VI. \\
+Pilot & Runyang & Run one seed of HERD with the same budget; log the search mean and component complexity. & The HERD run's matching step budget; tangent and disk mean norms, decoded design identity, depth, group counts, and geometry plots. \\
+Checkpoint 2 & Both & Compare the pilot trend with the appropriate curves of Figure 23. & Section VII distinguishes a short single-seed diagnostic from the paper's 15-task, four-seed, approximately 25M-step results and 95\% intervals. \\
+Checkpoint 2 & Both & Agree on a common evaluation protocol and a main-run budget derived from pilot timing. & Sections V and VII; evaluation-step ledger; generated budget table and planned configuration. Main-run plans are labeled separately from executed pilot runs. \\
+Checkpoint 2 & Both & Document assumptions, source discrepancies, and implementation deviations. & Sections II, IV, and VIII; source provenance, configuration, and the deviation ledger. Unprovided screenshot reference numbers [2]/[4] are not assigned fabricated identities. \\
+\bottomrule
+\end{tabular}
+\end{table*}

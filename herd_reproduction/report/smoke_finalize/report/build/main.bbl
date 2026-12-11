@@ -1,0 +1,48 @@
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{bhatia2021evogym}
+\BIBentryALTinterwordspacing
+J.~Bhatia, H.~Jackson, Y.~Tian, J.~Xu, and W.~Matusik, ``Evolution gym: A
+  large-scale benchmark for evolving soft robots,'' in \emph{Advances in Neural
+  Information Processing Systems}, M.~Ranzato, A.~Beygelzimer, Y.~Dauphin,
+  P.~Liang, and J.~W. Vaughan, Eds., vol.~34.\hskip 1em plus 0.5em minus
+  0.4em\relax Curran Associates, Inc., 2021, pp. 2201--2214. [Online].
+  Available:
+  \url{https://proceedings.neurips.cc/paper_files/paper/2021/file/118921efba23fc329e6560b27861f0c2-Paper.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{dong2024herd}
+\BIBentryALTinterwordspacing
+H.~Dong, J.~Zhang, and C.~Zhang, ``Leveraging hyperbolic embeddings for
+  coarse-to-fine robot design,'' in \emph{International Conference on Learning
+  Representations}, B.~Kim, Y.~Yue, S.~Chaudhuri, K.~Fragkiadaki, M.~Khan, and
+  Y.~Sun, Eds., vol. 2024, 2024, pp. 5160--5187. [Online]. Available:
+  \url{https://proceedings.iclr.cc/paper_files/paper/2024/file/158f036baa5b80a4fe2af094de8f7539-Paper-Conference.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{schulman2017ppo}
+\BIBentryALTinterwordspacing
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov, ``Proximal
+  policy optimization algorithms,'' 2017. [Online]. Available:
+  \url{https://arxiv.org/abs/1707.06347}
+\BIBentrySTDinterwordspacing
+
+\end{thebibliography}

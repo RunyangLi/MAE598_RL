@@ -1,0 +1,76 @@
+\section{Matched Pilot and Evaluation Protocol}
+\subsection{Training Budget and Controlled Factors}
+The executed pilot used seed $0$, one task, and two methods. Each method used $J=12$ outer iterations, $N_v=10$ candidates per iteration, $W=4$ workers, and $L=128$ training transitions per candidate per worker. A transition is one physical action followed by one simulator step and its resulting observation, reward, and boundary flags. Vectorized execution does not turn a batch of four transitions into a single transition. Morphology construction occurs outside the simulator-step ledger; the released repository also has a nonphysical design-stage transition, which is not counted as control experience here.
+
+The configured training budget is therefore
+\begin{equation}
+ S_{\rm train}=J N_v W L
+ =12\cdot10\cdot4\cdot128=61{,}440
+ \label{eq:budget}
+\end{equation}
+per method, or 122,880 across the two completed runs. The saved counters agree with this accounting. Rejected invalid proposals do not increment $S_{\rm train}$; their generation time and attempt count remain visible. Evaluation steps and the earlier smoke-test steps are separate ledger entries.
+
+Both methods receive the same shared-controller architecture, initial policy seed, optimizer settings, normalizer behavior, population, worker count, action semantics, and training transitions. Search dimension and group structure are the intended differences. The hierarchy seed, CEM seed, and policy seed are separately recorded so that building a tree cannot reset the global random state and inadvertently change policy initialization. Matching a seed does not force trajectories from different bodies to be identical; it makes the initialization policy auditable.
+
+Table~\ref{tab:settings} separates paper settings from the bounded pilot. The paper's 2,048-step rollout setting is not silently claimed for a candidate segment of 128 steps. The outer-loop transition count in Eq.~\eqref{eq:budget} is the common budget regardless of whether a method spends more CPU time rejecting designs or decoding geometry.
+
+\begin{table}[t]
+\centering
+\caption{Paper settings and the configuration used by the completed pilot. The last column specifies the common reconstruction protocol; measured outcomes are reported separately.}
+\label{tab:settings}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{.34\columnwidth}p{.26\columnwidth}p{.29\columnwidth}}
+\toprule
+Quantity & HERD source & Pilot setting \\
+\midrule
+Task & 15-task suite & ObstacleTraverser \\
+Seeds & 4 & 1 (seed 0) \\
+Design grid & $5\times5$ & $5\times5$ \\
+HERD disk dimension & 2 & 2 \\
+Curvature $c$ & 1.0 (Table 1) & 1.0 \\
+Hierarchy size & $\approx20{,}000$ & Saved finite hierarchy \\
+CEM population & 10 & 10 \\
+CEM elite fraction & Code: 0.5 & 0.5 \\
+CEM spread & 0.2 to 0.01 & Recorded std schedule \\
+Workers & 4 & 4 \\
+Rollout setting & 2,048 steps & 128 per candidate per worker \\
+Outer iterations & Budget dependent & 12 \\
+Learning rate & $2.5\!\times\!10^{-4}$ & Same, linear decay \\
+Discount / GAE & $0.99/0.95$ & Same \\
+Clip / value coefficient & $0.1/0.5$ & Same \\
+Entropy / PPO epochs & $0.01/8$ & Same \\
+Obs./reward clipping & $[-10,10]$ & Same \\
+Attention layers / heads & $2/1$ & Same \\
+Embedding / FF width & $64/128$ & Same \\
+Action std & Code: 0.2 & 0.2, fixed \\
+Evaluation horizon & Task termination & Official 1,000-step limit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two Evaluation Channels}
+At each outer iteration, the evaluator considers two named designs. The first is the exact decoded CEM mean after its update. The second is the valid population candidate with the best collected training fitness. Both use the same current controller and frozen normalization statistics. Their full-episode returns are separate from the training-prefix fitness used by CEM.
+
+If a flat mean decodes to an invalid morphology, its evaluation has an explicit invalid status and no numerical return. A zero return would fabricate a trajectory, while substituting the best population candidate would change the estimator. The valid population channel can still be evaluated and visualized. Curves, tables, and final candidate labels preserve this distinction.
+
+Evaluation uses deterministic component means, Eq.~\eqref{eq:action}, and runs until an official termination or the task's 1,000-step truncation. It is not stopped at the training segment length. For an episode with actual duration $T$, the reported raw return and displacement are
+\begin{equation}
+ R_{\rm episode}=\sum_{t=0}^{T-1}r_t^{\rm raw},
+ \qquad \Delta x=\bar p_{x,T}-\bar p_{x,0}.
+\end{equation}
+The stored record also includes $T$, termination reason, goal status, design identity, and checkpoint identity. It is possible for a robot to have a favorable 128-step fitness but fail later in a 1,000-step trial; that disagreement is a useful outcome of the protocol.
+
+A best checkpoint contains a valid evaluated design and the controller and normalization state from the same time. Saving a favorable body and later attaching a different controller would not reproduce its measured return. The final replay loads this complete association. Three end-of-run deterministic evaluation repeats check consistency of saved-state loading and replay. They are not three independent training seeds and do not supply an across-seed confidence interval.
+
+\subsection{Evaluation Cost and Timing}
+The policy is not updated on evaluation transitions, and evaluation rewards are not fed back as additional CEM fitness. Evaluator transitions are counted separately. If both channels are valid in every iteration and three final trials are run, the nominal maximum is $(2J+3)\times1{,}000=27{,}000$ evaluation transitions per method. Actual counts can be lower because of early termination or invalid mean designs, and are taken from saved logs rather than assigned this cap.
+
+Wall time is measured with a monotonic clock. The artifact records elapsed time together with the included phases: hierarchy preparation, proposal rejection, environment replacement, trajectory collection, PPO updates, validation, serialization, and media export. A simulator-only throughput number cannot represent the full design--control workload. When a budget estimate uses end-to-end pilot throughput, it states the accompanying validation frequency so that evaluation is not accidentally added twice.
+
+\PilotHardwareSummary
+
+\subsection{Diagnostics That Test the Algorithm}
+The HERD log includes $\norm{\mu_j}$ in tangent space, $\norm{\exp_0^c(\mu_j)}$ in the disk, the nearest node ID, decoded depth, and the design, active, and actuator group counts. A monotone schedule for Gaussian spread does not imply monotone growth of the mean radius or decoded complexity. Those are observed trajectories, not imposed outcomes.
+
+Both methods log population validity, proposal attempts, distinct body/group identities, fitness, full-episode return, training/evaluation steps, and elapsed time. Controller checks verify shared parameters across bodies and one sampled command per actuating component. Geometry checks verify valid disk arguments, origin and round-trip maps, geodesic nearest-node decoding, edge lengths, and partition nesting. These invariants test behavior needed by the algorithm rather than reproducing a function's own implementation as its test oracle.

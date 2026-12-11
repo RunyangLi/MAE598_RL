@@ -1,0 +1,115 @@
+{
+  "configuration": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "size": 20000,
+    "curvature": 1.0,
+    "branch_factor": 16,
+    "tau": 5.0,
+    "levels": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "gpu_training_performed": false
+  },
+  "checks": [
+    {
+      "seed": 0,
+      "actual_size": 20000,
+      "cache_path": "cache/hierarchy_n20000_seed0_tau5.0_b16.npz",
+      "cache_existed_before": true,
+      "elapsed_seconds": 0.03212837502360344,
+      "origin_group_count": 1,
+      "origin_node_id": 0,
+      "all_finite": true,
+      "inside_open_unit_ball": true,
+      "radially_inward_edge_fraction": 0.0,
+      "minimum_float64_disk_margin": 2.9546587398954216e-11,
+      "maximum_absolute_edge_distance_error": 4.089418575325965e-06,
+      "level_coverage": {
+        "1": 2,
+        "2": 14,
+        "4": 164,
+        "8": 2607,
+        "16": 17213
+      },
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "actual_size": 20000,
+      "cache_path": "cache/hierarchy_n20000_seed1_tau5.0_b16.npz",
+      "cache_existed_before": false,
+      "elapsed_seconds": 2.1935744881629944,
+      "origin_group_count": 1,
+      "origin_node_id": 0,
+      "all_finite": true,
+      "inside_open_unit_ball": true,
+      "radially_inward_edge_fraction": 0.0,
+      "minimum_float64_disk_margin": 2.9440561100102514e-11,
+      "maximum_absolute_edge_distance_error": 4.341216555125982e-06,
+      "level_coverage": {
+        "1": 2,
+        "2": 14,
+        "4": 164,
+        "8": 2564,
+        "16": 17256
+      },
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "actual_size": 20000,
+      "cache_path": "cache/hierarchy_n20000_seed2_tau5.0_b16.npz",
+      "cache_existed_before": false,
+      "elapsed_seconds": 2.1368462247774005,
+      "origin_group_count": 1,
+      "origin_node_id": 0,
+      "all_finite": true,
+      "inside_open_unit_ball": true,
+      "radially_inward_edge_fraction": 0.0,
+      "minimum_float64_disk_margin": 2.9440561100102514e-11,
+      "maximum_absolute_edge_distance_error": 4.341216555125982e-06,
+      "level_coverage": {
+        "1": 2,
+        "2": 14,
+        "4": 164,
+        "8": 2624,
+        "16": 17196
+      },
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "actual_size": 20000,
+      "cache_path": "cache/hierarchy_n20000_seed3_tau5.0_b16.npz",
+      "cache_existed_before": false,
+      "elapsed_seconds": 2.105428069829941,
+      "origin_group_count": 1,
+      "origin_node_id": 0,
+      "all_finite": true,
+      "inside_open_unit_ball": true,
+      "radially_inward_edge_fraction": 0.0,
+      "minimum_float64_disk_margin": 2.9440561100102514e-11,
+      "maximum_absolute_edge_distance_error": 4.341216555125982e-06,
+      "level_coverage": {
+        "1": 2,
+        "2": 14,
+        "4": 164,
+        "8": 2624,
+        "16": 17196
+      },
+      "passed": true
+    }
+  ],
+  "status": "complete",
+  "scope": "Finite-tree float64 geometry preflight; does not establish training performance or later CEM refinement.",
+  "all_seeds_passed": true
+}

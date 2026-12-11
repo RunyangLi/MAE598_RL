@@ -1,0 +1,84 @@
+\relax 
+\citation{bhatia2021evogym}
+\citation{dong2024herd}
+\citation{schulman2017ppo}
+\citation{dong2024herd}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {I-A}Scope of the Claims}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Source and Requirement Audit}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-A}Evidence and Version Boundaries}{1}{}\protected@file@percent }
+\citation{dong2024herd}
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-B}Interpreting the Assignment}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-C}Task-Reference and Dimension Checks}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-D}Published and Released Settings Differ}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Benchmark and Observation Contract}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {III-A}Official Task and Physical State}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Traceability from the assignment's two work columns to the current ObstacleTraverser scope. Each row identifies what must be checked; measured completion is determined by the saved artifacts, not by the planning dates in the screenshot.}}{3}{}\protected@file@percent }
+\newlabel{tab:traceability}{{I}{3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {III-B}A Fixed-Grid Modular Encoding}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {III-C}Commands Are Offsets, Not Physical Lengths}{3}{}\protected@file@percent }
+\newlabel{eq:action}{{3}{3}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Source-Informed Reconstruction}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-A}Designs, Components, and Validity}{3}{}\protected@file@percent }
+\citation{dong2024herd}
+\citation{dong2024herd}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-B}Hyperbolic Geometry and Decoder}{4}{}\protected@file@percent }
+\newlabel{eq:exp}{{5}{4}}
+\newlabel{eq:distance}{{6}{4}}
+\newlabel{eq:decoder}{{8}{4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-C}A Shared Component-Aware Controller}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Hierarchy and disk diagnostics for the saved finite design set. The plot must be read together with actual level coverage, the origin-decoded group count, and the radial and boundary checks. A correct recursive embedding is not, by itself, evidence of a learned coarse-to-fine trajectory.}}{5}{}\protected@file@percent }
+\newlabel{fig:hierarchy}{{1}{5}}
+\newlabel{eq:logprob}{{11}{5}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-D}CEM for HERD and the Flat Ablation}{5}{}\protected@file@percent }
+\newlabel{eq:cem}{{12}{5}}
+\newlabel{eq:flat}{{13}{5}}
+\citation{schulman2017ppo}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Matched design--control outer loop}}{6}{}\protected@file@percent }
+\newlabel{alg:loop}{{1}{6}}
+\newlabel{eq:fitness}{{14}{6}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-E}PPO Update and Boundary Handling}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Matched Pilot and Evaluation Protocol}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {V-A}Training Budget and Controlled Factors}{6}{}\protected@file@percent }
+\newlabel{eq:budget}{{17}{6}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {V-B}Two Evaluation Channels}{6}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Paper settings and the configured pilot. Values in the last column describe the common reconstruction protocol, not a measurement of completed runs.}}{7}{}\protected@file@percent }
+\newlabel{tab:settings}{{II}{7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {V-C}Evaluation Cost and Timing}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {V-D}Diagnostics That Test the Algorithm}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Pilot Results and Artifact Evidence}{7}{}\protected@file@percent }
+\citation{dong2024herd}
+\citation{dong2024herd}
+\@writefile{toc}{\contentsline {subsection}{\numberline {VI-A}Reading the Comparison}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Checkpoint 2: Comparison and Budget Decision}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {VII-A}What Figure 23 Can Establish}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {VII-B}A Timing-Based Main-Run Plan}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Limitations and Deviation Ledger}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {VIII-A}What Is Preserved}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Executed single-seed pilots. Returns are raw complete-episode validation scores. A missing mean return denotes an invalid mean design. Best-checkpoint scores are selected validation results, not independent test estimates.}}{9}{}\protected@file@percent }
+\newlabel{tab:pilot}{{III}{9}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Single-seed ObstacleTraverser pilot returns against cumulative training transitions. Exact CEM-mean and best-fitness population evaluations are separate channels. Dotted curves show best observed validation and carry checkpoint-selection bias; diamonds identify loaded best-checkpoint evaluations. Missing invalid-mean evaluations remain missing. Curves are this artifact's raw episode returns, not digitized Figure 23 data or four-seed confidence intervals.}}{9}{}\protected@file@percent }
+\newlabel{fig:returns}{{2}{9}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Frozen main-run plan derived from pilot timing; none of these planned runs has been executed.}}{9}{}\protected@file@percent }
+\newlabel{tab:budget}{{IV}{9}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {VIII-B}What Is Chosen or Changed}{9}{}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{bhatia2021evogym}{1}
+\bibcite{dong2024herd}{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Pilot design-search diagnostics from the recorded iterations. Tangent mean norm, disk mean norm, and decoded group counts have different meanings; their joint trajectory is evidence about the search process rather than a built-in guarantee of progressive refinement. Flat-design invalid proposal and mean statuses are included where applicable.}}{10}{}\protected@file@percent }
+\newlabel{fig:diagnostics}{{3}{10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {VIII-C}Follow-Up Experiments Supported by the Artifact}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Conclusion}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{10}{}\protected@file@percent }
+\bibcite{schulman2017ppo}{3}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Recorded CEM-mean morphologies and the selected valid checkpoint, with design-group assignments. Invalid means are marked explicitly. The checkpoint body is paired with the controller and normalization state used for its evaluation. Group boundaries describe shared control; material colors do not identify control groups.}}{11}{}\protected@file@percent }
+\newlabel{fig:morphologies}{{4}{11}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Budget planning from measured pilot costs. Executed pilot work and proposed main-run work are labeled separately. Any extrapolation states the assumed training and evaluation schedule and includes fixed costs explicitly.}}{11}{}\protected@file@percent }
+\newlabel{fig:budget}{{5}{11}}
+\@writefile{toc}{\contentsline {section}{Appendix}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Source and Experiment Records}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Executable Commands}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Validation Sequence}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Boundary of the Record}{12}{}\protected@file@percent }
+\gdef \@abspage@last{12}

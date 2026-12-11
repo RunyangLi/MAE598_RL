@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-10-26T15:20:02.241589-07:00",
+  "script": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/plot_results.py",
+  "script_sha256": "f191762d6f041044e74dda7396756b826513f86b52997886b9ffa1496202cd08",
+  "suite": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026",
+  "destination": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/report/figures",
+  "matplotlib": "3.9.4",
+  "numpy": "1.26.4",
+  "dimensions": "6.7-inch full width; per-panel labels and no global plot title",
+  "fonts": "STIX serif, embedded Type42; PNG 300 dpi",
+  "sources": [
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/main_budget.json",
+      "sha256": "0e821f8b6a7f5f86d924aea2f83774145c3718086cdd853ff481b6e2e4a0fb7b"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/best_design.npz",
+      "sha256": "1e6ea1b5955baa021dfc986359f52ee6c763901a22f8229456e3b699582f4ecf"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/config.json",
+      "sha256": "270533fa320a8dbc5b2091c62efcb9d4da41c6e9dc5953bdc57a69e3b955512d"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/iterations.csv",
+      "sha256": "d1f4d6c4df871d8ab366f1d5c070174de3f729138f5ec12a422897e823d29147"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/population_000.npz",
+      "sha256": "3810c2367d12f584f4472af6daefe526403f408380b63d5541f3f6b31cfbe404"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/population_005.npz",
+      "sha256": "cfd7763daeedfa64dad093fd009471772717e8eb3e602656a532238ab4cc8517"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/population_011.npz",
+      "sha256": "82a649423d3857e014e54008076564e54c1ee8c0970eb8c07a716f27bb6f1b07"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/herd/summary.json",
+      "sha256": "13cc779e49302977bcdb8ddb7adaf0d3cad249feecc4cd4ed77ec6aeef6bf9f5"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/hierarchy_diagnostics.json",
+      "sha256": "866d4e16470c3b84ca71127eb4a5402b6dc13878fcb97628809b930093fa755c"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/suite_summary.json",
+      "sha256": "bddc677145bb0ab02328ef070dade38695762134f23f4a4a3c99564019c5f6d1"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/best_design.npz",
+      "sha256": "e371bf2f3d8a91ee0dd61f7e947cccc5571a4836f6c677097c9adaf4b06e9997"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/config.json",
+      "sha256": "d06b6d9df47e7d64f5058c0ba38036cd76c4e59872b8cffc946c780bf3771161"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/iterations.csv",
+      "sha256": "7221783cb6901fd6accadf3aa5b97134c0c71a84d00261c44d359df39f4048f8"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_000.npz",
+      "sha256": "1943481dd035e928f21b037faf49854c4c62caba6e6c3d3f239d1a2bff3b7da2"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_005.npz",
+      "sha256": "1a0c5fa048bca703cb55125403f46b2566a165f157fff1f7dad669b8517f4f97"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/population_011.npz",
+      "sha256": "70b535e4d3db55b7ccbe8dfa3d0313b1c12e44566b88c09358e8bd55615ecc06"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/summary.json",
+      "sha256": "9ccd13088f6a5c6b8a619b4db6eea87637f10554e9e9ce83adc82327f5aa4997"
+    },
+    {
+      "path": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/sources/geometry_diagnostics.json",
+      "sha256": "cf5f2c2fc49299e390575e2f1e8372c0ca324883034f3d43c55fd91540e1e9fb"
+    }
+  ],
+  "notes": [
+    "Returns have no confidence band: there is one independently trained seed. Dotted validation and best-checkpoint markers have selection bias.",
+    "Design diagnostics describe the exact decoded mean, including invalid flat means. Physical pieces are distinct from design groups; a valid occupied robot has one connected piece.",
+    "Hierarchy intervals are node minima/maxima, not confidence intervals or distances of a mean-radius node. Different source/suite N are explicitly labeled (not interchangeable in smoke plots).",
+    "Morphology columns show actual decoded means after zero-indexed outer iterations and the selected checkpoint. Color denotes material, not group; dark internal lines denote group boundaries. Smoke midpoints may repeat the first iteration when there are only two iterations.",
+    "Main-budget bars are estimates from the supplied main_budget.json, not executed runs. The plotting script does not invent or optimize a budget."
+  ],
+  "figures": [
+    "pilot_returns",
+    "pilot_diagnostics",
+    "hierarchy",
+    "morphologies",
+    "budget"
+  ]
+}

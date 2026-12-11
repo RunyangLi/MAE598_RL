@@ -1,0 +1,146 @@
+\section{Source-Informed Reconstruction}
+\subsection{Designs, Components, and Validity}
+A design is a pair $(D,g)$: a material grid $D\in\{0,1,2,3,4\}^{5\times5}$ and a map $g$ assigning cells to design groups. A valid physical robot is nonempty, contains an actuator, and has one connected occupied body under the simulator's grid connectivity. Validity is checked before a candidate is instantiated. The decoder does not quietly connect isolated pieces or insert a missing actuator, because such a repair would change the sampled optimization problem.
+
+Three counts have different meanings. The design-group count includes groups assigned to empty cells. The active-group count includes groups containing occupied cells, and the actuator-group count counts independently controlled actuating groups. The number of physical connected components describes the occupied body and must be one for an accepted robot. In particular, \flatmethod\ uses 25 independent design groups, not 25 disconnected physical components. Reporting only ``number of components'' would make the two algorithms difficult to interpret.
+
+The hierarchy follows the paper's spatial aggregation idea~\cite{dong2024herd}. K-means is applied first at the finest requested grouping, then to the previous centroids to obtain nested coarser partitions. Refitting independent K-means models at every level would not guarantee that a fine group belongs to a single coarser group. The intended group counts are $1,2,4,8,16$. A group has a common material, and refining a node exposes a finer partition while changing the material of one finer group. The implementation checks both the parent--child relation and physical validity.
+
+The finite hierarchy is a reproducible sampled subset, not the entire combinatorial design space. A virtual root joins valid uniform actuator designs; the virtual empty root itself is excluded from decoding. Designs are deduplicated by both body and group map, since the same material grid can have different control degrees of freedom. The hierarchy target is approximately 20,000 valid nodes, following Table 1, with the actual count, seed, branching choice, and level coverage saved. The paper does not fully specify its hierarchy generator, so these construction choices are part of the reconstruction's explicit deviation ledger.
+
+\subsection{Hyperbolic Geometry and Decoder}
+For curvature $-c$, the Poincar\'e model is
+\begin{equation}
+ \mathcal B_c^2=\{z\in\R^2:c\norm{z}^2<1\}.
+\end{equation}
+The origin exponential map used by HERD is~\cite{dong2024herd}
+\begin{equation}
+ \exp_0^c(v)=
+ \frac{\tanh(\sqrt c\norm v)}{\sqrt c\norm v}\,v,
+ \quad \exp_0^c(0)=0.
+ \label{eq:exp}
+\end{equation}
+The continuous extension at zero is implemented directly, avoiding a zero-over-zero calculation. The geodesic distance is
+\begin{equation}
+ \begin{split}
+ d_c(z,w)&=\frac{1}{\sqrt c}\operatorname{arcosh}(1+q),\\
+ q&=\frac{2c\norm{z-w}^2}
+ {(1-c\norm z^2)(1-c\norm w^2)}.
+ \end{split}
+ \label{eq:distance}
+\end{equation}
+Arguments on or outside the boundary are rejected. Near the boundary, finite precision can amplify small coordinate errors through the denominator, so checking only $\norm z\leq1$ is insufficient; a strict margin is logged.
+
+Sarkar's recursive construction, presented in the HERD paper's Algorithm 2, places a node at the origin by a hyperbolic reflection, spaces its children around a local circle, and reflects the children back. In unit-disk coordinates, the reflection about an anchor $a\ne0$ is
+\begin{equation}
+ F_a(x)=b+\frac{\norm b^2-1}{\norm{x-b}^2}(x-b),
+ \qquad b=\frac a{\norm a^2}.
+\end{equation}
+It is an involution taking $a$ to zero. For $c=1$, a local radius $\tanh(\tau/2)$ corresponds to an edge length $\tau$. The construction is training-free; there is no learned autoencoder standing in for the tree.
+
+Let $\mathcal S=\{(D_k,g_k,z_k)\}_{k=1}^N$ be the valid designs and embeddings. A tangent vector $v$ is decoded as
+\begin{equation}
+ k^*(v)=\argmin_{k\in\{1,\ldots,N\}}
+ d_c\bigl(\exp_0^c(v),z_k\bigr).
+ \label{eq:decoder}
+\end{equation}
+Every valid embedded node is considered. Restricting the decoder to the current depth would add a curriculum gate that is absent from the stated Algorithm 1. Exact nearest-node decoding is practical for the configured population and finite hierarchy and is checked against a brute-force calculation.
+
+An important reconstruction check is whether this concrete finite embedding has the claimed coarse-to-fine radial behavior. Correct hyperbolic edge lengths alone do not imply that every child has a greater origin radius than its parent. With a small scale and branching, a reflected descendant can fold toward the origin; then a zero CEM mean can decode to a fine robot. We therefore inspect the origin decoder, the radius range at each level, inward-edge frequency, geodesic edge lengths, and numerical boundary margin. These diagnostics prevent the geometric narrative from being assumed before it is measured.
+
+\HierarchyGeometrySummary
+
+\artifactfigure{hierarchy}{Hierarchy and disk diagnostics for the saved finite design set. The plot must be read together with actual level coverage, the origin-decoded group count, and the radial and boundary checks. A correct recursive embedding is not, by itself, evidence of a learned coarse-to-fine trajectory.}{hierarchy}{.32}
+
+\subsection{A Shared Component-Aware Controller}
+The material and group maps must affect both design and control. If the cells in a coarse group retained independent commands, aggregation would change a visual label while leaving the intended control complexity intact. For group $G_k$, define the aggregation matrix
+\begin{equation}
+ C_{kj}=\begin{cases}|G_k|^{-1},&j\in G_k,\\0,&\text{otherwise.}\end{cases}
+\end{equation}
+Unused group rows are masked. Local cell features are embedded into 64 dimensions. One attention layer exchanges information within each group; aggregation by $C$ then forms component tokens for a second attention layer across groups. Each layer has one head, feedforward width 128, ReLU activation, and zero dropout, matching the dimensions in Table 1. Global task features condition the action and value predictions.
+
+Actor and critic are separate networks, but each network's parameters are shared across every morphology within a method run. A new candidate does not trigger a fresh PPO model. The actor predicts one component mean, with the output mean constrained by a hyperbolic tangent. Training samples one Gaussian command per actuating group,
+\begin{equation}
+ u_{k,t}\sim\mathcal N\bigl(m_{\theta,k}(o_t),\sigma_a^2\bigr),
+ \qquad \sigma_a=0.2,
+\end{equation}
+and broadcasts that same sample to all actuator cells in the group. The fixed action standard deviation comes from the released configuration. It is distinct from the scheduled CEM design-search spread.
+
+The policy likelihood counts independent commands. With actuating groups $\mathcal A(D,g)$,
+\begin{equation}
+ \log\pi_\theta(u_t\mid o_t,D,g)=
+ \sum_{k\in\mathcal A(D,g)}\log\mathcal N(u_{k,t};m_{\theta,k},\sigma_a^2).
+ \label{eq:logprob}
+\end{equation}
+Broadcasting a sample to five cells does not create five independent observations of that sample. The released implementation's masked group averaging is consistent with this principle for homogeneous-material groups. Summing log probabilities over every broadcast cell would change the PPO ratio and bias the objective toward larger groups.
+
+Continuous local and global observations are normalized using running training statistics and clipped to $[-10,10]$. Masks, material/group identities, and assignment structure retain their discrete meaning. Reward normalization is used for policy optimization, while design fitness and evaluator output preserve the raw task reward. Evaluation freezes normalization statistics and does not update the shared controller.
+
+\subsection{CEM for HERD and the Flat Ablation}
+At outer iteration $j$, CEM draws a population of $N_v=10$ vectors. In the operational convention used here,
+\begin{equation}
+ v_i=\mu_j+s_j\epsilon_i,\qquad
+ \epsilon_i\stackrel{\rm iid}{\sim}\mathcal N(0,I).
+ \label{eq:cem}
+\end{equation}
+Thus $s_j$ is a standard deviation. The paper calls its symbol a variance, but the released sampler directly multiplies a standard normal by the scheduled value. The reconstruction records this ambiguity and follows the executable standard-deviation convention, decreasing from $0.2$ to $0.01$ across the configured outer iterations. The mean starts at zero. The elite fraction is one half, as in the released CEM, giving five elite vectors for this population.
+
+For HERD, $v_i\in\R^2$ and decoding uses Eq.~\eqref{eq:decoder}. For \flatmethod, $v_i\in\R^{125}$ is interpreted as five scores for each of 25 cells. The released code uses a channel-first $5\times25$ storage layout, which is equivalent to the paper's $25\times5$ representation when the type axis is interpreted correctly:
+\begin{equation}
+ D_i[r,c]=\argmax_{q\in\{0,\ldots,4\}}V_i[q,5r+c].
+ \label{eq:flat}
+\end{equation}
+Each cell is its own design group. There is no hierarchy lookup, Poincar\'e map, or nearest-leaf restriction in this ablation. Searching only the finest HERD nodes would test a different restriction and would not implement Algorithm 4.
+
+Flat Gaussian proposals may decode to disconnected bodies or bodies without actuators. Invalid proposals are explicitly rejected and resampled. Proposal-attempt counts are logged even though a rejected body consumes no simulator transition. This preserves visible accounting of the additional search work; equal transition budgets do not imply equal CPU costs. No silent physical repair or latent replacement is used to convert an invalid body into a valid scored sample.
+
+For candidate $i$, fitness aggregates discounted raw rewards over the collected worker segments,
+\begin{equation}
+ F_i=\frac1W\sum_{w=1}^W
+ \sum_{t=0}^{L-1}\gamma^{\kappa_{i,w,t}}r^{\rm raw}_{i,w,t},
+ \label{eq:fitness}
+\end{equation}
+where $\kappa_{i,w,t}$ counts steps since the current episode began and restarts after a reset. In the pilot, this is a rollout-prefix score, not a complete 1,000-step episode return. It is linked to the sampled vector and morphology that generated the data; a critic prediction is not substituted for measured fitness. After collecting the population and updating the common policy, CEM updates
+\begin{equation}
+ \mu_{j+1}=\frac1{|\mathcal E_j|}\sum_{i\in\mathcal E_j}v_i,
+ \quad \mathcal E_j=\operatorname{TopHalf}(F_1,\ldots,F_{N_v}).
+\end{equation}
+
+\begin{algorithm}[t]
+\caption{Matched design--control outer loop}
+\label{alg:loop}
+\begin{algorithmic}[1]
+\Require Method $M$, task, shared policy $\pi_\theta$, seed
+\State Build/load audited hierarchy if $M=\method$
+\State Initialize $\mu=0$ in dimension $2$ or $125$
+\For{outer iteration $j=0,\ldots,J-1$}
+ \State $\mathcal H\gets\varnothing$; retain sample--design identities
+ \For{$i=1,\ldots,N_v$}
+  \State Draw $v_i$ independently using Eq.~\eqref{eq:cem}
+  \State Decode by Eq.~\eqref{eq:decoder} or Eq.~\eqref{eq:flat}
+  \State Reject invalid flat proposals and count attempts
+  \State Collect $W$ worker segments, $L$ steps each
+  \State Store rewards, likelihoods, values, boundaries
+  \State Compute $F_i$ from the corresponding raw rewards
+ \EndFor
+ \State Update the one shared controller with PPO on $\mathcal H$
+ \State Update $\mu$ from the elite sampled vectors
+ \State Advance the recorded design-spread schedule
+ \State Evaluate the decoded mean if it is valid
+ \State Save transitions, timing, geometry, and morphology logs
+\EndFor
+\State Save the policy, normalizers, mean, and design artifact
+\end{algorithmic}
+\end{algorithm}
+
+An average of valid flat proposals need not decode to a valid robot. If the CEM mean is invalid, the artifact records \code{mean\_invalid} and the mean-design evaluation is missing. A separately evaluated best population candidate can still provide a deployable robot, but its return is labeled as a population-selected result. It is never relabeled as the exact mean-design result required by the algorithm.
+
+\subsection{PPO Update and Boundary Handling}
+The common controller uses the clipped PPO objective~\cite{schulman2017ppo}. Let $q_t$ be the ratio of new and stored old likelihoods computed from Eq.~\eqref{eq:logprob}, and let $\tilde q_t=\clip(q_t,1-\epsilon,1+\epsilon)$. Then
+\begin{equation}
+ L^{\rm clip}=\E_t[\min(q_t\hat A_t,\tilde q_t\hat A_t)],
+ \quad \epsilon=0.1.
+\end{equation}
+The value objective uses the clipped value prediction with the same clip magnitude, and the total optimization combines the policy objective, value coefficient $0.5$, and entropy coefficient $0.01$. Generalized advantage estimation uses $\gamma=0.99$ and $\lambda=0.95$. Adam starts at $2.5\times10^{-4}$ with linear learning-rate decay. Eight policy epochs and clipped normalized rewards follow Table 1; optimizer details omitted by the table are recorded from the released configuration or marked as implementation choices.
+
+True termination removes the bootstrap value. Time-limit truncation can bootstrap from the final physical state, but the advantage recursion does not cross a reset into a different episode. Likewise, no advantage recursion crosses a morphology change. Keeping the final observation separate from an automatic-reset observation avoids valuing the initial state of one robot as the successor of another. These are interface-correctness requirements, not changes to the task reward.

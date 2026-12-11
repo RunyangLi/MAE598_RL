@@ -1,0 +1,121 @@
+[
+  {
+    "file": "ieeeconf.zip",
+    "url": "https://ras.papercept.net/conferences/support/files/ieeeconf.zip",
+    "bytes": 102812,
+    "sha256": "11d1051d5fe3dafd1e25bc7a8b66265cbe65dc135e26440cc6661baeeeb90c76",
+    "content_type": "application/zip",
+    "members": [
+      "ieeeconf.cls",
+      "root.pdf",
+      "root.tex"
+    ]
+  },
+  {
+    "file": "IEEEtranBST.zip",
+    "url": "https://ras.papercept.net/conferences/support/files/IEEEtranBST.zip",
+    "bytes": 209528,
+    "sha256": "c6c0aa0ef6794eb502223eb6bf0ca6dfc5be0d8f6d288d06bbc8c9de3e5287a3",
+    "content_type": "application/zip",
+    "members": [
+      "IEEEabrv.bib",
+      "IEEEbcpat.bib",
+      "IEEEexample.bib",
+      "IEEEfull.bib",
+      "IEEEtran.bst",
+      "IEEEtranS.bst",
+      "IEEEtran_bst_HOWTO.pdf",
+      "README"
+    ]
+  },
+  {
+    "file": "papercept_tex_support.html",
+    "url": "https://ras.papercept.net/conferences/support/tex.php",
+    "bytes": 23359,
+    "sha256": "eea3d869723aefafe6d3d82e8b25155c8ad587d14fa216c94ba578863a7640aa",
+    "content_type": "text/html"
+  },
+  {
+    "file": "herd_iclr_abstract.html",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/158f036baa5b80a4fe2af094de8f7539-Abstract-Conference.html",
+    "bytes": 9208,
+    "sha256": "078b350c8f4c0aaa1706b4c6bdac9b05c05e965c07626daa59cf7536e252465f",
+    "content_type": "text/html; charset=utf-8",
+    "bib_links": [
+      "/paper_files/paper/5316-/bibtex"
+    ]
+  },
+  {
+    "file": "herd_iclr.bib",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/158f036baa5b80a4fe2af094de8f7539-Bibtex-Conference.bib",
+    "bytes": 509,
+    "sha256": "37b17a18edb639844b90c11847a5ac53de6907f711a69670d771e75dbf6367d0",
+    "content_type": "application/x-bibtex",
+    "text": "@inproceedings{ICLR2024_158f036b,\n author = {Dong, Heng and Zhang, Junyu and Zhang, Chongjie},\n booktitle = {International Conference on Learning Representations},\n editor = {B. Kim and Y. Yue and S. Chaudhuri and K. Fragkiadaki and M. Khan and Y. Sun},\n pages = {5160--5187},\n title = {Leveraging Hyperbolic Embeddings for Coarse-to-Fine Robot Design},\n url = {https://proceedings.iclr.cc/paper_files/paper/2024/file/158f036baa5b80a4fe2af094de8f7539-Paper-Conference.pdf},\n volume = {2024},\n year = {2024}\n}\n"
+  },
+  {
+    "file": "herd_arxiv.bib",
+    "url": "https://arxiv.org/bibtex/2311.00462",
+    "bytes": 351,
+    "sha256": "732ec761a98a503ea5c4ec4fc632cd110f80fa7bb7c09f7c7d1c06fc1c0a58ab",
+    "content_type": "text/plain; charset=utf-8"
+  },
+  {
+    "file": "ppo_arxiv.bib",
+    "url": "https://arxiv.org/bibtex/1707.06347",
+    "bytes": 365,
+    "sha256": "5f8bd5af95352ef41573f12920a76b3e5e60e28a1da2d3a23eeeccb14f8855b8",
+    "content_type": "text/plain; charset=utf-8"
+  },
+  {
+    "file": "evogym_neurips.bib",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/118921efba23fc329e6560b27861f0c2-Bibtex.bib",
+    "bytes": 584,
+    "sha256": "9633a54bb4d848c86e0f01e8000ab979779293b268c3bc04f881363de46b9bdd",
+    "content_type": "application/x-bibtex"
+  },
+  {
+    "file": "herd_doi.bib",
+    "url": "https://doi.org/10.48550/arXiv.2311.00462",
+    "bytes": 530,
+    "sha256": "91bd93ef5e1cfce55fa81062f2b40888be56134e95e4c3fed9b94b1b36182ee0",
+    "content_type": "application/x-bibtex; charset=utf-8"
+  },
+  {
+    "file": "ppo_doi.bib",
+    "url": "https://doi.org/10.48550/arXiv.1707.06347",
+    "bytes": 510,
+    "sha256": "1f087a7bf6655a73ee7d289a16fe59930e019f62c7dc282536bc26d09d5d27e7",
+    "content_type": "application/x-bibtex; charset=utf-8"
+  },
+  {
+    "file": "herd_arxiv_abstract.html",
+    "url": "https://arxiv.org/abs/2311.00462",
+    "bytes": 41949,
+    "sha256": "38ec010ed1fe354571624e3e5567bc345f10bbb2f93792705e0ac9e7760d4c5f"
+  },
+  {
+    "file": "ppo_arxiv_abstract.html",
+    "url": "https://arxiv.org/abs/1707.06347",
+    "bytes": 42489,
+    "sha256": "3a19e2fe2f2886eaaccf759093f7a0eadefd632a33d824ff83b86ba8eb01c114"
+  },
+  {
+    "file": "evogym_neurips_abstract.html",
+    "url": "https://proceedings.neurips.cc/paper/2021/hash/118921efba23fc329e6560b27861f0c2-Abstract.html",
+    "bytes": 10117,
+    "sha256": "84d199db21b1871859c7044b01a3120343de75aff85bfc84d3121c174874d411"
+  },
+  {
+    "file": "evogym_arxiv.bib",
+    "url": "https://arxiv.org/bibtex/2201.09863",
+    "bytes": 385,
+    "sha256": "c1e8fa2c6964c355206ca21a023f3ed94b9f8a4a2ec53cb7b12357d43498fa4d"
+  },
+  {
+    "file": "papercept_general_support.html",
+    "url": "https://ras.papercept.net/conferences/support/support.php",
+    "bytes": 9851,
+    "sha256": "f5fdd70e243703008ad4e2a23264f5bc557e9d82cda41b08250878223b7e5154"
+  }
+]

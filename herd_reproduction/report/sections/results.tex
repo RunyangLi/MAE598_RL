@@ -1,0 +1,24 @@
+\section{Pilot Results and Artifact Evidence}
+\PilotResultsSummary
+
+\IfFileExists{tables/results.tex}{\input{tables/results.tex}}{%
+The completed numerical results table is intentionally absent from this draft. Configured transition counts in Section V describe the planned experiment; they must not be read as evidence that optimization, evaluation, or replay has finished.}
+
+\artifactfigure{pilot_returns}{Single-seed ObstacleTraverser pilot returns against cumulative training transitions. Exact CEM-mean and best-fitness population evaluations are separate channels. Dotted curves show best observed validation and carry checkpoint-selection bias; diamonds identify loaded best-checkpoint evaluations. Missing invalid-mean evaluations remain missing. Curves are this artifact's raw episode returns, not digitized Figure 23 data or four-seed confidence intervals.}{returns}{.32}
+
+\artifactfigure{pilot_diagnostics}{Pilot design-search diagnostics from the recorded iterations. Tangent mean norm, disk mean norm, and decoded group counts have different meanings; their joint trajectory is evidence about the search process rather than a built-in guarantee of progressive refinement. Flat-design invalid proposal and mean statuses are included where applicable.}{diagnostics}{.50}
+
+\artifactfigure{morphologies}{Recorded CEM-mean morphologies and the selected valid checkpoint, with design-group assignments. Invalid means are marked explicitly. The checkpoint body is paired with the controller and normalization state used for its evaluation. Group boundaries describe shared control; material colors do not identify control groups.}{morphologies}{.44}
+
+\subsection{Reading the Comparison}
+The primary comparison uses equal physical training transitions and like-for-like evaluation channels. The mean channel tests the estimator named by Algorithms 1 and 4; the population channel can identify a valid deployable candidate even when the mean is unsuitable.
+
+Return, terminal reason, and evaluation length are read together. Brief motion need not cross the terrain; a negative return can include a failure penalty. Similarly, greater design complexity need not improve reward under the available control-training budget.
+
+The selected checkpoint's return uses validation data. Repeated replay checks persistence on the recorded device, but does not remove selection bias or provide across-seed uncertainty.
+
+\ReplayValidationSummary
+
+Both selected-checkpoint evaluations reached the official time limit without reaching the goal. The observed motion therefore does not establish successful terrain traversal, even though the saved policies and canonical replays are operational.
+
+Each plotted point maps to an iteration log with a design identity, raw reward, and separate train/evaluation counters; missing evaluations remain missing. Replay loads the corresponding saved body, policy, and normalizer and uses the same action and reward semantics as numerical evaluation.

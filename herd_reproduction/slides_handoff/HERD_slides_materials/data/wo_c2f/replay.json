@@ -1,0 +1,65 @@
+{
+  "task": "ObstacleTraverser-v0",
+  "method": "wo_c2f",
+  "checkpoint": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f/best_model.pt",
+  "checkpoint_kind": "best",
+  "run_dir": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/outputs/pilot_obstacle_seed0_20261026/wo_c2f",
+  "device": "cuda:1",
+  "deterministic": true,
+  "normalizer_update": false,
+  "normalizer_unchanged": true,
+  "normalizer_sha256": "334f21edd542a4b864c58a0aeae40534654ecc747f22b9a2d809e171b0dee94b",
+  "official_max_episode_steps": 1000,
+  "evaluation_max_steps": 1000,
+  "returns": [
+    0.1267960370539052
+  ],
+  "mean_return": 0.1267960370539052,
+  "std_return": 0.0,
+  "displacements_m": [
+    0.1267960370539052
+  ],
+  "mean_displacement_m": 0.1267960370539052,
+  "goal_rate": 0.0,
+  "steps": 1000,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 100000,
+      "return": 0.1267960370539052,
+      "steps": 1000,
+      "x_start_m": 0.44999999999999996,
+      "x_end_m": 0.5767960370539051,
+      "displacement_m": 0.1267960370539052,
+      "goal_reached": false,
+      "terminated": false,
+      "truncated": true,
+      "episode_completed": true,
+      "evaluation_limit_reached": false,
+      "stop_reason": "time_limit"
+    }
+  ],
+  "recorded_validation": {
+    "recorded_score": 0.1267960370539052,
+    "iteration": 3,
+    "selection_kind": "best_population",
+    "comparison_performed": true,
+    "tolerance": 1e-05,
+    "absolute_error": 0.0,
+    "matches": true,
+    "reason": null
+  },
+  "export": {
+    "gif": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/media/wo_c2f_obstacle.gif",
+    "video": "/home/vivian/Desktop/runyangl/evogym/herd_reproduction/media/wo_c2f_obstacle.mp4",
+    "width": 800,
+    "height": 400,
+    "frames": 501,
+    "frame_skip": 2,
+    "simulation_fps": 50.0,
+    "video_fps": 25.0,
+    "gif_frame_duration_ms": 40,
+    "gif_loop": 0,
+    "encoding": "incremental paletted GIF / streaming libx264 MP4"
+  }
+}

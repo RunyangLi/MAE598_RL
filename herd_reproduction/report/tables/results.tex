@@ -1,0 +1,13 @@
+\begin{table*}[t]
+\centering\small
+\caption{Executed single-seed pilots. Returns are raw complete-episode validation scores. A missing mean return denotes an invalid mean design. Best-checkpoint scores are selected validation results, not independent test estimates.}
+\label{tab:pilot}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Train steps & Eval steps & Wall (s) & Final mean & Best saved & GPU peak (MiB)\\
+\midrule
+HERD & 61,440 & 27,000 & 1046.5 & 0.0152 & 0.0187 & 292.0 \\
+HERD w/o C2F & 61,440 & 26,000 & 1678.2 & -0.0480 & 0.1268 & 291.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}

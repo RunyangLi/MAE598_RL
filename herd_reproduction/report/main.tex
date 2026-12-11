@@ -1,0 +1,69 @@
+\documentclass[letterpaper,10 pt,conference]{ieeeconf}
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage{algorithm,algpseudocode}
+\usepackage{url}
+\usepackage{cite}
+
+\newcommand{\method}{HERD}
+\newcommand{\flatmethod}{HERD w/o C2F}
+\newcommand{\task}{\texttt{ObstacleTraverser-v0}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Generated only from machine-readable, completed experiment artifacts.
+\IfFileExists{generated_results.tex}{\input{generated_results.tex}}{}
+\providecommand{\PilotResultsSummary}{No completed pilot measurements are embedded in this draft. The experiment protocol below defines the intended comparison; measured tables and plots are added only after the associated run summaries have been checked.}
+\providecommand{\PilotBudgetSummary}{A main-run budget has not been inferred in this draft. It will be selected from measured pilot timing, with equal training transitions for both methods and an explicit allowance for evaluation and artifact generation.}
+\providecommand{\PilotConclusion}{The present artifact specifies a source-informed reconstruction and a bounded evaluation protocol. It does not establish the paper's full-budget performance or a statistically supported ordering of the two methods.}
+\providecommand{\PilotHardwareSummary}{The execution configuration records the actual GPU, CPU, package versions, and selected CUDA device. CUDA device 1 is preferred for the policy; the EvoGym simulator executes on the CPU.}
+\providecommand{\PilotExecutionSummary}{Source review and pilot preparation are dated 26 October 2026 in the America/Phoenix time zone. Execution timestamps in run metadata determine the dates of completed experiments. The September--October milestones in the assignment brief are planning labels and are not used to backdate runs.}
+\providecommand{\HierarchyGeometrySummary}{The final hierarchy scaling must pass explicit origin-decoding, boundary-margin, and radial-edge checks. A small scaling value cannot be assumed to yield an outward coarse-to-fine ordering; the selected value and measured diagnostics are recorded with the hierarchy artifact.}
+\providecommand{\ReproductionCommands}{The executable command transcript is supplied with the completed artifact. The configuration files, rather than undocumented command-line defaults, are the authoritative record of method, task, seed, hierarchy, and rollout budgets.}
+\providecommand{\ReplayValidationSummary}{Replay agreement is evaluated for the recorded inference device. Deterministic action selection does not guarantee identical CPU and CUDA trajectories. Cross-device checks are separate from canonical replay on the training device and retain their preset tolerances.}
+
+\newcommand{\artifactfigure}[4]{%
+\IfFileExists{figures/#1.pdf}{%
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=#4\textheight,keepaspectratio]{figures/#1.pdf}
+\caption{#2}\label{fig:#3}
+\end{figure*}}{}%
+}
+
+\title{\LARGE\bf An Auditable Pilot Reproduction of HERD in EvoGym}
+\author{Reproduction report prepared for Kangzheng Liu and Runyang Li}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Hyperbolic Embeddings for Robot Design (HERD) combines a morphology hierarchy, hyperbolic design search, and a controller shared across changing robots. We implemented a source-informed reconstruction of HERD and its flat-design ablation, HERD w/o C2F, for EvoGym's ObstacleTraverser-v0 task, separating the paper's specification from released-code behavior and modern-interface choices. Both methods completed one seed with 61,440 training transitions, component-aware Transformer control, matched populations and rollouts, and a common raw-reward evaluator. Their ordering differs between final CEM-mean and selected-checkpoint returns, precluding an unqualified pilot ranking. HERD remained at one design group throughout, so this run did not demonstrate a coarse-to-fine transition. Saved-checkpoint replay matched both CUDA validation records within the preset tolerance; a separate CPU check exceeded that tolerance and is retained. A requirements matrix, geometry diagnostics, and deviation ledger link these outcomes to their artifacts. The pilot verifies the bounded joint design--control pipeline rather than the paper's 25-million-step, four-seed result. A timing-derived main-run configuration is frozen separately and has not been executed.
+\end{abstract}
+
+\input{sections/introduction.tex}
+\input{sections/source_audit.tex}
+\input{sections/benchmark.tex}
+\input{sections/methods.tex}
+\input{sections/protocol.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\appendix
+\input{sections/artifacts.tex}
+\end{document}

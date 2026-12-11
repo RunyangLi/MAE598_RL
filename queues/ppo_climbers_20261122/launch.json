@@ -1,0 +1,12 @@
+{
+  "pid": 923719,
+  "started_at": "2026-11-22T18:58:32.835066-07:00",
+  "command": [
+    "/home/vivian/Desktop/runyangl/evogym/run.sh",
+    "queue_after_deepsdf.py",
+    "--plan",
+    "/home/vivian/Desktop/runyangl/evogym/queues/ppo_climbers_20261122/plan.json"
+  ],
+  "log": "/home/vivian/Desktop/runyangl/evogym/queues/ppo_climbers_20261122/supervisor.log",
+  "ssh_independent": true
+}

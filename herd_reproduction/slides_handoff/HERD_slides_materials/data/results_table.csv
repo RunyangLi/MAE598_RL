@@ -1,0 +1,3 @@
+﻿method,training_seed,training_steps,evaluation_steps,final_cem_mean_return,best_saved_validation_return,best_selection_kind,wall_seconds,best_replay_displacement_m,best_replay_steps,goal_rate,canonical_gpu_replay_error,best_design_groups
+herd,0,61440,27000,0.015160762745167922,0.018699522642404265,cem_mean,1046.4971436918713,0.018699522642404265,1000,0.0,0.0,1
+wo_c2f,0,61440,26000,-0.04802694975754157,0.1267960370539052,best_population,1678.1569613423198,0.1267960370539052,1000,0.0,0.0,25

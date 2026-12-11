@@ -1,0 +1,480 @@
+{
+  "recorded_at": "2026-11-22T10:47:28.962313-07:00",
+  "scope": "CPU-only preflight; no formal EvoGym training started",
+  "all_checks_passed": true,
+  "reports": {
+    "three_task_cpu_training": {
+      "source": "/tmp/evogym_ppo_task_extension_20261122/summary.json",
+      "data": {
+        "supported_task_count": 32,
+        "default_tasks": [
+          "Walker-v0",
+          "BridgeWalker-v0"
+        ],
+        "cuda_visible_devices": "",
+        "checks": [
+          {
+            "task": "Jumper-v0",
+            "command": [
+              "./run.sh",
+              "train.py",
+              "--env",
+              "Jumper-v0",
+              "--device",
+              "cpu",
+              "--total-timesteps",
+              "512",
+              "--eval-episodes",
+              "1",
+              "--output-dir",
+              "/tmp/evogym_ppo_task_extension_20261122/runs"
+            ],
+            "train_exit_code": 0,
+            "elapsed_seconds": 9.02217989321798,
+            "train_log": "/tmp/evogym_ppo_task_extension_20261122/Jumper-v0_train.log",
+            "run_dir": "/tmp/evogym_ppo_task_extension_20261122/runs/Jumper-v0/20261122_104105_200804_seed42",
+            "status": "complete",
+            "total_timesteps": 512,
+            "official_replay_exit_code": 0,
+            "official_replay": {
+              "max_steps": 500,
+              "official_max_episode_steps": 500,
+              "goal_rate": null,
+              "mean_return": 0.05612545509728839
+            },
+            "short_replay_exit_code": 0,
+            "short_replay": {
+              "max_steps": 8,
+              "official_max_episode_steps": 500,
+              "goal_rate": null,
+              "mean_return": 0.13967440186851976
+            }
+          },
+          {
+            "task": "UpStepper-v0",
+            "command": [
+              "./run.sh",
+              "train.py",
+              "--env",
+              "UpStepper-v0",
+              "--device",
+              "cpu",
+              "--total-timesteps",
+              "512",
+              "--eval-episodes",
+              "1",
+              "--output-dir",
+              "/tmp/evogym_ppo_task_extension_20261122/runs"
+            ],
+            "train_exit_code": 0,
+            "elapsed_seconds": 9.988189343363047,
+            "train_log": "/tmp/evogym_ppo_task_extension_20261122/UpStepper-v0_train.log",
+            "run_dir": "/tmp/evogym_ppo_task_extension_20261122/runs/UpStepper-v0/20261122_104120_116200_seed42",
+            "status": "complete",
+            "total_timesteps": 512,
+            "official_replay_exit_code": 0,
+            "official_replay": {
+              "max_steps": 600,
+              "official_max_episode_steps": 600,
+              "goal_rate": null,
+              "mean_return": -0.010006147206898686
+            },
+            "short_replay_exit_code": 0,
+            "short_replay": {
+              "max_steps": 8,
+              "official_max_episode_steps": 600,
+              "goal_rate": null,
+              "mean_return": -0.0011232422808772902
+            }
+          },
+          {
+            "task": "Balancer-v0",
+            "command": [
+              "./run.sh",
+              "train.py",
+              "--env",
+              "Balancer-v0",
+              "--device",
+              "cpu",
+              "--total-timesteps",
+              "512",
+              "--eval-episodes",
+              "1",
+              "--output-dir",
+              "/tmp/evogym_ppo_task_extension_20261122/runs"
+            ],
+            "train_exit_code": 0,
+            "elapsed_seconds": 8.023828071542084,
+            "train_log": "/tmp/evogym_ppo_task_extension_20261122/Balancer-v0_train.log",
+            "run_dir": "/tmp/evogym_ppo_task_extension_20261122/runs/Balancer-v0/20261122_104136_271944_seed42",
+            "status": "complete",
+            "total_timesteps": 512,
+            "official_replay_exit_code": 0,
+            "official_replay": {
+              "max_steps": 600,
+              "official_max_episode_steps": 600,
+              "goal_rate": null,
+              "mean_return": -0.6471134867752459
+            },
+            "short_replay_exit_code": 0,
+            "short_replay": {
+              "max_steps": 8,
+              "official_max_episode_steps": 600,
+              "goal_rate": null,
+              "mean_return": -0.003083242627674565
+            }
+          }
+        ]
+      }
+    },
+    "real_ppo_transition_recording": {
+      "source": "/tmp/evogym_ppo_transition_integration_20261122/summary.json",
+      "data": {
+        "command": [
+          "./run.sh",
+          "train.py",
+          "--env",
+          "Jumper-v0",
+          "--device",
+          "cpu",
+          "--total-timesteps",
+          "1024",
+          "--eval-episodes",
+          "1",
+          "--log-interval",
+          "1",
+          "--save-transitions",
+          "--output-dir",
+          "/tmp/evogym_ppo_transition_integration_20261122/runs"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 10.04274301789701,
+        "run_dir": "/tmp/evogym_ppo_transition_integration_20261122/runs/Jumper-v0/20261122_104333_948991_seed42",
+        "config": {
+          "env_id": "Jumper-v0",
+          "seed": 42,
+          "device": "cpu",
+          "cuda_visible_devices": "",
+          "started_at": "2026-11-22T10:43:33.948991-07:00",
+          "total_timesteps_requested": 1024,
+          "n_envs": 4,
+          "vec_env": "subproc",
+          "eval_interval": 50000,
+          "eval_episodes": 1,
+          "hyperparameters": {
+            "learning_rate": 0.00025,
+            "n_steps": 128,
+            "batch_size": 128,
+            "n_epochs": 4,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "ent_coef": 0.01,
+            "clip_range": 0.1
+          },
+          "policy": "MlpPolicy",
+          "normalize_observations": false,
+          "normalize_rewards": false,
+          "rescale_actions": false,
+          "robot_source": "/home/vivian/Desktop/runyangl/evogym/assets/speed_bot.json",
+          "robot_shape": [
+            4,
+            5
+          ],
+          "robot_body": [
+            [
+              2,
+              3,
+              3,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1,
+              3
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              3
+            ]
+          ],
+          "versions": {
+            "evogym": "2.0.0",
+            "gymnasium": "1.0.0",
+            "numpy": "1.26.4",
+            "torch": "2.5.1+cu124",
+            "stable-baselines3": "2.4.1",
+            "imageio": "2.36.1"
+          },
+          "python": "3.10.22",
+          "torch_threads": 1,
+          "status": "complete",
+          "transition_data": {
+            "enabled": true,
+            "path": "/tmp/evogym_ppo_transition_integration_20261122/runs/Jumper-v0/20261122_104333_948991_seed42/transitions.h5",
+            "transition_count": 1024,
+            "scope": "actual training VecEnv transitions only; excludes evaluation and baseline",
+            "task": "Jumper-v0",
+            "seed": 42,
+            "saved_transition_count": 1024,
+            "buffered_transition_count": 0,
+            "n_envs": 4,
+            "closed": true,
+            "first_model_timestep": 0,
+            "last_model_timestep": 1024,
+            "error": null,
+            "format": "HDF5, appendable chunked datasets, lossless LZF"
+          },
+          "total_timesteps_actual": 1024,
+          "elapsed_seconds": 7.133234596811235,
+          "finished_at": "2026-11-22T10:43:41.088038-07:00"
+        },
+        "h5_shapes": {
+          "actions": [
+            1024,
+            10
+          ],
+          "done": [
+            1024
+          ],
+          "env_actions": [
+            1024,
+            10
+          ],
+          "env_index": [
+            1024
+          ],
+          "episode_index": [
+            1024
+          ],
+          "episode_step": [
+            1024
+          ],
+          "model_timestep": [
+            1024
+          ],
+          "next_obs": [
+            1024,
+            63
+          ],
+          "obs": [
+            1024,
+            63
+          ],
+          "policy_log_prob": [
+            1024
+          ],
+          "policy_value": [
+            1024
+          ],
+          "reward": [
+            1024
+          ],
+          "terminated": [
+            1024
+          ],
+          "truncated": [
+            1024
+          ],
+          "vector_step": [
+            1024
+          ]
+        },
+        "diagnostic_columns": [
+          "train/policy_gradient_loss",
+          "train/value_loss",
+          "train/entropy_loss",
+          "train/approx_kl",
+          "train/clip_fraction",
+          "train/explained_variance",
+          "train/loss",
+          "train/learning_rate"
+        ],
+        "all_checks_passed": true
+      }
+    },
+    "terminal_transition_semantics": {
+      "source": "/tmp/evogym_transition_recorder_validation/validation.json",
+      "data": {
+        "all_checks_passed": true,
+        "normal": {
+          "path": "/tmp/evogym_transition_recorder_validation/normal.h5",
+          "task": "synthetic_counter",
+          "seed": 42,
+          "transition_count": 64,
+          "saved_transition_count": 64,
+          "buffered_transition_count": 0,
+          "n_envs": 2,
+          "closed": true,
+          "first_model_timestep": 0,
+          "last_model_timestep": 64,
+          "error": null,
+          "scope": "actual training VecEnv transitions only; excludes evaluation and baseline",
+          "format": "HDF5, appendable chunked datasets, lossless LZF"
+        },
+        "terminal_observations_checked": 26,
+        "interrupted_flush": {
+          "path": "/tmp/evogym_transition_recorder_validation/interrupted.h5",
+          "task": "synthetic_counter",
+          "seed": 42,
+          "transition_count": 10,
+          "saved_transition_count": 10,
+          "buffered_transition_count": 0,
+          "n_envs": 2,
+          "closed": true,
+          "first_model_timestep": 0,
+          "last_model_timestep": 10,
+          "error": null,
+          "scope": "actual training VecEnv transitions only; excludes evaluation and baseline",
+          "format": "HDF5, appendable chunked datasets, lossless LZF"
+        },
+        "missing_terminal_rejection": {
+          "path": "/tmp/evogym_transition_recorder_validation/reject_reset_terminal.h5",
+          "task": "synthetic_counter",
+          "seed": 42,
+          "transition_count": 2,
+          "saved_transition_count": 2,
+          "buffered_transition_count": 0,
+          "n_envs": 2,
+          "closed": true,
+          "first_model_timestep": 0,
+          "last_model_timestep": 2,
+          "error": "ValueError: Missing terminal_observation for done environment 0; refusing to record reset state as next_obs",
+          "scope": "actual training VecEnv transitions only; excludes evaluation and baseline",
+          "format": "HDF5, appendable chunked datasets, lossless LZF"
+        },
+        "checks": [
+          "64 actual transitions exactly recorded",
+          "float64 obs / float32 actions preserved",
+          "terminal next_obs replaces autoreset observation",
+          "terminated versus TimeLimit truncated",
+          "raw reward before SB3 bootstrap",
+          "raw and clipped actions both stored",
+          "per-env episode and step indices",
+          "policy values/logprobs",
+          "chunked lossless LZF",
+          "close is idempotent",
+          "exception flush",
+          "missing terminal observation rejected rather than recording reset state"
+        ]
+      }
+    },
+    "queue_readiness_and_failure_handling": {
+      "source": "/tmp/evogym_queue_fixed_review_fjpfzit3/review.json",
+      "data": {
+        "all_passed": true,
+        "results": [
+          {
+            "test": "wait_running_waiting_for_training",
+            "pass": true
+          },
+          {
+            "test": "wait_completed_exporting",
+            "pass": true
+          },
+          {
+            "test": "wait_completed_complete",
+            "pass": true
+          },
+          {
+            "test": "held_train_lock_waits",
+            "pass": true
+          },
+          {
+            "test": "reject_failed_queuepid10_finalpid20",
+            "pass": true
+          },
+          {
+            "test": "reject_completed_queuepid99_finalpid20",
+            "pass": true
+          },
+          {
+            "test": "reject_completed_queuepid10_finalpid99",
+            "pass": true
+          },
+          {
+            "test": "no_launch_before_deepsdf_ready",
+            "pass": true
+          },
+          {
+            "test": "busy_GPU1_launches_only_upstep_GPU0",
+            "pass": true
+          },
+          {
+            "test": "GPU_reservation_keeps_balance_pending",
+            "pass": true
+          },
+          {
+            "test": "temporary_gpu_error_continues_monitoring",
+            "pass": true
+          },
+          {
+            "test": "artifact_failure_isolated_other_tasks_continue",
+            "pass": true
+          },
+          {
+            "test": "fatal_stops_and_waits_only_fake_owned_children",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "gif_mp4_export": {
+      "source": "/tmp/evogym_ppo_media_smoke_20261122/evaluation.json",
+      "data": {
+        "env_id": "Jumper-v0",
+        "run_dir": "/tmp/evogym_ppo_transition_integration_20261122/runs/Jumper-v0/20261122_104333_948991_seed42",
+        "model": "/tmp/evogym_ppo_transition_integration_20261122/runs/Jumper-v0/20261122_104333_948991_seed42/best_model.zip",
+        "device": "cpu",
+        "deterministic": true,
+        "max_steps": 8,
+        "official_max_episode_steps": 500,
+        "evaluation_limit_override": 8,
+        "goal_definition": null,
+        "goal_note": "Success is only classified for verified Walker-v0 and BridgeWalker-v0 thresholds; other tasks report official return and termination without an inferred success label.",
+        "mean_return": 0.13967440186851976,
+        "std_return": 0.0,
+        "mean_displacement_m": -0.0025816102003242136,
+        "goal_rate": null,
+        "frames_written": 5,
+        "export_fps": 25.0,
+        "gif": "/tmp/evogym_ppo_media_smoke_20261122/jumper.gif",
+        "video": "/tmp/evogym_ppo_media_smoke_20261122/jumper.mp4",
+        "episodes": [
+          {
+            "episode": 1,
+            "seed": 42,
+            "return": 0.13967440186851976,
+            "steps": 8,
+            "x_start_m": 3.45,
+            "x_end_m": 3.447418389799676,
+            "displacement_m": -0.0025816102003242136,
+            "terminated": false,
+            "truncated": false,
+            "evaluation_limit_reached": true,
+            "stop_reason": "evaluation_limit",
+            "goal_reached": null
+          }
+        ]
+      }
+    }
+  },
+  "media_smoke_files": {
+    "gif_bytes": 37003,
+    "mp4_bytes": 12819
+  }
+}

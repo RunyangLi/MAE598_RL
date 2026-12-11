@@ -1,0 +1,353 @@
+{
+  "configuration": {
+    "size": 20000,
+    "seed": 0,
+    "curvature": 1.0,
+    "branch_factor_limit": 16,
+    "group_counts": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "initial_sample_seed": 1,
+    "precision": "numpy.float64; expmap0 clips normalized radius at 1-1e-12; Sarkar points are not silently clipped",
+    "no_hidden_level_gate": true
+  },
+  "actual_size": 20000,
+  "level_coverage": {
+    "1": 2,
+    "2": 14,
+    "4": 164,
+    "8": 2607,
+    "16": 17213
+  },
+  "actual_max_out_degree_excluding_virtual_root": 16,
+  "virtual_root_out_degree": 2,
+  "out_degree_by_parent_group_count": {
+    "1": {
+      "max": 8,
+      "nonzero_parent_count": 2
+    },
+    "2": {
+      "max": 16,
+      "nonzero_parent_count": 14
+    },
+    "4": {
+      "max": 16,
+      "nonzero_parent_count": 164
+    },
+    "8": {
+      "max": 16,
+      "nonzero_parent_count": 1076
+    },
+    "16": {
+      "max": 0,
+      "nonzero_parent_count": 0
+    }
+  },
+  "released_reference": {
+    "source": "vendor/HERD/examples/hyperbolic/sarkar.py",
+    "entry_point": "sarkar(tree, root=0, tau=tau, dim=2)",
+    "dependency_note": "networkx real; missing scipy import substituted with an empty module only because scipy is unused by the unchanged dim=2 functions",
+    "small_tree_unit_test": "tests/test_design.py::HierarchyTests.test_sarkar_matches_released_reference_up_to_global_rotation passes for 256 nodes; coordinate atol 2e-14, full distance-matrix atol 2e-12"
+  },
+  "tau_scan": [
+    {
+      "tau": 1.2,
+      "origin_decoded_node_id": 14534,
+      "origin_decoded_group_count": 16,
+      "initial_iid_sample_count": 1000,
+      "initial_iid_tangent_std": 0.2,
+      "initial_decoded_group_histogram": {
+        "1": 0,
+        "2": 0,
+        "4": 29,
+        "8": 175,
+        "16": 796
+      },
+      "normalized_radius_by_group_count": {
+        "1": {
+          "min": 0.5370495669980352,
+          "mean": 0.5370495669980352,
+          "max": 0.5370495669980352
+        },
+        "2": {
+          "min": 0.45873915417092465,
+          "mean": 0.7024295732964997,
+          "max": 0.8297295460688501
+        },
+        "4": {
+          "min": 0.0877890781153853,
+          "mean": 0.764760465082332,
+          "max": 0.9452206745825394
+        },
+        "8": {
+          "min": 0.04157616656708809,
+          "mean": 0.8156201682906995,
+          "max": 0.9831027176486808
+        },
+        "16": {
+          "min": 0.013831395640359073,
+          "mean": 0.8546338639749664,
+          "max": 0.9948568917964804
+        }
+      },
+      "radially_inward_edge_fraction": 0.27157715771577157,
+      "min_float64_disk_margin": 0.005143108203519597,
+      "max_absolute_edge_distance_error": 2.864375403532904e-14,
+      "median_absolute_edge_distance_error": 6.661338147750939e-16,
+      "reference_comparison": {
+        "global_alignment": "rotation by pi: implementation + reference should equal zero",
+        "max_coordinate_difference": 8.93729534823251e-15,
+        "reference_min_float64_disk_margin": 0.005143108203519597,
+        "sampled_distance_matrix_nodes": 100,
+        "max_sampled_geodesic_distance_difference": 3.907985046680551e-14
+      }
+    },
+    {
+      "tau": 3.0,
+      "origin_decoded_node_id": 10992,
+      "origin_decoded_group_count": 16,
+      "initial_iid_sample_count": 1000,
+      "initial_iid_tangent_std": 0.2,
+      "initial_decoded_group_histogram": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 44,
+        "16": 956
+      },
+      "normalized_radius_by_group_count": {
+        "1": {
+          "min": 0.9051482536448665,
+          "mean": 0.9051482536448665,
+          "max": 0.9051482536448665
+        },
+        "2": {
+          "min": 0.9599504221861307,
+          "mean": 0.985388404458366,
+          "max": 0.9949021737703674
+        },
+        "4": {
+          "min": 0.680686625261971,
+          "mean": 0.9944448954299151,
+          "max": 0.9997423638318292
+        },
+        "8": {
+          "min": 0.4488682964182512,
+          "mean": 0.9967475611381273,
+          "max": 0.9999870745904886
+        },
+        "16": {
+          "min": 0.3203207004120185,
+          "mean": 0.9982803213832279,
+          "max": 0.9999993514733216
+        }
+      },
+      "radially_inward_edge_fraction": 0.0963096309630963,
+      "min_float64_disk_margin": 6.485266783595733e-07,
+      "max_absolute_edge_distance_error": 1.6388090884333906e-10,
+      "median_absolute_edge_distance_error": 9.71667191151937e-13,
+      "reference_comparison": {
+        "global_alignment": "rotation by pi: implementation + reference should equal zero",
+        "max_coordinate_difference": 2.3225865675158275e-13,
+        "reference_min_float64_disk_margin": 6.485266783595733e-07,
+        "sampled_distance_matrix_nodes": 100,
+        "max_sampled_geodesic_distance_difference": 7.2336803214057e-11
+      }
+    },
+    {
+      "tau": 3.5,
+      "origin_decoded_node_id": 6881,
+      "origin_decoded_group_count": 16,
+      "initial_iid_sample_count": 1000,
+      "initial_iid_tangent_std": 0.2,
+      "initial_decoded_group_histogram": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 4,
+        "16": 996
+      },
+      "normalized_radius_by_group_count": {
+        "1": {
+          "min": 0.9413755384972874,
+          "mean": 0.9413755384972874,
+          "max": 0.9413755384972874
+        },
+        "2": {
+          "min": 0.9847375047495711,
+          "mean": 0.9945114060889034,
+          "max": 0.9981214057927963
+        },
+        "4": {
+          "min": 0.9602694780573272,
+          "mean": 0.9990124497581346,
+          "max": 0.9999424559786504
+        },
+        "8": {
+          "min": 0.8147076136497245,
+          "mean": 0.999495195382251,
+          "max": 0.9999982484802517
+        },
+        "16": {
+          "min": 0.4112413128913389,
+          "mean": 0.9996507944124052,
+          "max": 0.9999999466810938
+        }
+      },
+      "radially_inward_edge_fraction": 0.047304730473047306,
+      "min_float64_disk_margin": 5.331890617910062e-08,
+      "max_absolute_edge_distance_error": 1.955350992233207e-09,
+      "median_absolute_edge_distance_error": 1.0605738509639195e-11,
+      "reference_comparison": {
+        "global_alignment": "rotation by pi: implementation + reference should equal zero",
+        "max_coordinate_difference": 1.5734635816500031e-12,
+        "reference_min_float64_disk_margin": 5.331890617910062e-08,
+        "sampled_distance_matrix_nodes": 100,
+        "max_sampled_geodesic_distance_difference": 8.705214327164867e-10
+      }
+    },
+    {
+      "tau": 4.0,
+      "origin_decoded_node_id": 2788,
+      "origin_decoded_group_count": 16,
+      "initial_iid_sample_count": 1000,
+      "initial_iid_tangent_std": 0.2,
+      "initial_decoded_group_histogram": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 1000
+      },
+      "normalized_radius_by_group_count": {
+        "1": {
+          "min": 0.9640275800758169,
+          "mean": 0.9640275800758169,
+          "max": 0.9640275800758169
+        },
+        "2": {
+          "min": 0.994309598903999,
+          "mean": 0.9979648070136584,
+          "max": 0.9993084684860704
+        },
+        "4": {
+          "min": 0.9943239649043509,
+          "mean": 0.9998024707058923,
+          "max": 0.999987153059545
+        },
+        "8": {
+          "min": 0.9645448736714944,
+          "mean": 0.9999608467610183,
+          "max": 0.9999997627728537
+        },
+        "16": {
+          "min": 0.5302206521866369,
+          "mean": 0.9999505977448239,
+          "max": 0.9999999956190702
+        }
+      },
+      "radially_inward_edge_fraction": 0.009600960096009602,
+      "min_float64_disk_margin": 4.380929841119041e-09,
+      "max_absolute_edge_distance_error": 2.5322482333223206e-08,
+      "median_absolute_edge_distance_error": 1.204956134870372e-10,
+      "reference_comparison": {
+        "global_alignment": "rotation by pi: implementation + reference should equal zero",
+        "max_coordinate_difference": 1.634803403760543e-13,
+        "reference_min_float64_disk_margin": 4.380929730096739e-09,
+        "sampled_distance_matrix_nodes": 100,
+        "max_sampled_geodesic_distance_difference": 3.0592417488151114e-10
+      }
+    },
+    {
+      "tau": 5.0,
+      "origin_decoded_node_id": 0,
+      "origin_decoded_group_count": 1,
+      "initial_iid_sample_count": 1000,
+      "initial_iid_tangent_std": 0.2,
+      "initial_decoded_group_histogram": {
+        "1": 1000,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0
+      },
+      "normalized_radius_by_group_count": {
+        "1": {
+          "min": 0.9866142981514303,
+          "mean": 0.9866142981514303,
+          "max": 0.9866142981514303
+        },
+        "2": {
+          "min": 0.9992246176746965,
+          "mean": 0.9997234523254007,
+          "max": 0.9999063817101971
+        },
+        "4": {
+          "min": 0.9998095812105764,
+          "mean": 0.9999906800318465,
+          "max": 0.9999993600593224
+        },
+        "8": {
+          "min": 0.999938402153815,
+          "mean": 0.9999996065563588,
+          "max": 0.9999999956517395
+        },
+        "16": {
+          "min": 0.9999783012926594,
+          "mean": 0.9999999790419674,
+          "max": 0.9999999999704534
+        }
+      },
+      "radially_inward_edge_fraction": 0.0,
+      "min_float64_disk_margin": 2.9546587398954216e-11,
+      "max_absolute_edge_distance_error": 4.089418575325965e-06,
+      "median_absolute_edge_distance_error": 1.719603259786595e-08,
+      "reference_comparison": {
+        "global_alignment": "rotation by pi: implementation + reference should equal zero",
+        "max_coordinate_difference": 2.2412627309620348e-15,
+        "reference_min_float64_disk_margin": 2.9546587398954216e-11,
+        "sampled_distance_matrix_nodes": 100,
+        "max_sampled_geodesic_distance_difference": 2.2038134872559567e-06
+      }
+    }
+  ],
+  "exact_pointwise_radial_criterion": {
+    "statement": "In the unit disk, q is a node anchor, y a child before inverse circle reflection, x=F_q(y). ||x||^2-||q||^2 = (1-||q||^2)*(||y||^2*(1+||q||^2)-2*dot(q,y))/(1+||q||^2*||y||^2-2*dot(q,y)).",
+    "strict_outward_iff": "||y||^2*(1+||q||^2) > 2*dot(q,y)",
+    "equivalent_fixed_radius_form": "s*(1+r^2) > 2*r*cos(phi), r=||q||, s=tanh(tau/2), phi=angle(q,y)",
+    "limitation": "Angle phi is measured relative to q, whereas Algorithm 2 spaces children around the reflected parent direction. They are not generally identical after several non-collinear ancestors. A root-child-only threshold therefore does not guarantee global radial monotonicity.",
+    "random_point_checks": 100,
+    "maximum_identity_residual": 1.0547118733938987e-15,
+    "not_claimed": "No global universal sufficient tau bound is inferred from this finite tree scan."
+  },
+  "recommendation": {
+    "default_source_scale_tau_1_2": "Must disclose initial fine-level decoding and radial overlap; cannot describe the ungated search as necessarily beginning with coarse robots.",
+    "optional_geometry_corrected_tau_5": "On this specific 20k-node/seed0 tree, all edges are outward and initial samples select 1-group designs. This is an explicit non-paper-specified geometry choice; near-boundary float64 error and root-only initial coverage must remain visible.",
+    "budget_and_statistics": "A short single-seed task pilot cannot establish the 25M-step, four-seed Figure 23 result."
+  },
+  "obstacle_traverser_paper_reference": {
+    "appendix": "B.1.8, printed page 17",
+    "table_3_printed_page": 28,
+    "HERD": {
+      "printed_mean": 6.02,
+      "printed_plus_minus": 0.63
+    },
+    "NGE": {
+      "printed_mean": 1.64,
+      "printed_plus_minus": 0.07
+    },
+    "HERD_w_o_HE": {
+      "printed_mean": 2.26,
+      "printed_plus_minus": 0.26
+    },
+    "HERD_w_o_C2F": {
+      "printed_mean": 1.45,
+      "printed_plus_minus": 0.13
+    },
+    "plus_minus_definition": "Not explicitly defined at the table. Section 5.1 specifies four seeds, mean and 95% confidence intervals for curves; do not assume the table numbers are standard deviations."
+  }
+}

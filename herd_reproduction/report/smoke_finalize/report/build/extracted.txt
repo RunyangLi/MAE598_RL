@@ -1,0 +1,807 @@
+               An Auditable Pilot Reproduction of HERD in EvoGym
+                          Reproduction report prepared for Kangzheng Liu and Runyang Li
+
+
+   Abstract— Hyperbolic Embeddings for Robot Design (HERD)         An earlier assignment screenshot named Walker while point-
+combines a hierarchy of voxel morphologies, hyperbolic de-         ing to Appendix B.1.8; the subsequent user instruction re-
+sign search, and a controller shared across changing robots.       placed Walker with ObstacleTraverser. The current scope
+Reproducing this combination requires more than training
+a fixed robot with PPO. We describe a source-informed re-          follows that instruction, so B.1.8 now matches the task.
+construction of HERD and its flat-design ablation, HERD            Earlier Walker and BridgeWalker work in the surrounding
+w/o C2F, for the EvoGym task ObstacleTraverser-v0. The             project is background, not an additional result set in this
+reconstruction separates equations and hyperparameters stated      report.
+in the paper from behavior found in the released repository and       The comparison holds the controller, optimizer, popula-
+choices needed for a modern Gymnasium implementation. Both
+methods use component-aware Transformer control, matched           tion, workers, and transition budget fixed. A source ledger
+population and rollout budgets, and a common raw-reward            and requirements matrix identify the evidence for each
+evaluator. The configured pilot has one random seed and 61,440     deliverable. Geometry diagnostics explicitly check whether a
+training transitions per method; this budget tests the joint       zero CEM mean decodes to a coarse robot; a disk illustration
+design–control pipeline rather than reproducing the paper’s        cannot establish that behavior.
+25-million-step, four-seed learning curves. The artifact records
+search fitness separately from episode return, counts evaluation   A. Scope of the Claims
+transitions separately, and distinguishes an invalid flat CEM-
+mean design from an explicitly selected deployable candidate.          This source-informed reimplementation uses modern Evo-
+A requirements matrix, geometry diagnostics, and source-to-        Gym and Gymnasium interfaces. Its measurements describe
+implementation deviation ledger make the scope and limitations     this artifact, rather than execution of the historical repository
+of the reproduction inspectable.                                   unchanged. The paper provides experimental context; a short
+                                                                   pilot is not a new benchmark ranking. The author line iden-
+                     I. I NTRODUCTION
+                                                                   tifies the report’s intended recipients rather than certifying
+   Robot co-design couples a discrete morphology problem           individual execution.
+to a continuous control problem. Changing a voxel material
+                                                                             II. S OURCE AND R EQUIREMENT AUDIT
+or joining cells into one controlled component changes the
+robot’s dynamics, the number of independent actions, and           A. Evidence and Version Boundaries
+the interpretation of a trajectory. A controller that works           The primary scientific source is the ICLR 2024 HERD
+for one morphology is therefore not sufficient evidence            paper [2]. Equations (1), (2), (5), and (6) define the distance,
+that a co-design algorithm has been reproduced. EvoGym             origin map, reflection, and recursive embedding construction.
+supplies a common simulator and task suite for studying this       Algorithm 1 specifies the hierarchy-based design–control
+coupling [1].                                                      loop; Algorithm 4 specifies the flat ablation. Table 1 supplies
+   HERD addresses the design side by organizing robots from        design, PPO, and Transformer settings. Appendix B.1.8
+coarse to fine, embedding this hierarchy in a Poincaré disk,       defines the requested task, and Figure 23 provides the full
+and adapting a cross-entropy method (CEM) in a tangent             task-level ablation curves.
+space [2]. A coarse robot has groups of cells that share              The released repository is pinned to commit
+a material and a control command. Refining these groups            9fbdf8c7c369fe36b685d93fa64dcc2901f21612
+increases the design and control degrees of freedom while          at https://github.com/drdh/HERD. A clean vendor
+retaining the physical grid. A shared Transformer controller       checkout is retained for inspection. It is not placed ahead of
+is trained with proximal policy optimization (PPO) [3] across      the installed EvoGym package on the Python path, because
+the candidate robots. In the ablation HERD w/o C2F, the con-       doing so would silently switch to the repository’s historical
+troller and PPO remain, but design search uses independent         simulator fork. The source audit records relevant modules
+five-way cell scores instead of a hierarchy or disk decoder.       and permanent links in sources/repo_audit.md;
+   The reproduction has three evidence levels: a source            the extracted paper specification is in sources/paper_
+audit of the paper and released defaults, a common im-             specification.json relative to the reproduction root.
+plementation preserving their algorithmic distinction, and a          The report uses the genuine PaperPlaza ieeeconf con-
+matched single-seed pilot with attributable design, control,       ference class linked from the ICRA author guidelines.
+reward, and timing records. A correct decoder establishes an       The entire official template and bibliography-style archives
+implementation prerequisite; task performance requires the         are retained under report/template_original/, and
+measured joint design–control experiment.                          the working class and bibliography style are byte-identical
+   The final requested task is ObstacleTraverser-v0.               copies. Bibliographic metadata for the three cited papers
+was fetched from the official proceedings or arXiv, with           decoder; it records this choice rather than describing it as
+cross-checks documented under report/sources/. This                execution of the repository’s default training path. Under-
+formatting choice concerns presentation; it does not change        specified choices include the CEM elite fraction, hierarchy
+the venue or claims of the reproduced ICLR work.                   branching and rejection rules, embedding scale, minibatch
+                                                                   count, and the operational meaning of the symbol called
+B. Interpreting the Assignment                                     “variance.” These are configuration fields and deviation en-
+   Table I maps the two assignment columns into inspectable        tries, not silently inferred paper facts.
+artifacts. Ownership labels reproduce the intended division
+of work. They are not substituted for execution evidence. The          III. B ENCHMARK AND O BSERVATION C ONTRACT
+screenshot’s bibliography numbered [1–4] was not provided,         A. Official Task and Physical State
+so the report does not invent the identities of its references
+[2] or [4]. Instead, it names the verified paper, repository,         ObstacleTraverser-v0 rewards progress across ter-
+task implementation, and local artifact directly.                  rain that becomes increasingly bumpy. Appendix B.1.8 de-
+   Both pilots were executed on 26 October                         scribes it as a medium-difficulty task [2]. The installed
+2026       (America/Phoenix).       HERD         began      at     official EvoGym task supplies the world, soft-body physics,
+2026-10-26T14:24:15.233752-07:00 and the flat                      and raw reward. The reconstruction changes neither the
+ablation at 2026-10-26T14:27:15.089299-07:00.                      terrain to simplify the pilot nor the reward to make an early
+The September–October labels in the supplied team plan             curve look favorable.
+remain planning labels and do not backdate this execution.            Let pj,t ∈ R2 be the position of robot point mass j,
+                                                                   and let p̄t be their mean. With n robot points, the relative
+C. Task-Reference and Dimension Checks                             configuration is
+   In the paper, Walker is Appendix B.1.1 and ObstacleTra-                        ct = vec [pj,t − p̄t ]nj=1 ∈ R2n .
+                                                                                                            
+                                                                                                                             (1)
+verser is B.1.8. Treating these sections as interchangeable
+would change the observation vector, terrain, goal bonus,          The raw task observation concatenates center velocity, ori-
+and failure conditions. The current ObstacleTraverser scope        entation, this configuration, and eleven floor-height readings
+uses B.1.8 throughout. The earlier mismatch is retained            around the robot. Its dimension is 2n + 14. Appendix B.1.8
+in the traceability record so that the interpretation can be       prints n + 14 while defining the relative configuration to
+reconstructed.                                                     have 2n entries; we resolve this notational inconsistency
+   There is also a dimensional ambiguity in the appendix           against the executable API. For the tested solid 5 × 5 body,
+notation. The paper defines relative positions for n point         the simulator has 36 point masses and returns 86 values, as
+masses as a 2n-dimensional vector, but writes task state sizes     recorded in task_audit.json. Its size therefore depends
+using expressions such as n + 14. The semantic definition          on the morphology. A fixed observation vector designed for
+gives 2n + 14 for ObstacleTraverser: two velocity coordi-          one body would not be a valid shared-controller interface for
+nates, one orientation, 2n relative point coordinates, and         all designs.
+eleven floor-height observations. The adapter checks actual           The principal raw reward is the change in center-of-mass
+arrays and point indices instead of allocating memory from         x position,
+the inconsistent printed shorthand. The modular controller                             rtbase = p̄x,t+1 − p̄x,t .             (2)
+representation is a separate fixed-grid encoding, described
+below; it is not claimed to be the raw flattened task vector.      The task additionally awards a goal bonus of 2 when the
+                                                                   robot center passes x = 7.9 m, and imposes a one-time
+D. Published and Released Settings Differ                          penalty of −3 for a flipped orientation, θ ∈ (π/2, 3π/2).
+   The paper specifies a two-dimensional Poincaré model            These events end the episode. Simulator instability incurs
+with c = 1, approximately 20,000 hierarchy nodes, and              another −3 penalty; simultaneous conditions can contribute
+coarse-to-fine group counts 1, 2, 4, 8, 16. The released im-       more than one penalty. These checks are retained through
+plementation instead uses group counts 1, 2, 4, a larger tree-     the official task implementation. The registered time limit is
+generation limit, an eight-child setting in the actual call, and   1,000 steps, which differs from the earlier project’s Walker
+c = 1.2. Its recursive embedding code produces unit-disk           limit of 500. The evaluator sums every reward, including the
+coordinates while another part uses the c = 1.2 distance           terminal transition. Consequently, raw episode return is not
+model. Copying both choices without checking the valid             generally equal to displacement in meters. Both quantities
+radius can make coordinates incompatible with the distance         are recorded.
+formula.                                                              Termination and truncation are separate signals under
+   Other discrepancies affect optimization semantics. Re-          Gymnasium. Reaching a goal, rotating beyond the allowed
+leased CEM replays retained elites and then perturbs them,         range, or a simulator failure is not interchangeable with
+whereas Algorithms 1 and 4 describe Gaussian draws around          reaching a time limit. An evaluation limit is recorded ex-
+the current mean. The released decoder also uses an explicit       plicitly when it ends a trial before the underlying task would
+current-level gate. The reconstruction follows the paper’s         end it. These distinctions matter both for return accounting
+independent sampling and full valid-node nearest-neighbor          and for value bootstrapping.
+                                                           TABLE I
+  T RACEABILITY FROM THE ASSIGNMENT ’ S TWO WORK COLUMNS TO THE CURRENT O BSTACLE T RAVERSER SCOPE . E ACH ROW IDENTIFIES WHAT
+   MUST BE CHECKED ; MEASURED COMPLETION IS DETERMINED BY THE SAVED ARTIFACTS , NOT BY THE PLANNING DATES IN THE SCREENSHOT.
+
+
+   Stage            Assigned          Requirement, interpreted under the latest Evidence or report location
+                    column            task instruction
+   Setup            Kangzheng         Install the environment and verify observa-    Versioned setup; official task reset/step checks;
+                                      tion/reward semantics against the cited task   Section III; environment metadata and raw reward
+                                      description.                                   traces.
+   Setup            Kangzheng         Evaluate a robot and produce a video.          A saved controller and morphology loaded
+                                                                                     through the common evaluator; raw return, dis-
+                                                                                     placement, stop reason, and replay media recorded
+                                                                                     together.
+   Setup            Runyang           Run the task smoke test; construct the hi-     Source audit; geometry and validity tests; origin
+                                      erarchy, disk decoder, and CEM according       decoder and radial diagnostics; Section IV. The
+                                      to Algorithm 1 and Table 1.                    screenshot’s Walker item is superseded by the
+                                                                                     user’s ObstacleTraverser instruction.
+   Setup            Runyang           Implement the no-coarse-to-fine compari-       Explicit 125-dimensional cell-score decoder, inde-
+                                      son from Algorithm 4.                          pendent cell groups, invalid-proposal counts, and
+                                                                                     shared controller; Section IV-D.
+   Pilot            Kangzheng         Run one seed of HERD w/o C2F; save             The ablation run’s configuration, per-iteration log,
+                                      return curves, environment steps, and wall     summary, and the generated results table; Section
+                                      time.                                          VI.
+   Pilot            Runyang           Run one seed of HERD with the same bud-        The HERD run’s matching step budget; tangent
+                                      get; log the search mean and component         and disk mean norms, decoded design identity,
+                                      complexity.                                    depth, group counts, and geometry plots.
+   Checkpoint 2     Both              Compare the pilot trend with the appropri-     Section VII distinguishes a short single-seed di-
+                                      ate curves of Figure 23.                       agnostic from the paper’s 15-task, four-seed, ap-
+                                                                                     proximately 25M-step results and 95% intervals.
+   Checkpoint 2     Both              Agree on a common evaluation protocol          Sections V and VII; evaluation-step ledger; gen-
+                                      and a main-run budget derived from pilot       erated budget table and planned configuration.
+                                      timing.                                        Main-run plans are labeled separately from exe-
+                                                                                     cuted pilot runs.
+   Checkpoint 2     Both              Document assumptions, source discrepan-        Sections II, IV, and VIII; source provenance, con-
+                                      cies, and implementation deviations.           figuration, and the deviation ledger. Unprovided
+                                                                                     screenshot reference numbers [2]/[4] are not as-
+                                                                                     signed fabricated identities.
+
+
+
+B. A Fixed-Grid Modular Encoding                                     preserves the fork’s semantics explicitly:
+   Each candidate occupies a 5 × 5 grid with material IDs 0
+                                                                                     aphys
+                                                                                                                        
+                                                                                      j,t  = clip 1 + ug(j),t , 0.6, 1.6 ,                  (3)
+through 4: empty, rigid, soft, horizontal actuator, and vertical
+actuator. The controller processes all 25 potential cells while      where g(j) is the component of actuator cell j. A zero
+masks identify occupied and actuated cells. For an occupied          command means the original actuator length, 1. Passing
+cell, the local feature vector contains the relative coordinates     u straight to the modern task would silently change the
+of its four corners (eight values), a five-way material one-hot      experiment. Non-actuator cells receive no physical action,
+vector, and five-way row and column one-hot vectors. Thus            even though they can contribute observation tokens.
+each local token has 23 inputs.                                        When a candidate changes, its previous simulator is closed
+   The global observation has 14 entries for this task:              and a new official task instance is constructed with the new
+two center-velocity coordinates, orientation, and eleven             body and connectivity. Episodes from distinct morphologies
+floor-height readings. Geometry-independent masks and a              do not share a physical simulator state. Controller and
+component-assignment matrix accompany these observa-                 normalizer parameters persist across these changes; physical
+tions. They are not whitened as continuous state features. A         point arrays and masks are reconstructed for the new body.
+corner-index map is checked against the simulator’s point-
+mass allocation order; blindly deduplicating corner coor-                    IV. S OURCE -I NFORMED R ECONSTRUCTION
+dinates in an arbitrary order can attach a valid-looking
+                                                                     A. Designs, Components, and Validity
+observation to the wrong physical point.
+                                                                       A design is a pair (D, g): a material grid D ∈
+C. Commands Are Offsets, Not Physical Lengths                        {0, 1, 2, 3, 4}5×5 and a map g assigning cells to design
+   The HERD repository’s fork adds 1 to controller com-              groups. A valid physical robot is nonempty, contains an
+mands before clipping to actuator stretch ratios. The modern         actuator, and has one connected occupied body under the
+official task expects physical ratios directly. The adapter          simulator’s grid connectivity. Validity is checked before a
+candidate is instantiated. The decoder does not quietly con-      and reflects the children back. In unit-disk coordinates, the
+nect isolated pieces or insert a missing actuator, because such   reflection about an anchor a ̸= 0 is
+a repair would change the sampled optimization problem.                                    2
+   Three counts have different meanings. The design-group                               ∥b∥ − 1                      a
+                                                                         Fa (x) = b +           2 (x − b),     b=        2.   (7)
+count includes groups assigned to empty cells. The active-                              ∥x − b∥                     ∥a∥
+group count includes groups containing occupied cells, and        It is an involution taking a to zero. For c = 1, a local radius
+the actuator-group count counts independently controlled          tanh(τ /2) corresponds to an edge length τ . The construction
+actuating groups. The number of physical connected com-           is training-free; there is no learned autoencoder standing in
+ponents describes the occupied body and must be one for           for the tree.
+an accepted robot. In particular, HERD w/o C2F uses 25               Let S = {(Dk , gk , zk )}N  k=1 be the valid designs and
+independent design groups, not 25 disconnected physical           embeddings. A tangent vector v is decoded as
+components. Reporting only “number of components” would
+                                                                                k ∗ (v) = arg min dc expc0 (v), zk .
+                                                                                                                  
+make the two algorithms difficult to interpret.                                                                               (8)
+   The hierarchy follows the paper’s spatial aggregation                                k∈{1,...,N }
+
+idea [2]. K-means is applied first at the finest requested        Every valid embedded node is considered. Restricting the
+grouping, then to the previous centroids to obtain nested         decoder to the current depth would add a curriculum gate that
+coarser partitions. Refitting independent K-means models at       is absent from the stated Algorithm 1. Exact nearest-node
+every level would not guarantee that a fine group belongs         decoding is practical for the configured population and finite
+to a single coarser group. The intended group counts are          hierarchy and is checked against a brute-force calculation.
+1, 2, 4, 8, 16. A group has a common material, and refining a        An important reconstruction check is whether this concrete
+node exposes a finer partition while changing the material of     finite embedding has the claimed coarse-to-fine radial behav-
+one finer group. The implementation checks both the parent–       ior. Correct hyperbolic edge lengths alone do not imply that
+child relation and physical validity.                             every child has a greater origin radius than its parent. With
+   The finite hierarchy is a reproducible sampled subset, not     a small scale and branching, a reflected descendant can fold
+the entire combinatorial design space. A virtual root joins       toward the origin; then a zero CEM mean can decode to a
+valid uniform actuator designs; the virtual empty root itself     fine robot. We therefore inspect the origin decoder, the radius
+is excluded from decoding. Designs are deduplicated by            range at each level, inward-edge frequency, geodesic edge
+both body and group map, since the same material grid             lengths, and numerical boundary margin. These diagnostics
+can have different control degrees of freedom. The hierarchy      prevent the geometric narrative from being assumed before
+target is approximately 20,000 valid nodes, following Table       it is measured.
+1, with the actual count, seed, branching choice, and level          The selected hierarchy contains 256 valid nodes with
+coverage saved. The paper does not fully specify its hierarchy    curvature 1 and scaling τ = 5.0. Zero tangent mean decodes
+generator, so these construction choices are part of the          to one design group, and the measured inward-edge fraction
+reconstruction’s explicit deviation ledger.                       is 0.0000. The minimum normalized boundary margin is
+B. Hyperbolic Geometry and Decoder                                5.77×10−8 and the maximum measured edge-length error is
+  For curvature −c, the Poincaré model is                         1.67 × 10−9 . Reference-coordinate tests match the released
+                                      2
+                                                                  Sarkar construction up to a global rotation. The source-
+                Bc2 = {z ∈ R2 : c ∥z∥ < 1}.                 (4)   like scale 1.2 fails the coarse-origin check on the full
+The origin exponential map used by HERD is [2]                    reconstructed hierarchy; using 5.0 is an explicit engineering
+                             √                                    choice, not recovery of a paper-specified value.
+             c        tanh( c ∥v∥)
+         exp0 (v) =       √            v, expc0 (0) = 0.    (5)
+                            c ∥v∥                                 C. A Shared Component-Aware Controller
+The continuous extension at zero is implemented directly,            The material and group maps must affect both design and
+avoiding a zero-over-zero calculation. The geodesic distance      control. If the cells in a coarse group retained independent
+is                                                                commands, aggregation would change a visual label while
+                           1                                      leaving the intended control complexity intact. For group Gk ,
+            dc (z, w) = √ arcosh(1 + q),
+                            c                                     define the aggregation matrix
+                                            2               (6)
+                                 2c ∥z − w∥                                               (
+                    q=               2            2 .                                       |Gk |−1 , j ∈ Gk ,
+                          (1 − c ∥z∥ )(1 − c ∥w∥ )                                Ckj =                                     (9)
+                                                                                            0,        otherwise.
+Arguments on or outside the boundary are rejected. Near
+the boundary, finite precision can amplify small coordinate       Unused group rows are masked. Local cell features are
+errors through the denominator, so checking only ∥z∥ ≤ 1          embedded into 64 dimensions. One attention layer exchanges
+is insufficient; a strict margin is logged.                       information within each group; aggregation by C then forms
+   Sarkar’s recursive construction, presented in the HERD         component tokens for a second attention layer across groups.
+paper’s Algorithm 2, places a node at the origin by a hy-         Each layer has one head, feedforward width 128, ReLU
+perbolic reflection, spaces its children around a local circle,   activation, and zero dropout, matching the dimensions in
+                                    (a) Node radial ranges                                                            (b) Inward edges and origin                                             (c) Float64 boundary margin
+                             17.5           Source scale τ = 1.2, N = 20, 000                                    35
+                                                                                                                                                                                       10−2     5.14e-03
+                                            Suite scale τ = 5, N = 256
+                             15.0                                                                                         27.2%
+                                                                                                                 30 origin: 16 groups
+
+
+
+
+                                                                                     Radially inward edges (%)
+
+
+
+
+                                                                                                                                                           Minimum 1 − r (log scale)
+Origin distance 2 atanh(r)
+
+
+
+
+                                                                                                                                                                                       10−3
+                             12.5
+                                                                                                                 25
+                             10.0                                                                                                                                                      10−4
+                                                                                                                 20
+                              7.5                                                                                                                                                      10−5
+                                                                                                                 15
+                              5.0                                                                                                                                                      10−6
+                                                                                                                 10
+                              2.5
+                                                                                                                  5                                                                    10−7                     5.77e-08
+                                                                                                                                              0.0%
+                              0.0                                                                                                       origin: 1 groups
+                                                                                                                  0
+                                      1        2          4          8          16                                       τ = 1.2             τ=5                                                 τ = 1.2          τ=5
+                                              Design-group count                                                            Embedding scale                                                         Embedding scale
+
+ Fig. 1. Hierarchy and disk diagnostics for the saved finite design set. The plot must be read together with actual level coverage, the origin-decoded group
+ count, and the radial and boundary checks. A correct recursive embedding is not, by itself, evidence of a learned coarse-to-fine trajectory.
+
+
+
+ Table 1. Global task features condition the action and value                                                                  D. CEM for HERD and the Flat Ablation
+ predictions.                                                                                                                    At outer iteration j, CEM draws a population of Nv = 10
+   Actor and critic are separate networks, but each network’s                                                                  vectors. In the operational convention used here,
+ parameters are shared across every morphology within a
+                                                                                                                                                                                                  iid
+ method run. A new candidate does not trigger a fresh PPO                                                                                     vi = µj + sj ϵi ,                                ϵi ∼ N (0, I).           (12)
+ model. The actor predicts one component mean, with the
+ output mean constrained by a hyperbolic tangent. Training                                                                     Thus sj is a standard deviation. The paper calls its symbol
+ samples one Gaussian command per actuating group,                                                                             a variance, but the released sampler directly multiplies a
+                                                                                                                               standard normal by the scheduled value. The reconstruction
+           uk,t ∼ N mθ,k (ot ), σa2 ,
+                                   
+                                          σa = 0.2,      (10)                                                                  records this ambiguity and follows the executable standard-
+                                                                                                                               deviation convention, decreasing from 0.2 to 0.01 across the
+ and broadcasts that same sample to all actuator cells in the                                                                  configured outer iterations. The mean starts at zero. The elite
+ group. The fixed action standard deviation comes from the                                                                     fraction is one half, as in the released CEM, giving five elite
+ released configuration. It is distinct from the scheduled CEM                                                                 vectors for this population.
+ design-search spread.                                                                                                            For HERD, vi ∈ R2 and decoding uses Eq. (8). For HERD
+    The policy likelihood counts independent commands. With                                                                    w/o C2F, vi ∈ R125 is interpreted as five scores for each
+ actuating groups A(D, g),                                                                                                     of 25 cells. The released code uses a channel-first 5 × 25
+                                X                                                                                              storage layout, which is equivalent to the paper’s 25 × 5
+    log πθ (ut | ot , D, g) =           log N (uk,t ; mθ,k , σa2 ).                                                            representation when the type axis is interpreted correctly:
+                                                       k∈A(D,g)
+                                                         (11)                                                                                  Di [r, c] = arg max Vi [q, 5r + c].                                      (13)
+                                                                                                                                                                              q∈{0,...,4}
+ Broadcasting a sample to five cells does not create five
+ independent observations of that sample. The released im-                                                                     Each cell is its own design group. There is no hierarchy
+ plementation’s masked group averaging is consistent with                                                                      lookup, Poincaré map, or nearest-leaf restriction in this
+ this principle for homogeneous-material groups. Summing                                                                       ablation. Searching only the finest HERD nodes would test
+ log probabilities over every broadcast cell would change the                                                                  a different restriction and would not implement Algorithm
+ PPO ratio and bias the objective toward larger groups.                                                                        4.
+    Continuous local and global observations are normalized                                                                       Flat Gaussian proposals may decode to disconnected bod-
+ using running training statistics and clipped to [−10, 10].                                                                   ies or bodies without actuators. Invalid proposals are ex-
+ Masks, material/group identities, and assignment structure                                                                    plicitly rejected and resampled. Proposal-attempt counts are
+ retain their discrete meaning. Reward normalization is used                                                                   logged even though a rejected body consumes no simulator
+ for policy optimization, while design fitness and evaluator                                                                   transition. This preserves visible accounting of the additional
+ output preserve the raw task reward. Evaluation freezes                                                                       search work; equal transition budgets do not imply equal
+ normalization statistics and does not update the shared con-                                                                  CPU costs. No silent physical repair or latent replacement is
+ troller.                                                                                                                      used to convert an invalid body into a valid scored sample.
+Algorithm 1 Matched design–control outer loop                        0.01. Generalized advantage estimation uses γ = 0.99 and
+Require: Method M , task, shared policy πθ , seed                    λ = 0.95. Adam starts at 2.5 × 10−4 with linear learning-
+ 1: Build/load audited hierarchy if M = HERD                         rate decay. Eight policy epochs and clipped normalized
+ 2: Initialize µ = 0 in dimension 2 or 125                           rewards follow Table 1; optimizer details omitted by the table
+ 3: for outer iteration j = 0, . . . , J − 1 do                      are recorded from the released configuration or marked as
+ 4:     H ← ∅; retain sample–design identities                       implementation choices.
+ 5:     for i = 1, . . . , Nv do                                        True termination removes the bootstrap value. Time-limit
+ 6:          Draw vi independently using Eq. (12)                    truncation can bootstrap from the final physical state, but
+ 7:          Decode by Eq. (8) or Eq. (13)                           the advantage recursion does not cross a reset into a dif-
+ 8:          Reject invalid flat proposals and count attempts        ferent episode. Likewise, no advantage recursion crosses a
+ 9:          Collect W worker segments, L steps each                 morphology change. Keeping the final observation separate
+10:          Store rewards, likelihoods, values, boundaries          from an automatic-reset observation avoids valuing the initial
+11:          Compute Fi from the corresponding raw rewards           state of one robot as the successor of another. These are
+12:     end for                                                      interface-correctness requirements, not changes to the task
+13:     Update the one shared controller with PPO on H               reward.
+14:     Update µ from the elite sampled vectors
+15:     Advance the recorded design-spread schedule                     V. M ATCHED P ILOT AND E VALUATION P ROTOCOL
+16:     Evaluate the decoded mean if it is valid                     A. Training Budget and Controlled Factors
+17:     Save transitions, timing, geometry, and morphology              The pilot is configured for seed 0, one task, and two
+    logs                                                             methods. Each method uses J = 12 outer iterations, Nv =
+18: end for                                                          10 candidates per iteration, W = 4 workers, and L = 128
+19: Save the policy, normalizers, mean, and design artifact          training transitions per candidate per worker. A transition is
+                                                                     one physical action followed by one simulator step and its
+                                                                     resulting observation, reward, and boundary flags. Vectorized
+  For candidate i, fitness aggregates discounted raw rewards         execution does not turn a batch of four transitions into a
+over the collected worker segments,                                  single transition.
+                           W L−1                                        The configured training budget is therefore
+                       1 X X κi,w,t raw
+                Fi =             γ ri,w,t ,                  (14)        Strain = JNv W L = 12 · 10 · 4 · 128 = 61,440        (17)
+                       W w=1 t=0
+where κi,w,t counts steps since the current episode began            per method, or 122,880 across the two intended runs. This
+and restarts after a reset. In the pilot, this is a rollout-prefix   is a budget specification, not a replacement for the actual
+score, not a complete 1,000-step episode return. It is linked to     counters in the run summaries. Rejected invalid proposals
+the sampled vector and morphology that generated the data; a         do not increment Strain . Their generation time and attempt
+critic prediction is not substituted for measured fitness. After     count remain visible. Evaluation steps and any smoke-test
+collecting the population and updating the common policy,            steps are separate ledger entries.
+CEM updates                                                             Both methods receive the same shared-controller archi-
+                                                                     tecture, initial policy seed, optimizer settings, normalizer
+             1 X                                                     behavior, population, worker count, action semantics, and
+  µj+1 =             vi , Ej = TopHalf(F1 , . . . , FNv ). (15)
+            |Ej |                                                    training transitions. Search dimension and group structure
+                i∈Ej
+                                                                     are the intended differences. The hierarchy seed, CEM seed,
+  An average of valid flat proposals need not decode to a
+                                                                     and policy seed are separately recorded so that building a
+valid robot. If the CEM mean is invalid, the artifact records
+                                                                     tree cannot reset the global random state and inadvertently
+mean_invalid and the mean-design evaluation is missing.
+                                                                     change policy initialization. Matching a seed does not force
+A separately evaluated best population candidate can still
+                                                                     trajectories from different bodies to be identical; it makes
+provide a deployable robot, but its return is labeled as a
+                                                                     the initialization policy auditable.
+population-selected result. It is never relabeled as the exact
+                                                                        Table II separates paper settings from the bounded pilot.
+mean-design result required by the algorithm.
+                                                                     The paper’s 2,048-step rollout setting is not silently claimed
+E. PPO Update and Boundary Handling                                  for a candidate segment of 128 steps. The outer-loop transi-
+  The common controller uses the clipped PPO objective [3].          tion count in Eq. (17) is the common budget regardless of
+Let qt be the ratio of new and stored old likelihoods                whether a method spends more CPU time rejecting designs
+computed from Eq. (11), and let q̃t = clip(qt , 1 − ϵ, 1 + ϵ).       or decoding geometry.
+Then                                                                 B. Two Evaluation Channels
+         Lclip = Et [min(qt Ât , q̃t Ât )], ϵ = 0.1.    (16)
+                                                                        At each outer iteration, the evaluator considers two named
+The value objective uses the clipped value prediction with the       designs. The first is the exact decoded CEM mean after its
+same clip magnitude, and the total optimization combines the         update. The second is the valid population candidate with
+policy objective, value coefficient 0.5, and entropy coefficient     the best collected training fitness. Both use the same current
+                          TABLE II
+                                                                       controller would not reproduce its measured return. The
+ PAPER SETTINGS AND THE CONFIGURED PILOT. VALUES IN THE LAST
+                                                                       final replay loads this complete association. Three end-of-run
+COLUMN DESCRIBE THE COMMON RECONSTRUCTION PROTOCOL , NOT A
+                                                                       deterministic evaluation repeats check consistency of saved-
+              MEASUREMENT OF COMPLETED RUNS .
+                                                                       state loading and replay. They are not three independent
+ Quantity                     HERD source      Pilot setting           training seeds and do not supply an across-seed confidence
+                                                                       interval.
+ Task                         15-task suite    ObstacleTraverser
+ Seeds                        4                1 (seed 0)              C. Evaluation Cost and Timing
+ Design grid                  5×5              5×5
+ HERD disk dimension          2                2                          The policy is not updated on evaluation transitions, and
+ Curvature c                  1.0 (Table 1)    1.0                     evaluation rewards are not fed back as additional CEM
+ Hierarchy size               ≈ 20,000         Saved finite hierar-    fitness. Evaluator transitions are counted separately. If both
+                                               chy                     channels are valid in every iteration and three final trials are
+ CEM population               10               10
+ CEM elite fraction           Code: 0.5        0.5                     run, the nominal maximum is (2J + 3) × 1,000 = 27,000
+ CEM spread                   0.2 to 0.01      Recorded         std    evaluation transitions per method. Actual counts can be lower
+                                               schedule                because of early termination or invalid mean designs, and are
+ Workers                      4                4                       taken from saved logs rather than assigned this cap.
+ Rollout setting              2,048 steps      128 per candidate          Wall time is measured with a monotonic clock. The artifact
+                                               per worker
+ Outer iterations         Budget               12                      records elapsed time together with the included phases:
+                          dependent                                    hierarchy preparation, proposal rejection, environment re-
+ Learning rate            2.5×10−4             Same, linear decay      placement, trajectory collection, PPO updates, validation,
+ Discount / GAE           0.99/0.95            Same                    serialization, and media export. A simulator-only throughput
+ Clip / value coefficient 0.1/0.5              Same                    number cannot represent the full design–control workload.
+ Entropy / PPO epochs 0.01/8                   Same
+ Obs./reward clipping     [−10, 10]            Same                    When a budget estimate uses end-to-end pilot throughput,
+ Attention layers / 2/1                        Same                    it states the accompanying validation frequency so that
+ heads                                                                 evaluation is not accidentally added twice.
+ Embedding / FF width 64/128                   Same                       The executed policy used NVIDIA RTX 6000 Ada Gen-
+ Action std               Code: 0.2            0.2, fixed              eration on logical cuda:1, with 2 persistent CPU simulator
+ Evaluation horizon       Task termination     Official 1,000-step
+                                               limit                   workers on a host reporting 128 logical CPUs. The stack
+                                                                       was Python 3.10.22, PyTorch 2.5.1+cu124, EvoGym 2.0.0,
+                                                                       Gymnasium 1.0.0, and NumPy 1.26.4. Timing was measured
+                                                                       on a shared workstation; it is not an isolated hardware
+controller and frozen normalization statistics. Their full-
+                                                                       benchmark. Reported GPU peaks are this process’s PyTorch
+episode returns are separate from the training-prefix fitness
+                                                                       allocated-memory peaks, not total device usage.
+used by CEM.
+   If a flat mean decodes to an invalid morphology, its                D. Diagnostics That Test the Algorithm
+evaluation has an explicit invalid status and no numerical
+                                                                          The HERD log includes ∥µj ∥ in tangent space,
+return. A zero return would fabricate a trajectory, while
+                                                                       ∥expc0 (µj )∥ in the disk, the nearest node ID, decoded depth,
+substituting the best population candidate would change the
+                                                                       and the design, active, and actuator group counts. A mono-
+estimator. The valid population channel can still be evaluated
+                                                                       tone schedule for Gaussian spread does not imply monotone
+and visualized. Curves, tables, and final candidate labels
+                                                                       growth of the mean radius or decoded complexity. Those are
+preserve this distinction.
+                                                                       observed trajectories, not imposed outcomes.
+   Evaluation uses deterministic component means, Eq. (3),
+                                                                          Both methods log population validity, proposal attempts,
+and runs until an official termination or the task’s 1,000-step
+                                                                       distinct body/group identities, fitness, full-episode return,
+truncation. It is not stopped at the training segment length.
+                                                                       training/evaluation steps, and elapsed time. Controller checks
+For an episode with actual duration T , the reported raw return
+                                                                       verify shared parameters across bodies and one sampled
+and displacement are
+                                                                       command per actuating component. Geometry checks verify
+                    T
+                    X −1                                               valid disk arguments, origin and round-trip maps, geodesic
+     Repisode =            rtraw ,    ∆x = p̄x,T − p̄x,0 .      (18)   nearest-node decoding, edge lengths, and partition nesting.
+                    t=0                                                These invariants test behavior needed by the algorithm rather
+The stored record also includes T , termination reason, goal           than reproducing a function’s own implementation as its test
+status, design identity, and checkpoint identity. It is possible       oracle.
+for a robot to have a favorable 128-step fitness but fail later
+in a 1,000-step trial; that disagreement is a useful outcome                VI. P ILOT R ESULTS AND A RTIFACT E VIDENCE
+of the protocol.                                                         Both requested pilots completed on CUDA device 1 with
+   A best checkpoint contains a valid evaluated design and             seed 0 and exactly 128 physical training transitions per
+the controller and normalization state from the same time.             method. Their initial shared-controller parameter fingerprints
+Saving a favorable body and later attaching a different                match. HERD’s final CEM-mean return was 0.0129; the
+flat ablation’s was -0.0906. Best saved validation returns           For a numerical reference, the paper’s Table 3 prints
+were 0.0148 and 0.0221, respectively. These are short-pilot       ObstacleTraverser values of 6.02 ± 0.63 for HERD and
+measurements, not the publication’s full-budget scores. The       1.45 ± 0.13 for HERD w/o C2F; NGE and HERD w/o HE
+flat mean was invalid in 1 of 2 iterations; those evaluations     are printed as 1.64±0.07 and 2.26±0.26, respectively. These
+remain missing rather than being replaced by a repaired           are paper-reported values, not measurements of this artifact.
+design.                                                           Table 3 does not independently define its plus/minus statistic,
+                                                                  so this report preserves the notation rather than labeling it as
+A. Reading the Comparison                                         a standard deviation, standard error, or confidence interval.
+   The primary comparison uses equal physical training            No missing raw curves are reconstructed by guessing from
+transitions and like-for-like evaluation channels. The mean       the plotted pixels.
+channel tests the estimator named by Algorithms 1 and 4; the
+population channel can identify a valid deployable candidate      B. A Timing-Based Main-Run Plan
+even when the mean is unsuitable.                                    We freeze one common main-run budget of 6,912 training
+   Return, terminal reason, and evaluation length are read        transitions (108 outer iterations) per method and independent
+together. Brief motion need not cross the terrain; a negative     seed. The planning allowance is 2.0 hours per method/seed,
+return can include a failure penalty. Similarly, greater design   a researcher-selected resource policy rather than a user-
+complexity need not improve reward under the available            imposed constraint. The calculation uses the slowest ob-
+control-training budget.                                          served pilot iteration (53.12 s), a 25% safety margin, and
+   The selected checkpoint’s return uses validation data.         0.07 s of hierarchy preparation. Main runs retain the tested
+Repeated replay checks persistence on the recorded device,        128-step candidate segments and per-iteration evaluation
+but does not remove selection bias or provide across-seed         schedule; they are not mislabeled as Table 1’s 2048-step
+uncertainty.                                                      rollout configuration. Four seeds are planned, and none of
+   Replay agreement is evaluated for the recorded inference       these main runs has been executed. The 25-million-step paper
+device. Deterministic action selection does not guarantee         budget remains a separate reference.
+identical CPU and CUDA trajectories. Cross-device checks             The budget decision should use a fixed wall-time or
+are separate from canonical replay on the training device and     resource allowance and choose one common transition bud-
+retain their preset tolerances.                                   get for both methods. A method’s additional rejection or
+   Each plotted point maps to an iteration log with a design      decoding cost is an outcome, not a reason to give it ex-
+identity, raw reward, and separate train/evaluation counters;     tra learning data. If qm is measured end-to-end training-
+missing evaluations remain missing. Replay loads the cor-         transition throughput for method m under the same associ-
+responding saved body, policy, and normalizer and uses the        ated evaluation schedule, a conservative planning constraint
+same action and reward semantics as numerical evaluation.         is
+                                                                                            −1
+                                                                               Smain max qm    + Tfixed ≤ Tallowance .     (19)
+    VII. C HECKPOINT 2: C OMPARISON AND B UDGET                                       m
+
+                     D ECISION                                    If collection, PPO, evaluation, and export have separately
+A. What Figure 23 Can Establish                                   measured rates, they can instead be budgeted separately. Mix-
+                                                                  ing these conventions double-counts some costs. Training
+   Figure 23 of HERD reports learning curves over 15              budgets are rounded to complete outer iterations and stored
+EvoGym tasks, including ObstacleTraverser-v0, for                 in an explicit main-run configuration.
+HERD, NGE, HERD w/o HE, and HERD w/o C2F [2].                        The paper reports approximately 28 hours for 25 mil-
+Section 5.1 states that the curves use four random seeds          lion ObstacleTraverser transitions on its 2080Ti/80-CPU
+with mean and 95% confidence intervals. The horizontal            setup [2]. That is a hardware reference from the publication,
+scale reaches approximately 25 million environment transi-        not a measured throughput or promised completion time for
+tions. The underlying seed traces, confidence estimator, and      this workstation. A short pilot is also an imperfect extrap-
+smoothing details are not supplied in the paper.                  olator: hierarchy preparation is a fixed cost, decoder and
+   The current pilot asks a narrower question: can the            simulator cost depend on designs, and validation frequency
+two requested design representations be executed through a        changes the training-to-evaluation ratio. The resulting main-
+matched shared-controller pipeline, and what early behavior       run configuration is labeled planned until its own logs show
+and cost does that pipeline exhibit? A 61,440-transition run      execution.
+is less than one percent of a 25-million-transition reference.
+Its rank ordering or early slope cannot reproduce the full-             VIII. L IMITATIONS AND D EVIATION L EDGER
+learning-curve conclusion. Nor can a single-seed trajectory
+support the paper’s confidence bands. Comparison to Figure        A. What Is Preserved
+23 is therefore qualitative and protocol-aware: task identity,       The reconstruction preserves the key distinction be-
+sign and scale of reward, evaluation definition, budget scale,    tween Algorithm 1 and Algorithm 4: two-dimensional
+and the distinction between mean and population designs are       tangent-space search with a valid hierarchy decoder ver-
+checked before discussing a visual trend.                         sus 125-dimensional cell-score search. It preserves a single
+                                                                     TABLE III
+       E XECUTED SINGLE - SEED PILOTS . R ETURNS ARE RAW COMPLETE - EPISODE VALIDATION SCORES . A MISSING MEAN RETURN DENOTES AN INVALID
+                   MEAN DESIGN . B EST- CHECKPOINT SCORES ARE SELECTED VALIDATION RESULTS , NOT INDEPENDENT TEST ESTIMATES .
+
+
+                                    Method            Train steps    Eval steps     Wall (s)    Final mean   Best saved      GPU peak (MiB)
+                                    HERD                      128         7,000         180.2       0.0129        0.0148                      30.6
+                                    HERD w/o C2F              128         6,000         104.0      -0.0906        0.0221                      30.6
+
+                             (a) Exact decoded CEM mean                                         (b) Population and selected validation
+
+                      0.02
+
+
+                      0.00
+Raw episode return
+
+
+
+
+                     −0.02
+                                                          HERD
+                                                          HERD w/o C2F
+                     −0.04                                Invalid/missing mean (bottom rug)
+
+                     −0.06
+                                                                                                        Best prefix-fitness candidate
+                     −0.08                                                                              Best observed validation (selected)
+                                                                                                        Loaded best checkpoint
+
+                                             0.8               1.0                1.2                          0.8                1.0                1.2
+                                             Cumulative training transitions             ×102                 Cumulative training transitions              ×102
+
+ Fig. 2. Single-seed ObstacleTraverser pilot returns against cumulative training transitions. Exact CEM-mean and best-fitness population evaluations are
+ separate channels. Dotted curves show best observed validation and carry checkpoint-selection bias; diamonds identify loaded best-checkpoint evaluations.
+ Missing invalid-mean evaluations remain missing. Curves are this artifact’s raw episode returns, not digitized Figure 23 data or four-seed confidence
+ intervals.
+
+
+                                               TABLE IV
+                                                                                           does not make the environments numerically identical across
+              F ROZEN MAIN - RUN PLAN DERIVED FROM PILOT TIMING ; NONE OF
+                                                                                           releases.
+                       THESE PLANNED RUNS HAS BEEN EXECUTED .
+                                                                                              The second boundary is the finite hierarchy. Exact node
+                             Item                                    Value                 generation, parent–child sampling, material probabilities,
+                             Allowance per method/seed               2.0 h
+                                                                                           deduplication, branching, and scaling are not fully deter-
+                             Slowest observed iteration            53.12 s                 mined by Table 1. The artifact records these choices, includ-
+                             Conservative throughput          1.20 steps/s                 ing the virtual root, nested partitions, and geometry checks.
+                             Safety multiplier                        1.25                 Changing a scale to obtain a usable coarse origin changes
+                             Common main iterations                    108                 the concrete embedded search landscape; it is reported as a
+                             Common main training steps             6,912
+                             Planned independent seeds          0, 1, 2, 3
+                                                                                           justified engineering choice, not presented as recovery of an
+                             Paper reference per seed          25,000,000                  undocumented original value.
+                                                                                              The third boundary is CEM semantics. Independent Gaus-
+                                                                                           sian sampling follows the paper’s pseudocode rather than
+ morphology-general controller within each method, material-                               the released elite-replay queue. Standard deviation follows
+ homogeneous component control, the fork’s offset-to-length                                the released sampler’s operation rather than an unqualified
+ action convention, and PPO with the paper’s stated network                                reading of the paper’s word “variance.” Invalid flat proposals
+ dimensions and principal optimization settings. Official task                             use explicit rejection. The released level gate is not silently
+ physics and raw rewards remain the measurement basis.                                     retained. A sampled vector is scored only by trajectories as-
+                                                                                           sociated with that vector, avoiding feedback that can become
+ B. What Is Chosen or Changed                                                              attached to a newly selected latent.
+    The first boundary is the software stack. The modern                                      The fourth boundary is budget. Candidate segments are
+ EvoGym/Gymnasium interface replaces the old Gym API                                       128 transitions per worker, so CEM fitness favors observed
+ and historical fork, and the simulator version can change                                 prefixes rather than fully trained controller performance for
+ trajectories. Correctly handling reset seeds and separate                                 each body. The PPO policy is shared and continues to
+ termination/truncation is necessary compatibility work, but it                            change; candidate fitness is therefore a nonstationary proxy
+                                                                    (a) HERD: two-dimensional mean                                                                                                                 (b) Flat CEM: 125-dimensional scores
+
+
+
+
+                                                                                                                              Score-vector norm (different dimension)
+Euclidean norm of indicated vector
+                                                                                                         Tangent ‖μ‖                                                       1.448                                                                        125-D score ‖μ‖
+                                      0.220
+                                                                                                         Disk ‖exp0 (μ)‖
+                                                                                                                                                                           1.446
+                                      0.218
+
+                                      0.216                                                                                                                                1.444
+
+                                      0.214                                                                                                                                1.442
+
+                                      0.212                                                                                                                                1.440
+
+                                      0.210                                                                                                                                1.438
+
+                                                                                0.8             1.0              1.2                                                                                                            0.8            1.0              1.2
+                                                                               Cumulative training transitions         ×102                                                                                                   Cumulative training transitions         ×102
+                                                                    (c) Decoded mean: design and active groups                                                                                                     (d) Actuator groups and physical pieces
+                        Count (not interchangeable meanings)
+
+
+
+
+                                                                                                                                                                        Count (not interchangeable meanings)
+                                                                                                                                                                                                               8
+                                                               24
+                                                               21                                                                                                                                              7
+                                                               18                                                                                                                                              6
+                                                               15              HERD                     All design groups                                                                                      5               HERD                    Actuating groups
+                                                               12              HERD w/o C2F             Occupied groups                                                                                        4               HERD w/o C2F            Physical pieces
+                                                                9
+                                                                                                                                                                                                               3
+                                                                6
+                                                                                                                                                                                                               2
+                                                                3
+                                                                                                                                                                                                               1
+                                                                0
+                                                                                0.8             1.0              1.2                                                                                                            0.8            1.0              1.2
+                                                                               Cumulative training transitions         ×102                                                                                                   Cumulative training transitions         ×102
+
+  Fig. 3. Pilot design-search diagnostics from the recorded iterations. Tangent mean norm, disk mean norm, and decoded group counts have different
+  meanings; their joint trajectory is evidence about the search process rather than a built-in guarantee of progressive refinement. Flat-design invalid proposal
+  and mean statuses are included where applicable.
+
+
+
+  for long-horizon design quality. This proxy can expose                                                                                                                                                                       IX. C ONCLUSION
+  control and search bugs at low cost but can miss delayed
+  advantages of fine-grained robots.                                                                                                                 The artifact executes both morphology-search representa-
+                                                                                                                                                  tions with a genuinely shared component controller, matched
+     Finally, the evaluation has one independently trained
+                                                                                                                                                  training steps, and verified persistence and task semantics.
+  seed, one terrain task, deterministic trials, and selection
+                                                                                                                                                  It does not establish the reported full-budget advantage of
+  of favorable saved checkpoints. It cannot estimate across-
+                                                                                                                                                  HERD. In this pilot, HERD decoded group counts were
+  seed uncertainty, establish generalization to other terrain, or
+                                                                                                                                                  1; therefore no coarse-to-fine transition was observed. The
+  verify the 15-task findings. Even if one pilot return exceeds
+                                                                                                                                                  choice of a geometry scale that prevents fine nodes from
+  a table entry, differences in budget, software, checkpoint
+                                                                                                                                                  dominating the origin, together with the short horizon and
+  selection, and evaluation prevent claiming reproduction of
+                                                                                                                                                  rapidly decaying search noise, limits what this pilot can say
+  the publication’s result from that observation alone.
+                                                                                                                                                  about long-run refinement. Independent seeds and additional
+                                                                                                                                                  controlled scale/horizon experiments are required before
+                                                                                                                                                  making performance claims.
+  C. Follow-Up Experiments Supported by the Artifact
+
+    A stronger comparison would first freeze the hierarchy                                                                                                                                                                        R EFERENCES
+  and all disclosed engineering choices, then increase the                                                                                        [1] J. Bhatia, H. Jackson, Y. Tian, J. Xu, and W. Matusik, “Evolution
+  matched transition budget and repeat independent train-                                                                                             gym: A large-scale benchmark for evolving soft robots,” in
+  ing seeds. Geometry-scale sensitivity, hierarchy-generation                                                                                         Advances in Neural Information Processing Systems, M. Ranzato,
+                                                                                                                                                      A. Beygelzimer, Y. Dauphin, P. Liang, and J. W. Vaughan,
+  seeds, prefix length, and mean-versus-population selection                                                                                          Eds., vol. 34. Curran Associates, Inc., 2021, pp. 2201–2214.
+  should be treated as separate factors. A useful ablation should                                                                                     [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/
+  change one factor while preserving the shared controller and                                                                                        2021/file/118921efba23fc329e6560b27861f0c2-Paper.pdf
+                                                                                                                                                  [2] H. Dong, J. Zhang, and C. Zhang, “Leveraging hyperbolic embeddings
+  accounting protocol. These experiments are proposals; their                                                                                         for coarse-to-fine robot design,” in International Conference
+  outcomes are not inferred from the pilot.                                                                                                           on Learning Representations, B. Kim, Y. Yue, S. Chaudhuri,
+                                                                                                                               Selected checkpoint
+HERD            Mean after j = 0                         Mean after j = 0                      Mean after j = 1                       mean
+
+
+
+
+                 G=1, active=1                            G=1, active=1                         G=1, active=1                       G=1, active=1
+                                                                                                                               Selected checkpoint
+                Mean after j = 0                         Mean after j = 0                      Mean after j = 1                    population
+HERD w/o C2F
+
+
+
+
+                G=25, active=18                          G=25, active=18                      G=25, active=19                      G=25, active=23
+                  INVALID                                  INVALID
+                                                         Empty                 Soft               Vertical
+                                                         Rigid                 Horizontal         Group boundary
+
+
+Fig. 4. Recorded CEM-mean morphologies and the selected valid checkpoint, with design-group assignments. Invalid means are marked explicitly. The
+checkpoint body is paired with the controller and normalization state used for its evaluation. Group boundaries describe shared control; material colors do
+not identify control groups.
+
+                         (a) Measured pilot wall time                                                (b) Executed pilot versus planned main
+
+
+                HERD                                                          3.00           HERD
+                                                                                                                                                 119.5
+
+
+
+
+ HERD w/o C2F                                          1.73                           HERD w/o C2F
+                                                                                                                                                 119.5
+
+
+                         0               1                2               3                          0      25       50       75       100      125
+                                      Elapsed wall time (minutes)                                                   Wall time (minutes)
+                                         Collection              Evaluation                                          Executed pilot
+                                         PPO                     Other                                               Estimated main (not run)
+
+
+Fig. 5. Budget planning from measured pilot costs. Executed pilot work and proposed main-run work are labeled separately. Any extrapolation states the
+assumed training and evaluation schedule and includes fixed costs explicitly.
+
+
+
+          K. Fragkiadaki, M. Khan, and Y. Sun, Eds., vol. 2024, 2024, pp. 5160–                                   A PPENDIX
+          5187. [Online]. Available: https://proceedings.iclr.cc/paper_files/paper/
+          2024/file/158f036baa5b80a4fe2af094de8f7539-Paper-Conference.pdf              A. Source and Experiment Records
+                                                                                         The       reproduction    root    is   evogym/herd_
+                                                                                       reproduction/. Its vendor checkout, audit, and paper
+[3] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov,
+    “Proximal policy optimization algorithms,” 2017. [Online]. Available:              specification establish the source boundary. New modules
+    https://arxiv.org/abs/1707.06347                                                   implement design search, the simulator adapter, and shared
+control. Commands use the enclosing project’s isolated             missing result stays missing. The requirements matrix maps
+Python 3.10 launcher; the historical vendor directory is not       requested work to that evidence.
+the import root for the modern simulator.
+   Each run saves configuration, software versions, seed and
+device, per-iteration records, and a terminal summary. Logs
+supply curves; summaries supply result tables and elapsed
+time. The hierarchy archive preserves grids, groups, parent
+indices, levels, embeddings, and construction metadata. Its
+parameter-aware cache prevents reuse after changing seed,
+curvature, grouping, or scale. Checkpoints associate the
+selected body with its controller and normalization state, and
+replay metrics identify that same association.
+B. Executable Commands
+     ./run.sh -m unittest discover -s herd_
+     reproduction/tests -v
+     ./run.sh herd_reproduction/run_
+     experiment.py -config herd_
+     reproduction/configs/pilot_obstacle.json
+     ./run.sh herd_reproduction/plot_
+     results.py -suite SUITE -budget-json herd_
+     reproduction/main_budget.json
+     cd herd_reproduction/report
+     latexmk -pdf -outdir=build main.tex
+   The existing geometry tests can be invoked through the
+isolated environment launcher from the enclosing project:
+cd /home/vivian/Desktop/runyangl/evogym
+./run.sh \
+  herd_reproduction/tests/test_design.py
+The experiment CLI exposes the task, method, seed, itera-
+tions, workers, population, rollout steps, hierarchy settings,
+and an explicit configuration file:
+./run.sh \
+  herd_reproduction/run_experiment.py \
+  --help
+The frozen run configuration and command transcript pro-
+vide the reproduction invocation. The report build is inde-
+pendent of experiment execution:
+cd herd_reproduction/report
+latexmk -pdf -interaction=nonstopmode \
+  -halt-on-error -outdir=build main.tex
+C. Validation Sequence
+   Validation proceeds from environment and geometry
+checks through controller/adapter tests, a design-switching
+smoke run, matched pilots, saved-checkpoint evaluation, and
+report generation. A smoke run must demonstrate a morphol-
+ogy change and optimizer update. Post-run checks reconcile
+transition counters, retain invalid-mean evaluations, and trace
+plotted points to logs. The PDF is checked for unresolved
+references, clipped text, and the official two-column layout.
+The class remains unmodified; only the historical template
+sample needs its legacy MacRoman input-encoding option.
+D. Boundary of the Record
+   Planning dates, future configurations, paper-reported
+statistics, and measured pilot outputs retain distinct labels. A
+
